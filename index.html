@@ -1,131 +1,768 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080910">
 <title>AIVEX — AI Creative Studio</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
---bg:#090d16;--panel:#111827;--panel2:#151e30;
---line:#263248;--text:#f4f7fc;--muted:#93a1b5;
---accent:#8b6cff;--cyan:#52d5ed
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#080910;color:#f5f5fa;
+  font-family:Arial,sans-serif;
 }
-body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:#0b101b}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}
-.logo span{color:var(--accent)}
-nav{display:flex;gap:28px;color:var(--muted);font-size:14px}
-nav a{color:inherit;text-decoration:none}
-nav a:hover{color:white}
-.badge{border:1px solid #3b3560;background:#211a3d;color:#c9baff;padding:9px 15px;border-radius:20px;font-size:12px}
-main{max-width:1150px;margin:auto;padding:65px 22px}
-.hero{text-align:center;margin-bottom:42px}
-.eyebrow{color:#b7a5ff;font-size:12px;letter-spacing:3px;font-weight:bold}
-h1{font-size:clamp(35px,6vw,58px);line-height:1.12;margin:18px 0}
-h1 span{background:linear-gradient(90deg,#a78bfa,#5ed7ef);background-clip:text;color:transparent}
-.hero p{color:var(--muted);font-size:15px;line-height:1.7}
-.editor{display:grid;grid-template-columns:1.55fr 1fr;gap:20px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:23px}
-.panel-title{font-size:16px;font-weight:700;margin-bottom:18px}
-.upload{min-height:310px;border:1px dashed #53617a;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;background:#0d1422;cursor:pointer}
-.upload:hover{border-color:var(--accent);background:#11182a}
-.upload-icon{font-size:42px;margin-bottom:16px}
-.upload h3{font-size:18px;margin-bottom:9px}
-.upload p{font-size:13px;color:var(--muted);line-height:1.6}
-.choose{margin-top:20px;background:#8264ee;color:white;border:0;border-radius:9px;padding:12px 22px;font-weight:700;cursor:pointer}
-#photoInput{display:none}
-#preview{display:none;max-width:100%;max-height:280px;object-fit:contain;border-radius:10px}
-#previewArea{display:flex;flex-direction:column;align-items:center;gap:12px}
-.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tool{background:var(--panel2);border:1px solid var(--line);padding:17px 13px;border-radius:12px;text-align:left;cursor:pointer;color:white;transition:.2s}
-.tool:hover{border-color:var(--accent);transform:translateY(-2px)}
-.tool .ico{font-size:23px;margin-bottom:12px}
-.tool strong{display:block;font-size:13px;margin-bottom:6px}
-.tool small{color:var(--muted);font-size:11px;line-height:1.4}
-.tool-note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:17px}
-.bottom{margin-top:22px;text-align:center;color:var(--muted);font-size:12px}
-footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:#758198;font-size:12px}
-@media(max-width:700px){
-header{padding:0 18px;height:66px}nav{display:none}
-main{padding:43px 15px}.editor{grid-template-columns:1fr}
-.upload{min-height:260px}.badge{font-size:10px}
+header{
+  height:75px;padding:0 7%;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid #252535;
+  background:#0b0c16;
+}
+.logo{font-size:26px;font-weight:900;letter-spacing:3px}
+.logo span{color:#9b7bff}
+nav a{
+  color:#aaa;text-decoration:none;margin-left:22px;
+  font-size:13px
+}
+.hero{
+  padding:75px 7% 55px;text-align:center;
+  background:radial-gradient(ellipse at top,#282052 0%,#11101f 40%,#080910 80%);
+}
+.tag{
+  display:inline-block;border:1px solid #6550a8;
+  padding:9px 16px;border-radius:30px;
+  color:#c5b4ff;font-size:12px;margin-bottom:22px
+}
+.hero h1{font-size:clamp(38px,7vw,70px);line-height:1.08}
+.hero h1 span{
+  background:linear-gradient(90deg,#a78bfa,#60d8ff);
+  -webkit-background-clip:text;color:transparent
+}
+.hero p{color:#aaa;margin:20px auto;max-width:570px;line-height:1.7}
+.primary{
+  display:inline-block;background:#8662f5;color:white;
+  border:0;border-radius:10px;padding:14px 25px;
+  text-decoration:none;font-weight:bold;cursor:pointer
+}
+section{padding:55px 7%}
+.section-title{text-align:center;margin-bottom:32px}
+.section-title h2{font-size:30px;margin-bottom:10px}
+.section-title p{color:#999;font-size:14px}
+.editor{
+  max-width:1050px;margin:auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:22px
+}
+.panel{
+  background:#12131e;border:1px solid #29293a;
+  padding:23px;border-radius:17px
+}
+.panel h3{margin-bottom:18px}
+.upload{
+  min-height:250px;border:2px dashed #514579;
+  border-radius:13px;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;gap:13px;
+  text-align:center;padding:20px;color:#b9a8ff;
+  cursor:pointer;background:#171627
+}
+.upload .symbol{font-size:45px}
+.upload small{color:#888}
+#preview{
+  display:none;max-width:100%;max-height:310px;
+  object-fit:contain;border-radius:10px
+}
+.preview-area{
+  min-height:250px;display:flex;align-items:center;
+  justify-content:center;background:#0b0c14;
+  border-radius:13px;overflow:hidden
+}
+.controls{margin-top:20px}
+.controls p{font-size:13px;color:#aaa;margin:16px 0 9px}
+.filters{display:flex;flex-wrap:wrap;gap:9px}
+.filters button,.secondary{
+  padding:10px 13px;border:1px solid #38364c;
+  background:#1b1b2a;color:#ddd;border-radius:8px;
+  cursor:pointer
+}
+.filters button.active{background:#7653df;border-color:#7653df}
+input[type=range]{width:100%;accent-color:#9475ff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.actions button{flex:1;min-width:110px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.tools{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px
+}
+.tool{
+  background:#12131e;border:1px solid #29293a;
+  border-radius:15px;padding:23px;text-align:left
+}
+.tool .emoji{font-size:30px;margin-bottom:15px}
+.tool h3{margin-bottom:9px}
+.tool p{font-size:13px;line-height:1.6;color:#999}
+.tool button{
+  margin-top:18px;width:100%;padding:11px;
+  border-radius:8px;border:1px solid #514579;
+  background:#211b39;color:#cbbaff;cursor:pointer
+}
+.notice{
+  max-width:850px;margin:25px auto 0;
+  color:#a9a2bc;font-size:13px;line-height:1.7;
+  text-align:center
+}
+footer{
+  border-top:1px solid #29293a;padding:30px 7%;
+  text-align:center;color:#777;font-size:13px;line-height:2
+}
+footer strong{color:#b69aff}
+#toast{
+  position:fixed;bottom:22px;left:50%;
+  transform:translateX(-50%);
+  background:#272238;color:white;padding:13px 20px;
+  border:1px solid #7055b7;border-radius:10px;
+  display:none;z-index:10;text-align:center;
+  max-width:90%
+}
+@media(max-width:750px){
+  header{padding:0 5%}
+  nav a{margin-left:10px;font-size:11px}
+  .editor{grid-template-columns:1fr}
+  .tools{grid-template-columns:1fr}
+  section{padding:42px 5%}
+  .hero{padding:65px 5% 45px}
 }
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">AI<span>VEX</span></div>
-<nav>
-<a href="#">Home</a>
-<a href="#studio">AI Studio</a>
-<a href="#tools">Tools</a>
-</nav>
-<div class="badge">✦ CREATIVE STUDIO</div>
+  <div class="logo">AI<span>VEX</span></div>
+  <nav>
+    <a href="#editor">Photo Editor</a>
+    <a href="#tools">AI Tools</a>
+  </nav>
 </header>
 
-<main>
-<section class="hero">
-<div class="eyebrow">YOUR CREATIVE SPACE</div>
-<h1>Create something<br><span>extraordinary.</span></h1>
-<p>One workspace for your creative ideas.<br>Upload a photo and explore the AIVEX studio.</p>
+<div class="hero">
+  <div class="tag">✦ YOUR CREATIVE AI STUDIO</div>
+  <h1>Create Beyond<br><span>Imagination.</span></h1>
+  <p>One creative space for photos, videos and your next big idea. Welcome to AIVEX.</p>
+  <a class="primary" href="#editor">Explore Studio ↗</a>
+</div>
+
+<section id="editor">
+  <div class="section-title">
+    <h2>AI Photo Studio</h2>
+    <p>Upload your photo and start editing.</p>
+  </div>
+
+  <div class="editor">
+    <div class="panel">
+      <h3>01 / Upload Image</h3>
+      <label class="upload" for="fileInput" id="uploadBox">
+        <div class="symbol">＋</div>
+        <strong>Choose your image</strong>
+        <small>JPG, PNG or WEBP</small>
+        <small>Tap here to upload</small>
+      </label>
+      <input type="file" id="fileInput" accept="image/*" hidden>
+    </div>
+
+    <div class="panel">
+      <h3>02 / Live Preview</h3>
+      <div class="preview-area">
+        <img id="preview" alt="Your uploaded photo">
+        <span id="emptyText" style="color:#777">Your image will appear here</span>
+      </div>
+    </div>
+
+    <div class="panel" style="grid-column:1/-1">
+      <h3>03 / Edit Your Photo</h3>
+      <div class="controls">
+        <p>Choose a filter</p>
+        <div class="filters">
+          <button class="active" data-filter="none">Original</button>
+          <button data-filter="grayscale(1)">B&W</button>
+          <button data-filter="sepia(.7)">Vintage</button>
+          <button data-filter="contrast(1.3) saturate(1.3)">Vivid</button>
+          <button data-filter="brightness(1.15) saturate(.8)">Bright</button>
+          <button data-filter="saturate(1.8)">Color</button>
+        </div>
+
+        <p>Brightness</p>
+        <input type="range" id="brightness" min="50" max="150" value="100">
+
+        <p>Contrast</p>
+        <input type="range" id="contrast" min="50" max="200" value="100">
+
+        <div class="actions">
+          <button class="secondary" id="resetBtn">Reset</button>
+          <button class="primary" id="downloadBtn">Download Photo ↓</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="editor" id="studio">
-<div class="panel">
-<div class="panel-title">✦ Image Workspace</div>
-<label class="upload" for="photoInput">
-<div id="emptyState">
-<div class="upload-icon">▧</div>
-<h3>Upload your image</h3>
-<p>Choose a photo from your device<br>JPG, PNG or WEBP supported</p>
-<button class="choose" type="button">Choose Image</button>
-</div>
-<div id="previewArea">
-<img id="preview" alt="Your uploaded image">
-</div>
-</label>
-<input id="photoInput" type="file" accept="image/png,image/jpeg,image/webp">
-</div>
+<section id="tools">
+  <div class="section-title">
+    <h2>Creative AI Tools</h2>
+    <p>Your future creative workspace.</p>
+  </div>
 
-<div class="panel" id="tools">
-<div class="panel-title">✧ Creative Tools</div>
-<div class="tools">
-<button class="tool" onclick="demo('AI Photo Enhancer')"><div class="ico">✧</div><strong>AI Enhancer</strong><small>Improve image clarity</small></button>
-<button class="tool" onclick="demo('Background Remover')"><div class="ico">◈</div><strong>Background Remover</strong><small>Isolate your subject</small></button>
-<button class="tool" onclick="demo('Portrait Retouch')"><div class="ico">◎</div><strong>Portrait Retouch</strong><small>Portrait editing tools</small></button>
-<button class="tool" onclick="demo('Magic Eraser')"><div class="ico">✳</div><strong>Magic Eraser</strong><small>Remove unwanted objects</small></button>
-<button class="tool" onclick="demo('AI Image Generator')"><div class="ico">◇</div><strong>Image Generator</strong><small>Bring ideas to life</small></button>
-<button class="tool" onclick="demo('Photo to Video')"><div class="ico">▷</div><strong>Photo to Video</strong><small>Explore motion creation</small></button>
-</div>
-<p class="tool-note">AI processing is coming soon. These tools are currently interface previews and need an AI service connection to perform real edits.</p>
-</div>
+  <div class="tools">
+    <div class="tool">
+      <div class="emoji">🎬</div>
+      <h3>Image to Video</h3>
+      <p>Turn your still images into cinematic videos using AI.</p>
+      <button onclick="comingSoon()">Explore Tool ↗</button>
+    </div>
+
+    <div class="tool">
+      <div class="emoji">✨</div>
+      <h3>Text to Video</h3>
+      <p>Transform your creative text ideas into video scenes.</p>
+      <button onclick="comingSoon()">Explore Tool ↗</button>
+    </div>
+
+    <div class="tool">
+      <div class="emoji">🎨</div>
+      <h3>AI Background</h3>
+      <p>AI background removal and background replacement.</p>
+      <button onclick="comingSoon()">Explore Tool ↗</button>
+    </div>
+
+    <div class="tool">
+      <div class="emoji">⚡</div>
+      <h3>AI Enhancer</h3>
+      <p>Improve image clarity and enhance your creative work.</p>
+      <button onclick="comingSoon()">Explore Tool ↗</button>
+    </div>
+
+    <div class="tool">
+      <div class="emoji">🎞️</div>
+      <h3>Video Editor</h3>
+      <p>A workspace for editing and improving your videos.</p>
+      <button onclick="comingSoon()">Explore Tool ↗</button>
+    </div>
+
+    <div class="tool">
+      <div class="emoji">🌌</div>
+      <h3>AI Image Generator</h3>
+      <p>Create original images from your imagination and prompts.</p>
+      <button onclick="comingSoon()">Explore Tool ↗</button>
+    </div>
+  </div>
+
+  <p class="notice">
+    AI generation tools are interface previews for now.
+    They require a secure AI service connection to generate real results.
+    No API keys should be placed in this public website's code.
+  </p>
 </section>
-<div class="bottom">AIVEX STUDIO · CREATE WITHOUT LIMITS</div>
-</main>
 
-<footer>© 2026 AIVEX. All rights reserved.</footer>
+<footer>
+  <div class="logo">AI<span>VEX</span></div>
+  <p>Imagine. Create. Innovate.</p>
+  <p>Created &amp; Owned by <strong>Yafizwani</strong></p>
+  <p>© 2026 AIVEX Studio. All rights reserved.</p>
+</footer>
+
+<div id="toast"></div>
 
 <script>
-const input=document.getElementById('photoInput');
-const preview=document.getElementById('preview');
-const empty=document.getElementById('emptyState');
-input.addEventListener('change',function(){
-const file=this.files[0];
-if(!file)return;
-if(!file.type.startsWith('image/')){
-alert('Please choose an image file.');
-return;
+const fileInput = document.getElementById("fileInput");
+const preview = document.getElementById("preview");
+const emptyText = document.getElementById("emptyText");
+const brightness = document.getElementById("brightness");
+const contrast = document.getElementById("contrast");
+const downloadBtn = document.getElementById("downloadBtn");
+
+let originalImage = null;
+let selectedFilter = "none";
+
+function updatePreview(){
+  preview.style.filter =
+    selectedFilter +
+    " brightness(" + brightness.value + "%)" +
+    " contrast(" + contrast.value + "%)";
 }
-preview.src=URL.createObjectURL(file);
-preview.style.display='block';
-empty.style.display='none';
+
+fileInput.addEventListener("change", function(){
+  const file = this.files[0];
+  if(!file) return;
+
+  if(!file.type.startsWith("image/")){
+    showToast("Please choose a valid image.");
+    return;
+  }
+
+  if(originalImage) URL.revokeObjectURL(originalImage);
+
+  originalImage = URL.createObjectURL(file);
+  preview.src = originalImage;
+  preview.style.display = "block";
+  emptyText.style.display = "none";
+  showToast("Image uploaded successfully!");
+  updatePreview();
 });
-function demo(name){
-alert(name+' will be available after AI processing is connected.');
+
+document.querySelectorAll("[data-filter]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    selectedFilter = button.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+    updatePreview();
+  });
+});
+
+brightness.addEventListener("input",updatePreview);
+contrast.addEventListener("input",updatePreview);
+
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  selectedFilter = "none";
+  brightness.value = 100;
+  contrast.value = 100;
+  document.querySelectorAll("[data-filter]").forEach(b=>b.classList.remove("active"));
+  document.querySelector('[data-filter="none"]').classList.add("active");
+  updatePreview();
+  showToast("Edits reset.");
+});
+
+downloadBtn.addEventListener("click",()=>{
+  if(!originalImage){
+    showToast("Please upload an image first.");
+    return;
+  }
+
+  const img = new Image();
+  img.onload = ()=>{
+    const canvas = document.createElement("canvas");
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+
+    const ctx = canvas.getContext("2d");
+    ctx.filter =
+      selectedFilter +
+      " brightness(" + brightness.value + "%)" +
+      " contrast(" + contrast.value + "%)";
+
+    ctx.drawImage(img,0,0);
+    canvas.toBlob(blob=>{
+      if(!blob){
+        showToast("Could not export image.");
+        return;
+      }
+      const link = document.createElement("a");
+      const url = URL.createObjectURL(blob);
+      link.href = url;
+      link.download = "AIVEX-edited-photo.png";
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast("Your edited photo is ready!");
+    },"image/png");
+  };
+  img.src = originalImage;
+});
+
+function showToast(message){
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.style.display = "block";
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(()=>{
+    toast.style.display = "none";
+  },3000);
+}
+
+function comingSoon(){
+  showToast("This AI tool needs an AI service connection. Coming soon!");
 }
 </script>
+
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080910">
+<title>AIVEX — AI Creative Studio</title>
 
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#080910;color:#f5f5fa;
+  font-family:Arial,sans-serif;
+}
+header{
+  height:75px;padding:0 7%;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid #252535;
+  background:#0b0c16;
+}
+.logo{font-size:26px;font-weight:900;letter-spacing:3px}
+.logo span{color:#9b7bff}
+nav a{
+  color:#aaa;text-decoration:none;margin-left:22px;
+  font-size:13px
+}
+.hero{
+  padding:75px 7% 55px;text-align:center;
+  background:radial-gradient(ellipse at top,#282052 0%,#11101f 40%,#080910 80%);
+}
+.tag{
+  display:inline-block;border:1px solid #6550a8;
+  padding:9px 16px;border-radius:30px;
+  color:#c5b4ff;font-size:12px;margin-bottom:22px
+}
+.hero h1{font-size:clamp(38px,7vw,70px);line-height:1.08}
+.hero h1 span{
+  background:linear-gradient(90deg,#a78bfa,#60d8ff);
+  -webkit-background-clip:text;color:transparent
+}
+.hero p{color:#aaa;margin:20px auto;max-width:570px;line-height:1.7}
+.primary{
+  display:inline-block;background:#8662f5;color:white;
+  border:0;border-radius:10px;padding:14px 25px;
+  text-decoration:none;font-weight:bold;cursor:pointer
+}
+section{padding:55px 7%}
+.section-title{text-align:center;margin-bottom:32px}
+.section-title h2{font-size:30px;margin-bottom:10px}
+.section-title p{color:#999;font-size:14px}
+.editor{
+  max-width:1050px;margin:auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:22px
+}
+.panel{
+  background:#12131e;border:1px solid #29293a;
+  padding:23px;border-radius:17px
+}
+.panel h3{margin-bottom:18px}
+.upload{
+  min-height:250px;border:2px dashed #514579;
+  border-radius:13px;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;gap:13px;
+  text-align:center;padding:20px;color:#b9a8ff;
+  cursor:pointer;background:#171627
+}
+.upload .symbol{font-size:45px}
+.upload small{color:#888}
+#preview{
+  display:none;max-width:100%;max-height:310px;
+  object-fit:contain;border-radius:10px
+}
+.preview-area{
+  min-height:250px;display:flex;align-items:center;
+  justify-content:center;background:#0b0c14;
+  border-radius:13px;overflow:hidden
+}
+.controls{margin-top:20px}
+.controls p{font-size:13px;color:#aaa;margin:16px 0 9px}
+.filters{display:flex;flex-wrap:wrap;gap:9px}
+.filters button,.secondary{
+  padding:10px 13px;border:1px solid #38364c;
+  background:#1b1b2a;color:#ddd;border-radius:8px;
+  cursor:pointer
+}
+.filters button.active{background:#7653df;border-color:#7653df}
+input[type=range]{width:100%;accent-color:#9475ff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.actions button{flex:1;min-width:110px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.tools{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px
+}
+.tool{
+  background:#12131e;border:1px solid #29293a;
+  border-radius:15px;padding:23px;text-align:left
+}
+.tool .emoji{font-size:30px;margin-bottom:15px}
+.tool h3{margin-bottom:9px}
+.tool p{font-size:13px;line-height:1.6;color:#999}
+.tool button{
+  margin-top:18px;width:100%;padding:11px;
+  border-radius:8px;border:1px solid #514579;
+  background:#211b39;color:#cbbaff;cursor:pointer
+}
+.notice{
+  max-width:850px;margin:25px auto 0;
+  color:#a9a2bc;font-size:13px;line-height:1.7;
+  text-align:center
+}
+footer{
+  border-top:1px solid #29293a;padding:30px 7%;
+  text-align:center;color:#777;font-size:13px;line-height:2
+}
+footer strong{color:#b69aff}
+#toast{
+  position:fixed;bottom:22px;left:50%;
+  transform:translateX(-50%);
+  background:#272238;color:white;padding:13px 20px;
+  border:1px solid #7055b7;border-radius:10px;
+  display:none;z-index:10;text-align:center;
+  max-width:90%
+}
+@media(max-width:750px){
+  header{padding:0 5%}
+  nav a{margin-left:10px;font-size:11px}
+  .editor{grid-template-columns:1fr}
+  .tools{grid-template-columns:1fr}
+  section{padding:42px 5%}
+  .hero{padding:65px 5% 45px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">AI<span>VEX</span></div>
+  <nav>
+    <a href="#editor">Photo Editor</a>
+    <a href="#tools">AI Tools</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="tag">✦ YOUR CREATIVE AI STUDIO</div>
+  <h1>Create Beyond<br><span>Imagination.</span></h1>
+  <p>One creative space for photos, videos and your next big idea. Welcome to AIVEX.</p>
+  <a class="primary" href="#editor">Explore Studio ↗</a>
+</div>
+
+<section id="editor">
+  <div class="section-title">
+    <h2>AI Photo Studio</h2>
+    <p>Upload your photo and start editing.</p>
+  </div>
+
+  <div class="editor">
+    <div class="panel">
+      <h3>01 / Upload Image</h3>
+      <label class="upload" for="fileInput" id="uploadBox">
+        <div class="symbol">＋</div>
+        <strong>Choose your image</strong>
+        <small>JPG, PNG or WEBP</small>
+        <small>Tap here to upload</small>
+      </label>
+      <input type="file" id="fileInput" accept="image/*" hidden>
+    </div>
+
+    <div class="panel">
+      <h3>02 / Live Preview</h3>
+      <div class="preview-area">
+        <img id="preview" alt="Your uploaded photo">
+        <span id="emptyText" style="color:#777">Your image will appear here</span>
+      </div>
+    </div>
+
+    <div class="panel" style="grid-column:1/-1">
+      <h3>03 / Edit Your Photo</h3>
+      <div class="controls">
+        <p>Choose a filter</p>
+        <div class="filters">
+          <button class="active" data-filter="none">Original</button>
+          <button data-filter="grayscale(1)">B&W</button>
+          <button data-filter="sepia(.7)">Vintage</button>
+          <button data-filter="contrast(1.3) saturate(1.3)">Vivid</button>
+          <button data-filter="brightness(1.15) saturate(.8)">Bright</button>
+          <button data-filter="saturate(1.8)">Color</button>
+        </div>
+
+        <p>Brightness</p>
+        <input type="range" id="brightness" min="50" max="150" value="100">
+
+        <p>Contrast</p>
+        <input type="range" id="contrast" min="50" max="200" value="100">
+
+        <div class="actions">
+          <button class="secondary" id="resetBtn">Reset</button>
+          <button class="primary" id="downloadBtn">Download Photo ↓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="section-title">
+    <h2>Creative AI Tools</h2>
+    <p>Your future creative workspace.</p>
+  </div>
+
+  <div class="tools">
+    <div class="tool">
+      <div class="emoji">🎬</div>
+      <h3>Image to Video</h3>
+      <p>Turn your still images into cinematic videos using AI.</p>
+      <button onclick="comingSoon()">Explore Tool ↗</button>
+    </div>
+
+    <div class="tool">
+      <div class="emoji">✨</div>
+      <h3>Text to Video</h3>
+      <p>Transform your creative text ideas into video scenes.</p>
+      <button onclick="comingSoon()">Explore Tool ↗</button>
+    </div>
+
+    <div class="tool">
+      <div class="emoji">🎨</div>
+      <h3>AI Background</h3>
+      <p>AI background removal and background replacement.</p>
+      <button onclick="comingSoon()">Explore Tool ↗</button>
+    </div>
+
+    <div class="tool">
+      <div class="emoji">⚡</div>
+      <h3>AI Enhancer</h3>
+      <p>Improve image clarity and enhance your creative work.</p>
+      <button onclick="comingSoon()">Explore Tool ↗</button>
+    </div>
+
+    <div class="tool">
+      <div class="emoji">🎞️</div>
+      <h3>Video Editor</h3>
+      <p>A workspace for editing and improving your videos.</p>
+      <button onclick="comingSoon()">Explore Tool ↗</button>
+    </div>
+
+    <div class="tool">
+      <div class="emoji">🌌</div>
+      <h3>AI Image Generator</h3>
+      <p>Create original images from your imagination and prompts.</p>
+      <button onclick="comingSoon()">Explore Tool ↗</button>
+    </div>
+  </div>
+
+  <p class="notice">
+    AI generation tools are interface previews for now.
+    They require a secure AI service connection to generate real results.
+    No API keys should be placed in this public website's code.
+  </p>
+</section>
+
+<footer>
+  <div class="logo">AI<span>VEX</span></div>
+  <p>Imagine. Create. Innovate.</p>
+  <p>Created &amp; Owned by <strong>Yafizwani</strong></p>
+  <p>© 2026 AIVEX Studio. All rights reserved.</p>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+const fileInput = document.getElementById("fileInput");
+const preview = document.getElementById("preview");
+const emptyText = document.getElementById("emptyText");
+const brightness = document.getElementById("brightness");
+const contrast = document.getElementById("contrast");
+const downloadBtn = document.getElementById("downloadBtn");
+
+let originalImage = null;
+let selectedFilter = "none";
+
+function updatePreview(){
+  preview.style.filter =
+    selectedFilter +
+    " brightness(" + brightness.value + "%)" +
+    " contrast(" + contrast.value + "%)";
+}
+
+fileInput.addEventListener("change", function(){
+  const file = this.files[0];
+  if(!file) return;
+
+  if(!file.type.startsWith("image/")){
+    showToast("Please choose a valid image.");
+    return;
+  }
+
+  if(originalImage) URL.revokeObjectURL(originalImage);
+
+  originalImage = URL.createObjectURL(file);
+  preview.src = originalImage;
+  preview.style.display = "block";
+  emptyText.style.display = "none";
+  showToast("Image uploaded successfully!");
+  updatePreview();
+});
+
+document.querySelectorAll("[data-filter]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    selectedFilter = button.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+    updatePreview();
+  });
+});
+
+brightness.addEventListener("input",updatePreview);
+contrast.addEventListener("input",updatePreview);
+
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  selectedFilter = "none";
+  brightness.value = 100;
+  contrast.value = 100;
+  document.querySelectorAll("[data-filter]").forEach(b=>b.classList.remove("active"));
+  document.querySelector('[data-filter="none"]').classList.add("active");
+  updatePreview();
+  showToast("Edits reset.");
+});
+
+downloadBtn.addEventListener("click",()=>{
+  if(!originalImage){
+    showToast("Please upload an image first.");
+    return;
+  }
+
+  const img = new Image();
+  img.onload = ()=>{
+    const canvas = document.createElement("canvas");
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+
+    const ctx = canvas.getContext("2d");
+    ctx.filter =
+      selectedFilter +
+      " brightness(" + brightness.value + "%)" +
+      " contrast(" + contrast.value + "%)";
+
+    ctx.drawImage(img,0,0);
+    canvas.toBlob(blob=>{
+      if(!blob){
+        showToast("Could not export image.");
+        return;
+      }
+      const link = document.createElement("a");
+      const url = URL.createObjectURL(blob);
+      link.href = url;
+      link.download = "AIVEX-edited-photo.png";
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast("Your edited photo is ready!");
+    },"image/png");
+  };
+  img.src = originalImage;
+});
+
+function showToast(message){
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.style.display = "block";
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(()=>{
+    toast.style.display = "none";
+  },3000);
+}
+
+function comingSoon(){
+  showToast("This AI tool needs an AI service connection. Coming soon!");
+}
+</script>
+
+</body>
+</html>
