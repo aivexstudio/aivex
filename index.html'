@@ -1,130 +1,131 @@
-&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-  &lt;meta charset="UTF-8" /&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
-  &lt;title&gt;Aivex — AI Photo Editor&lt;/title&gt;
-  &lt;style&gt;
-    :root {
-      --bg: #0b0f19;
-      --surface: #131a2a;
-      --border: #25304a;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #7c3aed;
-      --accent-2: #06b6d4;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #1e1b4b, var(--bg) 55%);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 5%;
-      border-bottom: 1px solid var(--border);
-      background: rgba(11, 15, 25, 0.8);
-      backdrop-filter: blur(10px);
-    }
-    .logo {
-      font-size: 1.4rem;
-      font-weight: 800;
-      background: linear-gradient(90deg, #a78bfa, var(--accent-2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero {
-      text-align: center;
-      padding: 3.5rem 5% 2rem;
-      max-width: 780px;
-      margin: 0 auto;
-    }
-    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 1rem; }
-    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 2rem; }
-    .btn {
-      display: inline-block;
-      padding: 0.85rem 1.75rem;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 1rem;
-      color: #fff;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
-      transition: transform 0.2s, opacity 0.2s;
-    }
-    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
-    .editor-box {
-      max-width: 760px;
-      margin: 1rem auto 3rem;
-      padding: 2rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      text-align: center;
-    }
-    .drop-zone {
-      border: 2px dashed var(--border);
-      border-radius: 12px;
-      padding: 2.5rem 1rem;
-      margin-bottom: 1.5rem;
-      color: var(--muted);
-    }
-    .tools {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 0.75rem;
-    }
-    .tool-btn {
-      padding: 0.75rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0f1624;
-      color: var(--text);
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .tool-btn:hover { border-color: var(--accent-2); background: #182238; }
-    footer {
-      text-align: center;
-      padding: 2rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-      border-top: 1px solid var(--border);
-    }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;header&gt;
-    &lt;div class="logo"&gt;Aivex&lt;/div&gt;
-    &lt;button class="btn" style="padding: 0.5rem 1.1rem; font-size: 0.9rem;"&gt;Get Started&lt;/button&gt;
-  &lt;/header&gt;
 
-  &lt;main&gt;
-    &lt;section class="hero"&gt;
-      &lt;h1&gt;Edit Photos Instantly with AI&lt;/h1&gt;
-      &lt;p&gt;Enhance quality, remove backgrounds, and retouch portraits in seconds with Aivex.&lt;/p&gt;
-      &lt;label class="btn" for="photo-upload"&gt;Upload Photo&lt;/label&gt;
-      &lt;input type="file" id="photo-upload" accept="image/*" hidden /&gt;
-    &lt;/section&gt;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIVEX — AI Creative Studio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#090d16;--panel:#111827;--panel2:#151e30;
+--line:#263248;--text:#f4f7fc;--muted:#93a1b5;
+--accent:#8b6cff;--cyan:#52d5ed
+}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:#0b101b}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:28px;color:var(--muted);font-size:14px}
+nav a{color:inherit;text-decoration:none}
+nav a:hover{color:white}
+.badge{border:1px solid #3b3560;background:#211a3d;color:#c9baff;padding:9px 15px;border-radius:20px;font-size:12px}
+main{max-width:1150px;margin:auto;padding:65px 22px}
+.hero{text-align:center;margin-bottom:42px}
+.eyebrow{color:#b7a5ff;font-size:12px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(35px,6vw,58px);line-height:1.12;margin:18px 0}
+h1 span{background:linear-gradient(90deg,#a78bfa,#5ed7ef);background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:15px;line-height:1.7}
+.editor{display:grid;grid-template-columns:1.55fr 1fr;gap:20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:23px}
+.panel-title{font-size:16px;font-weight:700;margin-bottom:18px}
+.upload{min-height:310px;border:1px dashed #53617a;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;background:#0d1422;cursor:pointer}
+.upload:hover{border-color:var(--accent);background:#11182a}
+.upload-icon{font-size:42px;margin-bottom:16px}
+.upload h3{font-size:18px;margin-bottom:9px}
+.upload p{font-size:13px;color:var(--muted);line-height:1.6}
+.choose{margin-top:20px;background:#8264ee;color:white;border:0;border-radius:9px;padding:12px 22px;font-weight:700;cursor:pointer}
+#photoInput{display:none}
+#preview{display:none;max-width:100%;max-height:280px;object-fit:contain;border-radius:10px}
+#previewArea{display:flex;flex-direction:column;align-items:center;gap:12px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tool{background:var(--panel2);border:1px solid var(--line);padding:17px 13px;border-radius:12px;text-align:left;cursor:pointer;color:white;transition:.2s}
+.tool:hover{border-color:var(--accent);transform:translateY(-2px)}
+.tool .ico{font-size:23px;margin-bottom:12px}
+.tool strong{display:block;font-size:13px;margin-bottom:6px}
+.tool small{color:var(--muted);font-size:11px;line-height:1.4}
+.tool-note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:17px}
+.bottom{margin-top:22px;text-align:center;color:var(--muted);font-size:12px}
+footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:#758198;font-size:12px}
+@media(max-width:700px){
+header{padding:0 18px;height:66px}nav{display:none}
+main{padding:43px 15px}.editor{grid-template-columns:1fr}
+.upload{min-height:260px}.badge{font-size:10px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">AI<span>VEX</span></div>
+<nav>
+<a href="#">Home</a>
+<a href="#studio">AI Studio</a>
+<a href="#tools">Tools</a>
+</nav>
+<div class="badge">✦ CREATIVE STUDIO</div>
+</header>
 
-    &lt;section class="editor-box"&gt;
-      &lt;div class="drop-zone"&gt;Drop your image here or click "Upload Photo" above&lt;/div&gt;
-      &lt;div class="tools"&gt;
-        &lt;button class="tool-btn"&gt;Auto Enhance&lt;/button&gt;
-        &lt;button class="tool-btn"&gt;Remove Background&lt;/button&gt;
-        &lt;button class="tool-btn"&gt;Portrait Retouch&lt;/button&gt;
-        &lt;button class="tool-btn"&gt;Magic Eraser&lt;/button&gt;
-      &lt;/div&gt;
-    &lt;/section&gt;
-  &lt;/main&gt;
+<main>
+<section class="hero">
+<div class="eyebrow">YOUR CREATIVE SPACE</div>
+<h1>Create something<br><span>extraordinary.</span></h1>
+<p>One workspace for your creative ideas.<br>Upload a photo and explore the AIVEX studio.</p>
+</section>
 
-  &lt;footer&gt;© 2026 Aivex AI Photo Editor&lt;/footer&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+<section class="editor" id="studio">
+<div class="panel">
+<div class="panel-title">✦ Image Workspace</div>
+<label class="upload" for="photoInput">
+<div id="emptyState">
+<div class="upload-icon">▧</div>
+<h3>Upload your image</h3>
+<p>Choose a photo from your device<br>JPG, PNG or WEBP supported</p>
+<button class="choose" type="button">Choose Image</button>
+</div>
+<div id="previewArea">
+<img id="preview" alt="Your uploaded image">
+</div>
+</label>
+<input id="photoInput" type="file" accept="image/png,image/jpeg,image/webp">
+</div>
+
+<div class="panel" id="tools">
+<div class="panel-title">✧ Creative Tools</div>
+<div class="tools">
+<button class="tool" onclick="demo('AI Photo Enhancer')"><div class="ico">✧</div><strong>AI Enhancer</strong><small>Improve image clarity</small></button>
+<button class="tool" onclick="demo('Background Remover')"><div class="ico">◈</div><strong>Background Remover</strong><small>Isolate your subject</small></button>
+<button class="tool" onclick="demo('Portrait Retouch')"><div class="ico">◎</div><strong>Portrait Retouch</strong><small>Portrait editing tools</small></button>
+<button class="tool" onclick="demo('Magic Eraser')"><div class="ico">✳</div><strong>Magic Eraser</strong><small>Remove unwanted objects</small></button>
+<button class="tool" onclick="demo('AI Image Generator')"><div class="ico">◇</div><strong>Image Generator</strong><small>Bring ideas to life</small></button>
+<button class="tool" onclick="demo('Photo to Video')"><div class="ico">▷</div><strong>Photo to Video</strong><small>Explore motion creation</small></button>
+</div>
+<p class="tool-note">AI processing is coming soon. These tools are currently interface previews and need an AI service connection to perform real edits.</p>
+</div>
+</section>
+<div class="bottom">AIVEX STUDIO · CREATE WITHOUT LIMITS</div>
+</main>
+
+<footer>© 2026 AIVEX. All rights reserved.</footer>
+
+<script>
+const input=document.getElementById('photoInput');
+const preview=document.getElementById('preview');
+const empty=document.getElementById('emptyState');
+input.addEventListener('change',function(){
+const file=this.files[0];
+if(!file)return;
+if(!file.type.startsWith('image/')){
+alert('Please choose an image file.');
+return;
+}
+preview.src=URL.createObjectURL(file);
+preview.style.display='block';
+empty.style.display='none';
+});
+function demo(name){
+alert(name+' will be available after AI processing is connected.');
+}
+</script>
+</body>
+</html>
+
