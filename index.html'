@@ -1,0 +1,130 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;Aivex — AI Photo Editor&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --border: #25304a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #7c3aed;
+      --accent-2: #06b6d4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1e1b4b, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 25, 0.8);
+      backdrop-filter: blur(10px);
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #a78bfa, var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero {
+      text-align: center;
+      padding: 3.5rem 5% 2rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 1rem; }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 2rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #fff;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
+    .editor-box {
+      max-width: 760px;
+      margin: 1rem auto 3rem;
+      padding: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      text-align: center;
+    }
+    .drop-zone {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 2.5rem 1rem;
+      margin-bottom: 1.5rem;
+      color: var(--muted);
+    }
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+    }
+    .tool-btn {
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f1624;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .tool-btn:hover { border-color: var(--accent-2); background: #182238; }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;div class="logo"&gt;Aivex&lt;/div&gt;
+    &lt;button class="btn" style="padding: 0.5rem 1.1rem; font-size: 0.9rem;"&gt;Get Started&lt;/button&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section class="hero"&gt;
+      &lt;h1&gt;Edit Photos Instantly with AI&lt;/h1&gt;
+      &lt;p&gt;Enhance quality, remove backgrounds, and retouch portraits in seconds with Aivex.&lt;/p&gt;
+      &lt;label class="btn" for="photo-upload"&gt;Upload Photo&lt;/label&gt;
+      &lt;input type="file" id="photo-upload" accept="image/*" hidden /&gt;
+    &lt;/section&gt;
+
+    &lt;section class="editor-box"&gt;
+      &lt;div class="drop-zone"&gt;Drop your image here or click "Upload Photo" above&lt;/div&gt;
+      &lt;div class="tools"&gt;
+        &lt;button class="tool-btn"&gt;Auto Enhance&lt;/button&gt;
+        &lt;button class="tool-btn"&gt;Remove Background&lt;/button&gt;
+        &lt;button class="tool-btn"&gt;Portrait Retouch&lt;/button&gt;
+        &lt;button class="tool-btn"&gt;Magic Eraser&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;© 2026 Aivex AI Photo Editor&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
