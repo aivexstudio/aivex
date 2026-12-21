@@ -407,6 +407,34 @@ document.getElementById('sendComment').onclick=()=>{
  input.value='';drawComments();
 };
 </script>
+ 
+ <!-- IMAGE ENHANCER SECTION -->
+ <section class="wrap" id="image-enhancer">
+  <div class="section-top">
+    <div>
+      <div class="eyebrow">CREATIVE STUDIO</div>
+      <h2>Image Enhancer</h2>
+    </div>
+    <p>Improve your photo preview.</p>
+  </div>
+
+  <div class="editor">
+    <label class="upload">
+      UPLOAD PHOTO
+      <input type="file" id="enhancerFile" accept="image/*">
+    </label>
+
+    <div class="preview" style="margin-top:20px">
+      <img id="enhancerPreview" alt="Enhanced photo preview"
+        style="max-width:100%;max-height:400px;display:none">
+    </div>
+
+    <div style="margin-top:20px">
+      <button type="button" id="enhanceImage">ENHANCE PREVIEW</button>
+      <button type="button" id="downloadEnhanced">DOWNLOAD PHOTO</button>
+    </div>
+  </div>
+ </section>
  <script>
 const AIVEX_API = "https://aivex-api-57uc.onrender.com";
 
@@ -515,32 +543,5 @@ downloadButton.onclick = function() {
 };
 };
  </script>
- <!-- IMAGE ENHANCER SECTION -->
- <section class="wrap" id="image-enhancer">
-  <div class="section-top">
-    <div>
-      <div class="eyebrow">CREATIVE STUDIO</div>
-      <h2>Image Enhancer</h2>
-    </div>
-    <p>Improve your photo preview.</p>
-  </div>
-
-  <div class="editor">
-    <label class="upload">
-      UPLOAD PHOTO
-      <input type="file" id="enhancerFile" accept="image/*">
-    </label>
-
-    <div class="preview" style="margin-top:20px">
-      <img id="enhancerPreview" alt="Enhanced photo preview"
-        style="max-width:100%;max-height:400px;display:none">
-    </div>
-
-    <div style="margin-top:20px">
-      <button type="button" id="enhanceImage">ENHANCE PREVIEW</button>
-      <button type="button" id="downloadEnhanced">DOWNLOAD PHOTO</button>
-    </div>
-  </div>
- </section>
 </body>
 </html>
