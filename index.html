@@ -426,6 +426,42 @@ async function checkAIVEXBackend() {
 }
 
 checkAIVEXBackend();
+  const effectFile = document.getElementById('effectFile');
+const effectPreview = document.getElementById('effectPreview');
+
+effectFile.onchange = function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  effectPreview.src = URL.createObjectURL(file);
+  effectPreview.style.display = 'block';
+};
+
+document.querySelectorAll('[data-photo-effect]').forEach(button => {
+  button.onclick = function() {
+    effectPreview.style.filter = this.dataset.photoEffect;
+  };
+});
+
+document.getElementById('effectDownload').onclick = function() {
+  if (!effectPreview.src) {
+    alert('Please upload a photo first.');
+    return;
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = effectPreview.naturalWidth;
+  canvas.height = effectPreview.naturalHeight;
+
+  const ctx = canvas.getContext('2d');
+  ctx.filter = effectPreview.style.filter || 'none';
+  ctx.drawImage(effectPreview, 0, 0);
+
+  const link = document.createElement('a');
+  link.download = 'aivex-photo-effects.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+};
  </script>
 </body>
 </html>
