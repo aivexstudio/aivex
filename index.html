@@ -4,820 +4,299 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AIVEX | Premium AI Studio</title>
-
+<title>AIVEX — Creative Studio</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
- --bg:#090a0d;
- --panel:#111318;
- --gold:#d9bd89;
- --silver:#c9cbd0;
- --muted:#858893;
- --line:#ffffff16;
-}
-body{
- background:var(--bg);
- color:#fff;
- font-family:Inter,Arial,sans-serif;
- min-height:100vh;
-}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-.topbar{
- height:70px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 5%;
- border-bottom:1px solid var(--line);
- background:#0b0c10;
- position:sticky;
- top:0;
- z-index:20;
-}
-.brand{
- font-size:25px;
- letter-spacing:5px;
- font-weight:900;
- color:var(--gold);
-}
-.brand small{
- font-size:9px;
- color:#aaa;
- letter-spacing:2px;
- display:block;
- margin-top:3px;
-}
-.creator{
- display:flex;
- align-items:center;
- gap:10px;
- font-size:12px;
- color:#ccc;
-}
-.creator strong{color:var(--gold)}
-.creator a{color:#eee;text-decoration:none}
-.creator .ig{
- border:1px solid #a88b5d;
- padding:8px 11px;
- border-radius:30px;
-}
-.hero{
- min-height:245px;
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
- padding:35px 15px;
- position:relative;
- overflow:hidden;
- background:
- linear-gradient(90deg,#090a0de8,#090a0d99,#090a0de8),
- url("https://images.unsplash.com/photo-1566837497312-7be7830ae9b1?auto=format&fit=crop&w=1800&q=85")
- center/cover;
- border-bottom:1px solid #bda27633;
-}
-.hero:after{
- content:"";
- position:absolute;
- width:300px;height:200px;
- background:#c5a36b20;
- filter:blur(100px);
-}
-.hero-content{position:relative;z-index:1}
-.eyebrow{
- font-size:10px;
- letter-spacing:5px;
- color:var(--gold);
- margin-bottom:16px;
-}
-.hero h1{
- font-size:clamp(36px,7vw,65px);
- letter-spacing:3px;
- font-weight:800;
-}
+:root{--gold:#b58b3b;--black:#171717;--white:#fff;--soft:#f5f4f1}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--black);font-family:Arial,sans-serif}
+header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:5}
+.logo{font-size:25px;font-weight:900;letter-spacing:4px}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:22px;font-size:12px}
+nav a{color:#333;text-decoration:none}
+.hero{padding:75px 8% 65px;background:linear-gradient(110deg,#fff 60%,#f8f5ed)}
+.eyebrow{font-size:11px;letter-spacing:4px;color:var(--gold);font-weight:bold}
+.hero h1{font-size:clamp(42px,8vw,78px);line-height:.98;margin:20px 0;letter-spacing:-4px}
 .hero h1 span{color:var(--gold)}
-.hero p{
- color:#c0c0c0;
- margin-top:13px;
- font-size:13px;
-}
-.hero .credit{
- margin-top:20px;
- font-size:12px;
- color:#ddd;
-}
-.credit b{color:var(--gold)}
-.container{
- max-width:1250px;
- margin:auto;
- padding:30px 20px 60px;
-}
-.section-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- margin-bottom:18px;
-}
-.section-head h2{
- font-size:20px;
- color:#eee;
-}
-.section-head span{
- font-size:10px;
- letter-spacing:2px;
- color:var(--gold);
-}
-.tools-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:13px;
-}
-.tool{
- background:linear-gradient(145deg,#191b21,#101115);
- border:1px solid var(--line);
- border-radius:14px;
- padding:19px;
- min-height:116px;
- transition:.2s;
- cursor:pointer;
-}
-.tool:hover,.tool.selected{
- border-color:#c5a46b;
- transform:translateY(-2px);
- background:linear-gradient(145deg,#29241b,#121318);
-}
-.tool .symbol{
- font-size:23px;
- color:var(--gold);
- margin-bottom:13px;
-}
-.tool h3{font-size:14px;margin-bottom:6px}
-.tool p{font-size:11px;color:var(--muted);line-height:1.5}
-.editor{
- margin-top:30px;
- border:1px solid #c5a46b55;
- background:#101217;
- border-radius:18px;
- overflow:hidden;
-}
-.editor-head{
- padding:20px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid var(--line);
-}
-.editor-head h2{font-size:19px}
-.editor-head span{font-size:10px;color:var(--gold)}
-.editor-body{padding:18px}
-.preview{
- min-height:240px;
- max-height:480px;
- background:#08090c;
- border:1px dashed #75664c;
- border-radius:12px;
- display:flex;
- justify-content:center;
- align-items:center;
- overflow:hidden;
- position:relative;
-}
-.preview img{
- max-width:100%;
- max-height:460px;
- object-fit:contain;
- display:none;
-}
-.empty{
- text-align:center;
- color:#92939a;
- line-height:2;
- padding:20px;
-}
-.empty b{
- display:block;
- color:var(--gold);
- font-size:35px;
-}
-.upload-row{
- display:flex;
- gap:10px;
- margin-top:13px;
-}
-.upload-btn{
- flex:1;
- padding:14px;
- background:linear-gradient(110deg,#b99964,#e7d2aa);
- color:#111;
- font-weight:bold;
- text-align:center;
- border-radius:9px;
- cursor:pointer;
- font-size:12px;
-}
-.upload-btn input{display:none}
-.secondary{
- padding:12px 15px;
- border:1px solid var(--line);
- color:#ddd;
- background:#191b21;
- border-radius:9px;
-}
-.tabbar{
- display:flex;
- gap:8px;
- overflow-x:auto;
- padding:17px 0;
- scrollbar-width:none;
-}
-.tab{
- white-space:nowrap;
- padding:11px 17px;
- background:#191b20;
- border:1px solid var(--line);
- color:#bbb;
- border-radius:8px;
- font-size:11px;
-}
-.tab.active{
- color:#e8d1a8;
- border-color:#b99b69;
- background:#30291e;
-}
-.control-area{
- border-top:1px solid var(--line);
- padding-top:18px;
-}
-.control-title{
- font-size:14px;
- color:var(--gold);
- margin-bottom:15px;
-}
-.filters{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:9px;
-}
-.filter{
- background:#202228;
- border:1px solid #ffffff15;
- border-radius:9px;
- color:#ddd;
- padding:13px 5px;
- font-size:11px;
-}
-.filter.active{
- border-color:var(--gold);
- color:var(--gold);
- background:#302a20;
-}
-.filter span{
- display:block;
- font-size:17px;
- margin-bottom:7px;
-}
-.sliders{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:15px;
- margin-top:23px;
-}
-.slider-box{
- background:#191b21;
- padding:13px;
- border-radius:10px;
-}
-.slider-box label{
- display:flex;
- justify-content:space-between;
- font-size:11px;
- color:#ccc;
- margin-bottom:12px;
-}
-.slider-box input{width:100%;accent-color:#d4b77e}
-.actions{
- display:flex;
- flex-wrap:wrap;
- gap:9px;
- margin-top:20px;
-}
-.btn{
- padding:13px 19px;
- border-radius:8px;
- border:1px solid #c4a36e;
- background:transparent;
- color:#e8d1a8;
- font-size:11px;
-}
-.btn.primary{
- background:linear-gradient(110deg,#b99a66,#ead5ae);
- color:#111;
- font-weight:bold;
-}
-.ai-panel{
- margin-top:24px;
- padding:20px;
- border:1px solid var(--line);
- border-radius:14px;
- background:#15171c;
-}
-.ai-panel textarea{
- width:100%;
- min-height:90px;
- background:#090b0f;
- border:1px solid #ffffff20;
- border-radius:9px;
- padding:14px;
- color:white;
- resize:vertical;
- outline:none;
-}
-.ai-panel textarea:focus{border-color:var(--gold)}
-.ai-panel label{
- display:block;
- color:var(--gold);
- font-size:13px;
- margin-bottom:12px;
-}
-.ai-panel input[type=file]{
- display:block;
- width:100%;
- margin:13px 0;
- color:#aaa;
- font-size:11px;
-}
-.status{
- color:#aaa;
- font-size:11px;
- line-height:1.7;
- margin-top:12px;
-}
-footer{
- border-top:1px solid var(--line);
- padding:25px;
- text-align:center;
- color:#85858a;
- font-size:11px;
- letter-spacing:1px;
-}
-@media(max-width:650px){
- .topbar{padding:0 15px;height:65px}
- .brand{font-size:21px}
- .creator{font-size:10px;gap:6px}
- .creator .ig{padding:7px}
- .tools-grid{grid-template-columns:repeat(2,1fr)}
- .container{padding:22px 13px}
- .sliders{grid-template-columns:1fr}
- .filters{grid-template-columns:repeat(3,1fr)}
- .editor-body{padding:12px}
- .hero{min-height:220px}
+.hero p{max-width:510px;color:#777;line-height:1.8;font-size:14px}
+.owner{margin-top:38px;border-left:2px solid var(--gold);padding:8px 0 8px 18px}
+.owner small{font-size:10px;letter-spacing:3px;color:#777}
+.owner h2{font-size:27px;color:var(--gold);margin:8px 0}
+.owner a{font-size:13px;color:#222;text-decoration:none}
+.wrap{max-width:1100px;margin:auto;padding:55px 6%}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:25px}
+.section-top h2{font-size:30px;margin:8px 0}
+.section-top p{font-size:12px;color:#888}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.tool{background:#faf9f6;border:1px solid #eee;padding:22px 16px;border-radius:13px;min-height:115px}
+.tool b{display:block;margin:10px 0 6px;font-size:14px}
+.tool small{color:#888;font-size:11px}
+.tool .ico{font-size:22px;color:var(--gold)}
+.editor{background:#f7f6f3;border:1px solid #e9e5dc;border-radius:18px;padding:20px}
+.preview{background:#e9e8e5;border-radius:12px;min-height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#preview{max-width:100%;max-height:440px;display:none;object-fit:contain}
+.placeholder{text-align:center;color:#888;padding:35px}
+.upload{display:inline-block;background:#171717;color:white;padding:13px 19px;border-radius:7px;font-size:12px;cursor:pointer;margin-top:12px}
+.upload input{display:none}
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.panel{background:white;border:1px solid #eee;border-radius:12px;padding:17px}
+.panel h3{font-size:13px;margin:0 0 15px}
+.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.filters button,.actions button,.effects button{border:1px solid #e7e3dc;background:#fff;padding:10px 7px;border-radius:7px;font-size:11px;cursor:pointer;color:#333}
+button.active,button:hover{background:#171717!important;color:white!important;border-color:#171717!important}
+.control{margin:14px 0}
+.control label{display:flex;justify-content:space-between;font-size:11px;color:#777;margin-bottom:7px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.effects{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.actions button.primary{background:var(--gold);color:white;border-color:var(--gold)}
+select{padding:10px;border:1px solid #ddd;border-radius:7px;width:100%;background:white}
+.social{background:#171717;color:white;border-radius:15px;padding:25px;margin-top:20px}
+.social h2{margin:0 0 8px;font-size:23px}
+.social p{color:#aaa;font-size:12px}
+#likeBtn{background:var(--gold);border:0;border-radius:7px;color:white;padding:12px 18px;cursor:pointer}
+#commentInput{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;margin:12px 0}
+#comments{color:#ddd;font-size:13px}
+.comment{padding:10px 0;border-bottom:1px solid #444}
+footer{text-align:center;padding:30px;color:#999;font-size:11px;border-top:1px solid #eee}
+@media(max-width:700px){
+ header{padding:0 5%;height:65px}nav{gap:10px;font-size:10px}
+ .hero{padding:55px 7%}.tools{grid-template-columns:repeat(2,1fr)}
+ .editor-grid{grid-template-columns:1fr}.wrap{padding:40px 5%}
+ .section-top h2{font-size:24px}
 }
 </style>
 </head>
-
 <body>
-
-<header class="topbar">
- <div class="brand">
-  AIVEX
-  <small>CREATIVE INTELLIGENCE</small>
- </div>
- <div class="creator">
-  <span>BY <strong>Yafizwani</strong></span>
-  <a class="ig" href="https://instagram.com/ayooooafterhrs" target="_blank">◎ @ayooooafterhrs</a>
- </div>
+<header>
+ <div class="logo">AI<span>VEX</span></div>
+ <nav>
+  <a href="#tools">TOOLS</a>
+  <a href="#editor">PHOTO EDITOR</a>
+  <a href="#community">COMMUNITY</a>
+ </nav>
 </header>
 
 <section class="hero">
- <div class="hero-content">
-  <div class="eyebrow">NEXT GENERATION CREATIVE STUDIO</div>
-  <h1>CREATE <span>WITHOUT</span><br>LIMITS.</h1>
-  <p>One platform. Endless creative possibilities.</p>
-  <div class="credit">Designed & created by <b>Yafizwani</b> · Kashmir</div>
+ <div class="eyebrow">THE CREATIVE SPACE</div>
+ <h1>Create.<br>Edit.<br><span>Elevate.</span></h1>
+ <p>AIVEX is a creative studio for editing photos, exploring visual effects and creating something unique. Simple tools. Creative freedom.</p>
+ <div class="owner">
+  <small>WEBSITE OWNER & CREATOR</small>
+  <h2>Yafizwani</h2>
+  <a href="https://instagram.com/ayooooafterhrs" target="_blank">@ayooooafterhrs ↗</a>
  </div>
 </section>
 
-<main class="container">
-
- <div class="section-head">
-  <h2>Explore Studio</h2>
-  <span>01 / AI TOOLS</span>
+<section class="wrap" id="tools">
+ <div class="section-top"><div><div class="eyebrow">EXPLORE</div><h2>Creative Tools</h2></div><p>Made for your ideas.</p></div>
+ <div class="tools">
+  <div class="tool"><div class="ico">✦</div><b>Free Photo Editor</b><small>Edit, enhance and export photos.</small></div>
+  <div class="tool"><div class="ico">◈</div><b>AI Photo Editor</b><small>AI editing workspace.</small></div>
+  <div class="tool"><div class="ico">▧</div><b>Image to Video</b><small>Bring still images to life.</small></div>
+  <div class="tool"><div class="ico">✧</div><b>Text to Image</b><small>Turn ideas into visuals.</small></div>
+  <div class="tool"><div class="ico">▶</div><b>AI Video Editor</b><small>Video creation workspace.</small></div>
+  <div class="tool"><div class="ico">◉</div><b>Background Remover</b><small>Isolate your subject.</small></div>
+  <div class="tool"><div class="ico">◌</div><b>Photo Effects</b><small>Explore creative looks.</small></div>
+  <div class="tool"><div class="ico">⬡</div><b>Image Enhancer</b><small>Improve image appearance.</small></div>
  </div>
+</section>
 
- <section class="tools-grid">
-
-  <div class="tool selected" data-mode="photo">
-   <div class="symbol">✧</div>
-   <h3>AI Photo Editor</h3>
-   <p>Enhance and transform your images.</p>
+<section class="wrap" id="editor">
+ <div class="section-top"><div><div class="eyebrow">YOUR CREATIVE WORKSPACE</div><h2>Free Photo Editor</h2></div><p>Upload. Customize. Download.</p></div>
+ <div class="editor">
+  <div class="preview">
+   <div class="placeholder" id="placeholder">✧<br><br>Your photo preview appears here<br><label class="upload">UPLOAD PHOTO<input type="file" id="file" accept="image/*"></label></div>
+   <img id="preview" alt="Photo preview">
   </div>
-
-  <div class="tool" data-mode="free">
-   <div class="symbol">◈</div>
-   <h3>Free Photo Editor</h3>
-   <p>Professional filters and manual controls.</p>
-  </div>
-
-  <div class="tool" data-mode="imagevideo">
-   <div class="symbol">▷</div>
-   <h3>Image to Video</h3>
-   <p>Turn still images into motion.</p>
-  </div>
-
-  <div class="tool" data-mode="textimage">
-   <div class="symbol">✎</div>
-   <h3>Text to Image</h3>
-   <p>Create visuals from your ideas.</p>
-  </div>
-
-  <div class="tool" data-mode="video">
-   <div class="symbol">▣</div>
-   <h3>AI Video Editor</h3>
-   <p>Creative video editing workspace.</p>
-  </div>
-
-  <div class="tool" data-mode="background">
-   <div class="symbol">◉</div>
-   <h3>Background Remover</h3>
-   <p>Isolate subjects from backgrounds.</p>
-  </div>
-
-  <div class="tool" data-mode="effects">
-   <div class="symbol">✺</div>
-   <h3>Photo Effects</h3>
-   <p>Explore cinematic looks and styles.</p>
-  </div>
-
-  <div class="tool" data-mode="color">
-   <div class="symbol">◌</div>
-   <h3>Color Grading</h3>
-   <p>Fine-tune the look of your images.</p>
-  </div>
-
-  <div class="tool" data-mode="upscale">
-   <div class="symbol">⤢</div>
-   <h3>AI Image Upscaler</h3>
-   <p>High-resolution image enhancement.</p>
-  </div>
-
- </section>
-
- <section class="editor" id="studio">
-
-  <div class="editor-head">
-   <h2 id="editorTitle">Photo Editor Studio</h2>
-   <span>CREATIVE WORKSPACE</span>
-  </div>
-
-  <div class="editor-body">
-
-   <div class="section-head">
-    <h2 style="font-size:14px">Live Canvas</h2>
-    <span>PREVIEW</span>
-   </div>
-
-   <div class="preview">
-    <div class="empty" id="empty">
-     <b>✧</b>
-     Upload an image to start creating
+  <div class="editor-grid">
+   <div class="panel">
+    <h3>01 — FILTER COLLECTION</h3>
+    <div class="filters" id="filters">
+     <button class="active" data-filter="none">Original</button>
+     <button data-filter="vintage">Vintage</button>
+     <button data-filter="bw">B&W</button>
+     <button data-filter="cinema">Cinema</button>
+     <button data-filter="warm">Warm</button>
+     <button data-filter="cool">Cool</button>
+     <button data-filter="fade">Fade</button>
+     <button data-filter="noir">Noir</button>
+     <button data-filter="dream">Dream</button>
+     <button data-filter="gold">Golden</button>
+     <button data-filter="soft">Soft</button>
+     <button data-filter="vivid">Vivid</button>
     </div>
-    <img id="photo" alt="Your edited image">
    </div>
-
-   <div class="upload-row">
-    <label class="upload-btn">
-     + Upload Image
-     <input type="file" id="imageInput" accept="image/*">
-    </label>
-    <button class="secondary" id="reset">Reset</button>
+   <div class="panel">
+    <h3>02 — IMAGE ADJUSTMENTS</h3>
+    <div class="control"><label>Brightness <span id="brightnessVal">100%</span></label><input type="range" id="brightness" min="0" max="200" value="100"></div>
+    <div class="control"><label>Contrast <span id="contrastVal">100%</span></label><input type="range" id="contrast" min="0" max="200" value="100"></div>
+    <div class="control"><label>Saturation <span id="saturationVal">100%</span></label><input type="range" id="saturation" min="0" max="200" value="100"></div>
+    <div class="control"><label>Blur <span id="blurVal">0px</span></label><input type="range" id="blur" min="0" max="10" value="0"></div>
+    <div class="control"><label>Sepia <span id="sepiaVal">0%</span></label><input type="range" id="sepia" min="0" max="100" value="0"></div>
    </div>
-
-   <div class="tabbar">
-    <button class="tab active" data-tab="filters">Filters</button>
-    <button class="tab" data-tab="adjust">Adjustments</button>
-    <button class="tab" data-tab="effects">Effects</button>
-    <button class="tab" data-tab="transform">Transform</button>
+   <div class="panel">
+    <h3>03 — CREATIVE EFFECTS</h3>
+    <div class="effects">
+     <button data-effect="sharpen">Sharp look</button>
+     <button data-effect="soft">Soft glow</button>
+     <button data-effect="mono">Monochrome</button>
+     <button data-effect="warm">Warm tone</button>
+     <button data-effect="cool">Cool tone</button>
+     <button data-effect="fade">Matte fade</button>
+    </div>
    </div>
-
-   <div class="control-area" id="filterArea">
-    <div class="control-title">Premium Filter Collection</div>
-    <div class="filters" id="filterGrid"></div>
-   </div>
-
-   <div class="control-area" id="adjustArea" hidden>
-    <div class="control-title">Image Adjustments</div>
-    <div class="sliders" id="sliders"></div>
-   </div>
-
-   <div class="control-area" id="effectsArea" hidden>
-    <div class="control-title">Creative Effects</div>
-    <div class="filters" id="effectGrid"></div>
-   </div>
-
-   <div class="control-area" id="transformArea" hidden>
-    <div class="control-title">Image Transform</div>
+   <div class="panel">
+    <h3>04 — TRANSFORM</h3>
     <div class="actions">
-     <button class="btn" id="rotate">↻ Rotate</button>
-     <button class="btn" id="flip">⇋ Flip</button>
-     <button class="btn" id="mirror">↔ Mirror</button>
+     <button id="rotate">↻ Rotate</button>
+     <button id="flip">⇋ Flip</button>
+     <button id="reset">Reset all</button>
+    </div>
+    <div class="control" style="margin-top:20px">
+     <label>Image shape</label>
+     <select id="ratio">
+      <option value="original">Original size</option>
+      <option value="1">Square — 1:1</option>
+      <option value="1.777">Landscape — 16:9</option>
+      <option value=".8">Portrait — 4:5</option>
+     </select>
     </div>
    </div>
-
-   <div class="actions">
-    <button class="btn" id="resetAll">Reset All</button>
-    <button class="btn primary" id="download">↓ Export Image</button>
-   </div>
-
-   <div class="ai-panel" id="aiPanel" hidden>
-    <label id="promptLabel">AI Creative Prompt</label>
-    <textarea id="prompt" placeholder="Describe what you want to create..."></textarea>
-    <input type="file" id="aiInput" accept="image/*,video/*" hidden>
-    <button class="btn" id="aiUpload" hidden>+ Add source file</button>
-    <button class="btn primary" id="generate">Generate</button>
-    <p class="status" id="aiStatus">
-     AI generation requires a connected generation API.
-    </p>
-   </div>
-
   </div>
- </section>
-</main>
+  <div class="actions">
+   <button class="primary" id="download">↓ DOWNLOAD EDITED PHOTO</button>
+   <label class="upload">CHANGE PHOTO<input type="file" id="file2" accept="image/*"></label>
+  </div>
+ </div>
+</section>
 
-<footer>
- AIVEX © 2026 · CREATED IN KASHMIR · YAFIZWANI
-</footer>
+<section class="wrap" id="community">
+ <div class="eyebrow">COMMUNITY</div>
+ <h2>Share your thoughts.</h2>
+ <div class="social">
+  <h2>Enjoying AIVEX?</h2>
+  <p>Leave a like and share your feedback.</p>
+  <button id="likeBtn">♡ Like <span id="likeCount">0</span></button>
+  <p>COMMENTS</p>
+  <input id="commentInput" placeholder="Write a comment..." maxlength="300">
+  <button id="sendComment" class="upload">POST COMMENT</button>
+  <div id="comments"></div>
+ </div>
+</section>
+<footer>AIVEX — CREATIVE STUDIO</footer>
 
 <script>
-const $ = id => document.getElementById(id);
-let source = null;
-let filter = '';
-let effect = '';
-let rotation = 0;
-let flipX = 1;
-let mirrorY = 1;
-
-const filters = {
- 'Original':'none',
- 'Cinematic':'contrast(1.2) saturate(.85)',
- 'Golden Hour':'sepia(.3) saturate(1.3) brightness(1.05)',
- 'Vintage':'sepia(.55) contrast(.9)',
- 'Noir':'grayscale(1) contrast(1.3)',
- 'Moody':'brightness(.85) contrast(1.2) saturate(.8)',
- 'Luxury':'contrast(1.12) saturate(1.15)',
- 'Arctic':'hue-rotate(15deg) saturate(.85)',
- 'Warm Film':'sepia(.2) saturate(1.4)',
- 'Soft Glow':'brightness(1.1) saturate(.9)',
- 'Drama':'contrast(1.45) saturate(1.1)',
- 'Matte':'contrast(.85) brightness(1.08)',
- 'Retro':'sepia(.3) contrast(1.1)',
- 'Vivid':'saturate(1.8)',
- 'Fade':'contrast(.8) brightness(1.1)',
- 'Monochrome':'grayscale(1)',
- 'Dream':'brightness(1.15) saturate(1.2)',
- 'Emerald':'hue-rotate(35deg) saturate(1.2)',
- 'Rose':'hue-rotate(-20deg) saturate(1.2)',
- 'Silver':'grayscale(.8) contrast(1.15)'
+const img=document.getElementById('preview');
+const placeholder=document.getElementById('placeholder');
+let chosen='none',rotation=0,flipped=false;
+let values={brightness:100,contrast:100,saturation:100,blur:0,sepia:0};
+const presets={
+ none:'',
+ vintage:'sepia(35%) contrast(90%) saturate(80%)',
+ bw:'grayscale(100%) contrast(115%)',
+ cinema:'contrast(125%) saturate(85%) brightness(90%)',
+ warm:'sepia(18%) saturate(125%)',
+ cool:'hue-rotate(12deg) saturate(90%)',
+ fade:'contrast(85%) brightness(110%) saturate(75%)',
+ noir:'grayscale(100%) contrast(150%)',
+ dream:'brightness(112%) saturate(120%) blur(.3px)',
+ gold:'sepia(30%) saturate(145%) contrast(105%)',
+ soft:'brightness(108%) contrast(88%)',
+ vivid:'saturate(165%) contrast(112%)'
 };
-
-const effects = {
- 'None':'none',
- 'Blur':'blur(2px)',
- 'Sharpen':'contrast(1.3)',
- 'Sepia':'sepia(1)',
- 'Black & White':'grayscale(1)',
- 'Glow':'brightness(1.2)',
- 'Frost':'saturate(.5) brightness(1.1)',
- 'High Contrast':'contrast(1.6)',
- 'Soft Focus':'blur(1px)',
- 'Color Pop':'saturate(2)',
- 'Fade':'opacity(.9)',
- 'Night':'brightness(.7) contrast(1.3)'
-};
-
-const filterGrid=$('filterGrid');
-Object.entries(filters).forEach(([name,value])=>{
- const b=document.createElement('button');
- b.className='filter';
- b.innerHTML='<span>✧</span>'+name;
- b.onclick=()=>{
-  filter=value;
-  document.querySelectorAll('#filterGrid button').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');
-  render();
- };
- filterGrid.appendChild(b);
-});
-
-Object.entries(effects).forEach(([name,value])=>{
- const b=document.createElement('button');
- b.className='filter';
- b.innerHTML='<span>◈</span>'+name;
- b.onclick=()=>{
-  effect=value;
-  document.querySelectorAll('#effectGrid button').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');
-  render();
- };
- $('effectGrid').appendChild(b);
-});
-
-const controls=[
- ['Brightness',50,150,100,'%'],
- ['Contrast',50,200,100,'%'],
- ['Saturation',0,200,100,'%'],
- ['Exposure',50,150,100,'%'],
- ['Warmth',0,200,100,'%'],
- ['Blur',0,8,0,'px'],
- ['Grayscale',0,100,0,'%'],
- ['Sepia',0,100,0,'%']
-];
-
-const values={};
-controls.forEach(([name,min,max,start,unit])=>{
- values[name]=start;
- const box=document.createElement('div');
- box.className='slider-box';
- const label=document.createElement('label');
- const title=document.createElement('span');
- title.textContent=name;
- const val=document.createElement('span');
- val.textContent=start+unit;
- label.append(title,val);
- const input=document.createElement('input');
- input.type='range';
- input.min=min;
- input.max=max;
- input.value=start;
- input.oninput=()=>{
-  values[name]=Number(input.value);
-  val.textContent=input.value+unit;
-  render();
- };
- box.append(label,input);
- $('sliders').appendChild(box);
-});
-
-function render(){
- const v=values;
- const adjustments=
- `brightness(${v.Brightness*v.Exposure/10000}) `+
- `contrast(${v.Contrast}%) `+
- `saturate(${v.Saturation}%) `+
- `sepia(${v.Sepia}%) `+
- `grayscale(${v.Grayscale}%) `+
- `blur(${v.Blur}px)`;
-
- $('photo').style.filter=
- [filter,adjustments,effect].filter(Boolean).join(' ');
-
- $('photo').style.transform=
- `rotate(${rotation}deg) scale(${flipX},${mirrorY})`;
-}
-
-$('imageInput').onchange=e=>{
- const file=e.target.files[0];
+function loadPhoto(file){
  if(!file)return;
- if(!file.type.startsWith('image/')){
-  alert('Choose a valid image');
-  return;
- }
- const reader=new FileReader();
- reader.onload=()=>{
-  source=reader.result;
-  $('photo').src=source;
-  $('photo').style.display='block';
-  $('empty').style.display='none';
-  reset();
- };
- reader.readAsDataURL(file);
-};
-
-function reset(){
- filter='';
- effect='';
- rotation=0;
- flipX=1;
- mirrorY=1;
- controls.forEach(([name,,,,],i)=>{
-  values[name]=controls[i][3];
- });
- document.querySelectorAll('.slider-box input').forEach((input,i)=>{
-  input.value=controls[i][3];
- });
- document.querySelectorAll('.slider-box label span:last-child').forEach((span,i)=>{
-  span.textContent=controls[i][3]+controls[i][4];
- });
- document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
- render();
+ const url=URL.createObjectURL(file);
+ img.src=url;img.style.display='block';placeholder.style.display='none';
+ reset();
 }
-$('reset').onclick=reset;
-$('resetAll').onclick=reset;
-
-$('rotate').onclick=()=>{
- rotation=(rotation+90)%360;
- render();
-};
-$('flip').onclick=()=>{
- flipX*=-1;
- render();
-};
-$('mirror').onclick=()=>{
- mirrorY*=-1;
- render();
-};
-
-$('download').onclick=()=>{
- if(!source){
-  alert('Upload an image first');
-  return;
- }
- const img=new Image();
- img.onload=()=>{
-  const canvas=document.createElement('canvas');
-  const sideways=rotation%180!==0;
-  canvas.width=sideways?img.naturalHeight:img.naturalWidth;
-  canvas.height=sideways?img.naturalWidth:img.naturalHeight;
-  const ctx=canvas.getContext('2d');
-  ctx.translate(canvas.width/2,canvas.height/2);
-  ctx.rotate(rotation*Math.PI/180);
-  ctx.scale(flipX,mirrorY);
-  ctx.filter=[
-   filter,
-   `brightness(${values.Brightness*values.Exposure/10000})`,
-   `contrast(${values.Contrast}%)`,
-   `saturate(${values.Saturation}%)`,
-   `sepia(${values.Sepia}%)`,
-   `grayscale(${values.Grayscale}%)`,
-   `blur(${values.Blur}px)`,
-   effect
-  ].filter(Boolean).join(' ');
-  ctx.drawImage(img,-img.width/2,-img.height/2);
-  const a=document.createElement('a');
-  a.download='AIVEX-CREATION.png';
-  a.href=canvas.toDataURL('image/png');
-  a.click();
- };
- img.src=source;
-};
-
-const tabNames=['filters','adjust','effects','transform'];
-document.querySelectorAll('.tab').forEach(tab=>{
- tab.onclick=()=>{
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  tab.classList.add('active');
-  tabNames.forEach(name=>{
-   $(name+'Area').hidden=name!==tab.dataset.tab;
-  });
+document.getElementById('file').onchange=e=>loadPhoto(e.target.files[0]);
+document.getElementById('file2').onchange=e=>loadPhoto(e.target.files[0]);
+function update(){
+ img.style.filter=`${presets[chosen]} brightness(${values.brightness}%) contrast(${values.contrast}%) saturate(${values.saturation}%) blur(${values.blur}px) sepia(${values.sepia}%)`;
+ img.style.transform=`rotate(${rotation}deg) scaleX(${flipped?-1:1})`;
+}
+Object.keys(values).forEach(key=>{
+ const el=document.getElementById(key);
+ el.oninput=()=>{
+  values[key]=el.value;
+  document.getElementById(key+'Val').textContent=el.value+(key==='blur'?'px':'%');
+  update();
  };
 });
-
-const modes={
- photo:['AI Photo Editor','Describe how you want to transform your photo.','image/*'],
- free:['Free Photo Editor','Upload an image and use the editing tools above.','image/*'],
- imagevideo:['Image to Video','Describe the motion you want in your image.','image/*'],
- textimage:['Text to Image','Describe the image you want to generate.',''],
- video:['AI Video Editor','Describe your video editing idea.','video/*'],
- background:['Background Remover','Upload a photo to remove its background.','image/*'],
- effects:['Photo Effects','Describe the effect you want.','image/*'],
- color:['AI Color Grading','Describe your desired color style.','image/*'],
- upscale:['AI Image Upscaler','Describe the enhancement you need.','image/*']
-};
-
-let currentMode='photo';
-document.querySelectorAll('.tool').forEach(tool=>{
- tool.onclick=()=>{
-  currentMode=tool.dataset.mode;
-  document.querySelectorAll('.tool').forEach(t=>t.classList.remove('selected'));
-  tool.classList.add('selected');
-  $('editorTitle').textContent=modes[currentMode][0];
-  $('aiPanel').hidden=currentMode==='free';
-  $('promptLabel').textContent=modes[currentMode][0]+' Prompt';
-  $('prompt').placeholder=modes[currentMode][1];
-  $('aiInput').accept=modes[currentMode][2];
-  $('aiInput').value='';
-  $('aiUpload').hidden=currentMode==='textimage';
-  $('aiStatus').textContent=
-   'Connect a compatible AI API to enable generation.';
-  if(currentMode==='free'){
-   $('filterArea').hidden=false;
-   $('adjustArea').hidden=true;
-   $('effectsArea').hidden=true;
-   $('transformArea').hidden=true;
-   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-   document.querySelector('[data-tab="filters"]').classList.add('active');
-  }
-  $('studio').scrollIntoView({behavior:'smooth'});
- };
+document.querySelectorAll('[data-filter]').forEach(btn=>btn.onclick=()=>{
+ chosen=btn.dataset.filter;
+ document.querySelectorAll('[data-filter]').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');update();
 });
-
-$('aiUpload').onclick=()=>$('aiInput').click();
-
-$('generate').onclick=()=>{
- $('aiStatus').textContent=
- 'AI service is not connected yet. Add your image or video generation API endpoint to enable this feature.';
+document.querySelectorAll('[data-effect]').forEach(btn=>btn.onclick=()=>{
+ const effect=btn.dataset.effect;
+ const map={sharpen:'vivid',soft:'dream',mono:'bw',warm:'warm',cool:'cool',fade:'fade'};
+ chosen=map[effect];update();
+});
+document.getElementById('rotate').onclick=()=>{rotation=(rotation+90)%360;update()};
+document.getElementById('flip').onclick=()=>{flipped=!flipped;update()};
+document.getElementById('ratio').onchange=e=>{
+ const v=e.target.value;
+ img.style.aspectRatio=v==='original'?'auto':v;
+ img.style.objectFit='contain';
+};
+function reset(){
+ chosen='none';rotation=0;flipped=false;
+ values={brightness:100,contrast:100,saturation:100,blur:0,sepia:0};
+ Object.keys(values).forEach(k=>{
+  document.getElementById(k).value=values[k];
+  document.getElementById(k+'Val').textContent=values[k]+(k==='blur'?'px':'%');
+ });
+ document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='none'));
+ img.style.aspectRatio='auto';update();
+}
+document.getElementById('reset').onclick=reset;
+document.getElementById('download').onclick=()=>{
+ if(!img.src){alert('Please upload a photo first.');return;}
+ const canvas=document.createElement('canvas');
+ const w=img.naturalWidth,h=img.naturalHeight;
+ const sideways=rotation%180!==0;
+ canvas.width=sideways?h:w;canvas.height=sideways?w:h;
+ const ctx=canvas.getContext('2d');
+ ctx.translate(canvas.width/2,canvas.height/2);
+ ctx.rotate(rotation*Math.PI/180);
+ ctx.scale(flipped?-1:1,1);
+ ctx.filter=`${presets[chosen]} brightness(${values.brightness}%) contrast(${values.contrast}%) saturate(${values.saturation}%) blur(${values.blur}px) sepia(${values.sepia}%)`;
+ ctx.drawImage(img,-w/2,-h/2,w,h);
+ const a=document.createElement('a');
+ a.download='aivex-edited-photo.png';a.href=canvas.toDataURL('image/png');a.click();
+};
+// Demo likes and comments are saved in this browser only.
+const likeKey='aivex_likes',commentKey='aivex_comments';
+let liked=localStorage.getItem('aivex_liked')==='yes';
+let likes=Number(localStorage.getItem(likeKey)||0);
+function drawLikes(){
+ document.getElementById('likeCount').textContent=likes;
+ document.getElementById('likeBtn').textContent=(liked?'♥ Liked ':'♡ Like ')+likes;
+}
+drawLikes();
+document.getElementById('likeBtn').onclick=()=>{
+ if(liked){likes=Math.max(0,likes-1);liked=false;}
+ else{likes++;liked=true;}
+ localStorage.setItem(likeKey,likes);
+ localStorage.setItem('aivex_liked',liked?'yes':'no');
+ drawLikes();
+};
+let comments=JSON.parse(localStorage.getItem(commentKey)||'[]');
+function drawComments(){
+ document.getElementById('comments').innerHTML=comments.map(c=>'<div class="comment"></div>').join('');
+ [...document.querySelectorAll('.comment')].forEach((el,i)=>el.textContent=comments[i]);
+}
+drawComments();
+document.getElementById('sendComment').onclick=()=>{
+ const input=document.getElementById('commentInput');
+ const value=input.value.trim();
+ if(!value)return;
+ comments.push(value);
+ localStorage.setItem(commentKey,JSON.stringify(comments));
+ input.value='';drawComments();
 };
 </script>
 </body>
