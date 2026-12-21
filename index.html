@@ -177,7 +177,38 @@ footer{text-align:center;padding:30px;color:#999;font-size:11px;border-top:1px s
 
   </div>
 </section>
+<section class="wrap" id="photo-effects">
+  <div class="section-top">
+    <div>
+      <div class="eyebrow">CREATIVE STUDIO</div>
+      <h2>Photo Effects</h2>
+    </div>
+    <p>Give your photos a new look.</p>
+  </div>
 
+  <div class="editor">
+    <label class="upload">
+      UPLOAD PHOTO
+      <input type="file" id="effectFile" accept="image/*">
+    </label>
+
+    <div class="preview" style="margin-top:20px">
+      <img id="effectPreview" alt="Photo effects preview"
+      style="max-width:100%;max-height:400px;display:none">
+    </div>
+
+    <div class="effects" style="margin-top:20px">
+      <button type="button" data-photo-effect="none">Original</button>
+      <button type="button" data-photo-effect="grayscale(100%)">B&W</button>
+      <button type="button" data-photo-effect="sepia(100%)">Vintage</button>
+      <button type="button" data-photo-effect="contrast(140%)">Contrast</button>
+      <button type="button" data-photo-effect="saturate(180%)">Vivid</button>
+      <button type="button" data-photo-effect="brightness(115%)">Bright</button>
+    </div>
+
+    <button type="button" class="upload" id="effectDownload">DOWNLOAD PHOTO</button>
+  </div>
+</section>
 
 <section class="wrap" id="editor">
  <div class="section-top"><div><div class="eyebrow">YOUR CREATIVE WORKSPACE</div><h2>Free Photo Editor</h2></div><p>Upload. Customize. Download.</p></div>
