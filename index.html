@@ -299,5 +299,25 @@ document.getElementById('sendComment').onclick=()=>{
  input.value='';drawComments();
 };
 </script>
+ <script>
+const AIVEX_API = "https://aivex-api-57uc.onrender.com";
+
+async function checkAIVEXBackend() {
+    try {
+        const response = await fetch(AIVEX_API);
+        const data = await response.json();
+
+        console.log("AIVEX Backend:", data);
+
+        if (data.status === "online") {
+            console.log("AIVEX Backend Connected Successfully!");
+        }
+    } catch (error) {
+        console.error("AIVEX Connection Failed:", error);
+    }
+}
+
+checkAIVEXBackend();
+ </script>
 </body>
 </html>
