@@ -458,10 +458,12 @@ document.getElementById('effectDownload').onclick = function() {
   ctx.drawImage(effectPreview, 0, 0);
 
   const link = document.createElement('a');
-  link.download = 'aivex-photo-effects.png';
+    link.download = 'aivex-photo-effects.png';
   link.href = canvas.toDataURL('image/png');
   link.click();
- const enhancerFile = document.getElementById('enhancerFile');
+};
+
+const enhancerFile = document.getElementById('enhancerFile');
 const enhancerPreview = document.getElementById('enhancerPreview');
 const enhanceButton = document.getElementById('enhanceImage');
 const downloadButton = document.getElementById('downloadEnhanced');
