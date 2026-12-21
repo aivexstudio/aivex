@@ -433,7 +433,7 @@ effectFile.onchange = function(e) {
   const file = e.target.files[0];
   if (!file) return;
 
-  effectPreview.src = URL.createObjectURL(file);
+  effectPreview.src =URL.createObjectURL(file);
   effectPreview.style.display = 'block';
 };
 
