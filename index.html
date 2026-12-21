@@ -4,419 +4,349 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AIVEX — Create. Edit. Explore.</title>
+<title>AIVEX | Premium AI Studio</title>
+
 <style>
-:root{
-  --gold:#c99a43;
-  --gold2:#f0d17b;
-  --silver:#d9dadd;
-  --ink:#171717;
-  --muted:#777;
-  --white:#fff;
-  --bg:#faf9f7;
-}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
 body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--ink);
+ background:#08090b;color:#f4f4f4;
+ font-family:Arial,sans-serif;
 }
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.layout{display:flex;min-height:100vh}
-.sidebar{
-  width:230px;flex-shrink:0;
-  background:#fff;border-right:1px solid #e8e6e2;
-  padding:25px 17px;display:flex;flex-direction:column;
+header{
+ padding:25px 6%;
+ border-bottom:1px solid #34312a;
+ background:#0c0d0f;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:18px;
 }
-.brand{
-  font-family:Georgia,serif;font-size:39px;
-  letter-spacing:-2px;text-align:center;
-  margin:5px 0 35px;
+.brand{font-size:27px;letter-spacing:3px;color:#d8b66b}
+.profile{text-align:right;font-size:13px;color:#aaa;line-height:1.8}
+.profile strong{color:#d8b66b;font-size:17px}
+.profile a{color:#d8b66b;text-decoration:none}
+.hero{text-align:center;padding:65px 15px 45px}
+.hero h1{font-size:clamp(35px,7vw,58px);letter-spacing:3px}
+.gold{color:#d8b66b}
+.hero p{color:#999;margin-top:14px;line-height:1.7}
+.container{max-width:1100px;margin:auto;padding:25px 18px}
+.section-title{font-size:22px;margin:25px 0 18px}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:15px;
 }
-.brand small{
-  display:block;font:9px Arial;letter-spacing:2px;
-  margin-top:2px;
+.card{
+ background:#121417;border:1px solid #302d27;
+ border-radius:13px;padding:22px;
+ transition:.25s;
 }
-.nav{display:grid;gap:8px}
-.nav a{
-  padding:13px 15px;border-radius:13px;
-  display:flex;align-items:center;gap:13px;
-  font-size:15px;transition:.2s;
+.card:hover{border-color:#d8b66b;transform:translateY(-3px)}
+.card h3{font-size:17px;margin-bottom:10px;color:#e4c47e}
+.card p{font-size:13px;color:#999;line-height:1.6}
+button,.tool-link{
+ background:#d8b66b;color:#111;border:0;
+ padding:12px 17px;border-radius:7px;
+ font-weight:bold;cursor:pointer;
+ text-decoration:none;display:inline-block;
+ font-size:13px;
 }
-.nav a:hover,.nav a.active{
-  background:linear-gradient(110deg,#b98732,#f1d17b);
-  color:white;box-shadow:0 4px 12px #c69a4440;
+button:hover,.tool-link:hover{background:#f1d797}
+.secondary{background:#24262a;color:white;border:1px solid #555}
+.editor{
+ background:#111316;border:1px solid #39352c;
+ border-radius:15px;padding:20px;margin-top:20px;
 }
-.nav .ico{width:21px;text-align:center;font-size:19px}
-.profile-mini{
-  margin-top:auto;text-align:center;padding:15px 8px;
-  border:1px solid #e9e5df;border-radius:18px;background:#fff;
+.upload{
+ border:1px dashed #b99a58;padding:35px 15px;
+ text-align:center;border-radius:12px;
+ color:#c8aa6c;margin-bottom:20px;
 }
-.avatar{
-  width:65px;height:65px;border-radius:50%;
-  object-fit:cover;border:3px solid var(--gold);
+.preview{
+ min-height:220px;background:#08090b;
+ border:1px solid #333;border-radius:10px;
+ display:flex;align-items:center;justify-content:center;
+ overflow:hidden;padding:10px;
 }
-.profile-mini h3{font: bold 17px Georgia;margin:7px 0 3px}
-.profile-mini p{font-size:12px;color:var(--gold)}
-.profile-mini a{font-size:12px;display:block;margin-top:8px}
-.premium-mini{
-  margin-top:12px;background:#111;color:white;
-  border-radius:15px;padding:15px;font-size:13px;
-  display:flex;justify-content:space-between;align-items:center;
+canvas{max-width:100%;max-height:500px;object-fit:contain}
+.controls{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:18px;margin-top:22px;
 }
-.main{flex:1;min-width:0;padding:24px 20px}
-.topbar{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;margin-bottom:25px;
+.control label{display:block;color:#c9ad70;font-size:13px;margin-bottom:9px}
+input[type=range]{width:100%;accent-color:#d8b66b}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+select{
+ background:#222;color:white;border:1px solid #555;
+ padding:11px;border-radius:6px;width:100%;
 }
-.search{
-  max-width:780px;flex:1;background:#fff;
-  border:1px solid #d8d8d8;border-radius:30px;
-  padding:13px 18px;display:flex;gap:10px;
-}
-.search input{border:0;outline:0;width:100%;background:transparent}
-.top-actions{display:flex;align-items:center;gap:20px}
-.top-actions button{border:0;background:none;font-size:22px}
-.top-actions .avatar{width:45px;height:45px}
-.hero-row{display:grid;grid-template-columns:minmax(0,1fr) 195px;gap:12px}
-.hero{
-  min-height:270px;border-radius:22px;padding:30px;
-  position:relative;overflow:hidden;
-  background:
-  radial-gradient(ellipse at 75% 0%,#fff 0,#eee9df 35%,transparent 65%),
-  linear-gradient(115deg,#fff 25%,#f4f1eb 60%,#fff 100%);
-  border:1px solid #e9e4dc;
-  box-shadow:0 8px 24px #00000008;
-}
-.hero:before{
-  content:"";position:absolute;width:520px;height:180px;
-  right:-120px;top:80px;border:13px solid #d6d6d6;
-  border-left-color:transparent;border-bottom-color:#d7b46c;
-  border-radius:50%;transform:rotate(-18deg);opacity:.6;
-}
-.hero:after{
-  content:"";position:absolute;width:370px;height:130px;
-  right:20px;top:-65px;border:10px solid #e5c57c;
-  border-left-color:transparent;border-radius:50%;
-  transform:rotate(18deg);opacity:.65;
-}
-.hero-content{position:relative;z-index:1}
-.pill{
-  display:inline-block;border:1px solid #e5d5b4;
-  border-radius:30px;padding:8px 13px;background:#ffffffc9;
-  font-size:12px;margin-bottom:20px;
-}
-.hero h1{font: bold clamp(35px,4vw,54px) Georgia;letter-spacing:-2px}
-.hero h1 span{color:#b8893c}
-.hero p{font-size:17px;margin:10px 0 20px}
-.gold-btn{
-  border:0;border-radius:30px;padding:13px 25px;
-  color:white;font-weight:bold;
-  background:linear-gradient(110deg,#b78632,#f0d17b);
-  box-shadow:0 5px 12px #c99a4340;
-}
-.owner-card{
-  background:#fff;border:1px solid #e9e5df;
-  border-radius:20px;padding:18px 10px;text-align:center;
-  box-shadow:0 5px 20px #00000008;
-}
-.owner-card .avatar{width:90px;height:90px}
-.owner-card h2{font: bold 20px Georgia;margin:7px 0}
-.owner-card p{font-size:12px;color:var(--gold)}
-.owner-card .social{font-size:12px;margin:10px 0}
-.stats{display:flex;justify-content:space-around;margin-top:14px;font-size:11px}
-.stats strong{display:block;font-size:15px}
-.section{margin-top:28px}
-.section-head{
-  display:flex;justify-content:space-between;align-items:center;
-  margin-bottom:13px;
-}
-.section-head h2{font: bold 23px Georgia}
-.section-head h2:before{
-  content:"";display:inline-block;width:5px;height:25px;
-  background:linear-gradient(var(--gold),#e7c77c);
-  margin-right:12px;vertical-align:middle;border-radius:5px;
-}
-.section-head a{color:#a87826;font-size:13px;font-weight:bold}
-.tools{
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;
-}
-.tool{
-  min-height:135px;border:1px solid #e8e2d8;border-radius:18px;
-  padding:16px;background:
-  linear-gradient(135deg,#fff 55%,#f0eee9 100%);
-  box-shadow:0 5px 12px #0000000b;
-  position:relative;overflow:hidden;transition:.2s;
-}
-.tool:hover{transform:translateY(-4px);border-color:#d1ad68}
-.tool .symbol{
-  width:39px;height:39px;border-radius:50%;
-  background:#f7f2e8;color:#b48736;
-  display:grid;place-items:center;font-size:22px;margin-bottom:12px;
-}
-.tool h3{font-size:15px;margin-bottom:5px}
-.tool p{font-size:11px;color:#666}
-.tool button{
-  position:absolute;right:10px;bottom:10px;
-  width:30px;height:30px;border:1px solid #eee;
-  border-radius:50%;background:white;font-size:17px;
-}
-.lower{
-  display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:14px;
-  margin-top:25px;
-}
-.panel{
-  background:#fff;border:1px solid #e9e5df;
-  border-radius:18px;padding:17px;min-width:0;
-}
-.panel h2{font: bold 20px Georgia;margin-bottom:15px}
-.activity-item{
-  display:flex;align-items:center;gap:12px;
-  padding:12px 0;border-bottom:1px solid #f0eeeb;font-size:13px;
-}
-.activity-item:last-child{border:0}
-.activity-item .symbol{font-size:21px;color:var(--gold)}
-.activity-item small{display:block;color:#888;margin-top:4px}
-.rating{font-size:33px;font-weight:bold}
-.rating span{color:#e4ae35}
-.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.review-card{
-  border:1px solid #eee;border-radius:15px;padding:13px;
-  font-size:12px;box-shadow:0 3px 10px #00000008;
-}
-.review-card strong{display:block;margin-bottom:10px}
-.review-card small{display:block;color:#888;margin-top:12px}
-.write-review select,.write-review textarea{
-  width:100%;padding:12px;border:1px solid #ddd;
-  border-radius:12px;background:#fff;margin-bottom:10px;
-}
-.write-review textarea{height:75px;resize:vertical}
-.write-review button{width:100%}
-.premium{
-  margin-top:15px;background:
-  radial-gradient(circle at 100% 0%,#55401e,transparent 45%),
-  linear-gradient(120deg,#111,#29231a);
-  color:white;border-radius:20px;padding:23px;
-  position:relative;overflow:hidden;
-}
-.premium h2{font: bold 23px Georgia;margin:10px 0}
-.premium p{font-size:13px;color:#ddd;max-width:260px;line-height:1.5}
-.premium button{margin-top:17px;background:linear-gradient(110deg,#c18e37,#f3d37d);border:0;border-radius:25px;padding:12px 20px;font-weight:bold}
-footer{
-  margin-top:25px;border-top:1px solid #e6e2dc;
-  padding:18px 5px;display:flex;justify-content:space-between;
-  gap:12px;flex-wrap:wrap;font-size:12px;color:#666;
-}
-footer strong{color:#a87929}
-#toast{
-  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
-  background:#191919;color:white;padding:12px 20px;
-  border-radius:30px;display:none;z-index:10;font-size:13px;
-}
-@media(max-width:1050px){
- .tools{grid-template-columns:repeat(3,1fr)}
- .lower{grid-template-columns:1fr 1fr}
- .write-review{grid-column:1/-1}
-}
-@media(max-width:700px){
- .layout{display:block}
- .sidebar{width:100%;padding:12px 15px;border-right:0;border-bottom:1px solid #eee}
- .brand{font-size:29px;margin:0 0 10px}
- .brand small{font-size:8px}
- .nav{display:flex;overflow:auto;gap:5px}
- .nav a{white-space:nowrap;padding:10px;font-size:12px}
- .nav .ico{font-size:15px;width:auto}
- .profile-mini,.premium-mini{display:none}
- .main{padding:15px 12px 25px}
- .topbar{margin-bottom:15px}
- .search{padding:11px 13px}
- .top-actions{gap:10px}
- .top-actions .avatar{width:37px;height:37px}
- .hero-row{grid-template-columns:1fr}
- .hero{min-height:250px;padding:23px 18px}
- .hero h1{font-size:38px}
- .hero p{font-size:14px}
- .owner-card{display:none}
- .tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .tool{min-height:130px;padding:13px}
- .tool h3{font-size:13px}
- .lower{grid-template-columns:1fr}
- .write-review{grid-column:auto}
- .review-grid{grid-template-columns:1fr 1fr}
- footer{font-size:11px}
+footer{text-align:center;padding:35px;color:#777;font-size:12px}
+@media(max-width:550px){
+ header{justify-content:center;text-align:center}
+ .profile{text-align:center}
+ .hero{padding-top:45px}
 }
 </style>
 </head>
+
 <body>
-<div class="layout">
-<aside class="sidebar">
-  <div class="brand">AIVEX<small>CREATE · EDIT · EXPLORE</small></div>
-  <nav class="nav">
-    <a class="active" href="#home"><span class="ico">⌂</span>Home</a>
-    <a href="#tools"><span class="ico">▦</span>AI Tools</a>
-    <a href="#tools"><span class="ico">🚀</span>Explore</a>
-    <a href="#activity"><span class="ico">▰</span>Library</a>
-    <a href="#reviews"><span class="ico">☆</span>Reviews</a>
-    <a href="#notifications"><span class="ico">♟</span>Notifications</a>
-    <a href="#reviews"><span class="ico">✉</span>Messages</a>
-    <a href="#premium"><span class="ico">♛</span>Premium</a>
-    <a href="#about"><span class="ico">ⓘ</span>About</a>
-  </nav>
-  <div class="profile-mini">
-    <img class="avatar" src="profile.jpg" alt="Yafiz Wani">
-    <h3>Yafiz Wani</h3>
-    <p>Founder & Owner</p>
-    <a href="https://instagram.com/ayooooafterhrs" target="_blank">◎ @ayooooafterhrs</a>
-  </div>
-  <div class="premium-mini">♛ Go Premium <span>➜</span></div>
-</aside>
 
-<main class="main" id="home">
-  <header class="topbar">
-    <div class="search">⌕ <input id="searchInput" placeholder="Search AI tools, features..."></div>
-    <div class="top-actions">
-      <button aria-label="Theme">☼</button>
-      <button id="notificationBtn" aria-label="Notifications">♧</button>
-      <img class="avatar" src="profile.jpg" alt="Profile">
-    </div>
-  </header>
+<header>
+ <div class="brand">AIVEX<span class="gold">.</span></div>
+ <div class="profile">
+  <strong>Yafizwani</strong><br>
+  Instagram:
+  <a href="https://instagram.com/ayooooafterhrs"
+  target="_blank">@ayooooafterhrs</a>
+ </div>
+</header>
 
-  <div class="hero-row">
-    <section class="hero">
-      <div class="hero-content">
-        <div class="pill">🟡 AIVEX Premium AI Studio</div>
-        <h1>Create. Edit. <span>Explore.</span></h1>
-        <p>Your ultimate AI workspace, powered by innovation.</p>
-        <button class="gold-btn" onclick="document.querySelector('#tools').scrollIntoView()">Explore Tools →</button>
-      </div>
-    </section>
-    <section class="owner-card">
-      <img class="avatar" src="profile.jpg" alt="Yafiz Wani">
-      <h2>Yafiz Wani</h2>
-      <p>Founder & Owner</p>
-      <div class="social">◎ @ayooooafterhrs</div>
-      <div class="stats">
-        <div><strong>4.8 ⭐</strong>Rating</div>
-        <div><strong>12.5K</strong>Likes</div>
-        <div><strong>3.2K</strong>Reviews</div>
-      </div>
-    </section>
-  </div>
+<section class="hero">
+ <h1>CREATE WITHOUT <span class="gold">LIMITS.</span></h1>
+ <p>Premium AI Creative Studio<br>
+ Edit. Enhance. Transform. Create.</p>
+</section>
 
-  <section class="section" id="tools">
-    <div class="section-head"><h2>AI Tools</h2><a href="#tools">View All →</a></div>
-    <div class="tools">
-      <article class="tool" data-search="photo image editor">
-        <div class="symbol">▧</div><h3>AI Photo Editor</h3>
-        <p>Edit. Enhance. Create.</p><button onclick="openTool('AI Photo Editor')">➜</button>
-      </article>
-      <article class="tool" data-search="video editor">
-        <div class="symbol">▷</div><h3>AI Video Editor</h3>
-        <p>Turn ideas into videos.</p><button onclick="openTool('AI Video Editor')">➜</button>
-      </article>
-      <article class="tool" data-search="image to video animation">
-        <div class="symbol">▧</div><h3>Image to Video</h3>
-        <p>Animate your images.</p><button onclick="openTool('Image to Video')">➜</button>
-      </article>
-      <article class="tool" data-search="text to video">
-        <div class="symbol">T</div><h3>Text to Video</h3>
-        <p>Convert text to video.</p><button onclick="openTool('Text to Video')">➜</button>
-      </article>
-      <article class="tool" data-search="more tools discover">
-        <div class="symbol">⠿</div><h3>More Tools</h3>
-        <p>Discover more.</p><button onclick="openTool('More Tools')">➜</button>
-      </article>
-    </div>
-  </section>
+<main class="container">
 
-  <section class="premium" id="premium">
-    <div style="font-size:28px;color:#e5bd65">♢</div>
-    <h2>AIVEX Premium</h2>
-    <p>Unlock exclusive features and take your creativity further.</p>
-    <button onclick="showToast('Premium plans will be available soon.')">Upgrade Now →</button>
-  </section>
+<h2 class="section-title">01 / AI Creative Tools</h2>
 
-  <div class="lower">
-    <section class="panel" id="activity">
-      <h2>Recent Activity</h2>
-      <div class="activity-item"><span class="symbol">★</span><div>You received 5 stars<small>Recently</small></div></div>
-      <div class="activity-item"><span class="symbol">♥</span><div>Your post got likes<small>Activity update</small></div></div>
-      <div class="activity-item"><span class="symbol">●</span><div>Welcome to AIVEX<small>Your creative space</small></div></div>
-    </section>
+<div class="grid">
+ <div class="card">
+  <h3>AI Photo Editor</h3>
+  <p>Professional photo editing and creative effects.</p>
+  <a class="tool-link" href="#editor">Open Editor</a>
+ </div>
 
-    <section class="panel" id="reviews">
-      <h2>Community Reviews</h2>
-      <div class="rating">4.8 <span>★</span></div>
-      <p style="font-size:12px;color:#888;margin-bottom:12px">Community rating preview</p>
-      <div class="review-grid" id="reviewList">
-        <div class="review-card"><strong>⭐ Ayaan_x7</strong>Absolutely amazing! 🔥<small>Community review</small></div>
-        <div class="review-card"><strong>⭐ Zainab_07</strong>Best AI platform ever! 💛<small>Community review</small></div>
-      </div>
-    </section>
+ <div class="card">
+  <h3>Background Remover</h3>
+  <p>Remove photo backgrounds and create transparent images.</p>
+  <a class="tool-link" href="https://www.nano-editor.app/" target="_blank">Open Free AI Tool</a>
+ </div>
 
-    <section class="panel write-review">
-      <h2>Write a Review</h2>
-      <select id="reviewRating">
-        <option value="5">★★★★★ — 5 stars</option>
-        <option value="4">★★★★ — 4 stars</option>
-        <option value="3">★★★ — 3 stars</option>
-        <option value="2">★★ — 2 stars</option>
-        <option value="1">★ — 1 star</option>
-      </select>
-      <textarea id="reviewText" placeholder="Share your thoughts..."></textarea>
-      <button class="gold-btn" onclick="submitReview()">Submit Review</button>
-    </section>
-  </div>
+ <div class="card">
+  <h3>Object Remover</h3>
+  <p>AI-powered object selection and removal.</p>
+  <a class="tool-link" href="https://www.nano-editor.app/" target="_blank">Open AI Studio</a>
+ </div>
 
-  <footer id="about">
-    <span>© 2026 <strong>AIVEX.</strong> All rights reserved.</span>
-    <span>Designed by <strong>Yafiz Wani</strong></span>
-    <a href="https://instagram.com/ayooooafterhrs" target="_blank">◎ @ayooooafterhrs</a>
-    <span>Build Better. Together.</span>
-  </footer>
-</main>
+ <div class="card">
+  <h3>HD Image Enhancer</h3>
+  <p>AI image upscaling and resolution enhancement.</p>
+  <a class="tool-link" href="https://www.nano-editor.app/" target="_blank">Enhance Image</a>
+ </div>
+
+ <div class="card">
+  <h3>AI Background Changer</h3>
+  <p>Remove the old background and create a new look.</p>
+  <a class="tool-link" href="https://www.nano-editor.app/" target="_blank">Change Background</a>
+ </div>
+
+ <div class="card">
+  <h3>Advanced Photo Studio</h3>
+  <p>Advanced editing, layers, selections and creative effects.</p>
+  <a class="tool-link" href="https://sysadmindoc.github.io/Openshop/" target="_blank">Open Studio</a>
+ </div>
 </div>
-<div id="toast"></div>
+
+<h2 class="section-title" id="editor">02 / Professional Photo Editor</h2>
+
+<div class="editor">
+
+<div class="upload">
+ <h3>UPLOAD YOUR PHOTO</h3><br>
+ <input type="file" id="upload" accept="image/*">
+</div>
+
+<div class="preview">
+ <canvas id="canvas"></canvas>
+ <span id="placeholder" style="color:#777">Your photo preview appears here</span>
+</div>
+
+<div class="controls">
+
+ <div class="control">
+  <label>Brightness</label>
+  <input type="range" id="brightness" min="0" max="200" value="100">
+ </div>
+
+ <div class="control">
+  <label>Contrast</label>
+  <input type="range" id="contrast" min="0" max="200" value="100">
+ </div>
+
+ <div class="control">
+  <label>Saturation</label>
+  <input type="range" id="saturation" min="0" max="200" value="100">
+ </div>
+
+ <div class="control">
+  <label>Blur</label>
+  <input type="range" id="blur" min="0" max="10" value="0">
+ </div>
+
+ <div class="control">
+  <label>Sepia</label>
+  <input type="range" id="sepia" min="0" max="100" value="0">
+ </div>
+
+ <div class="control">
+  <label>Grayscale</label>
+  <input type="range" id="gray" min="0" max="100" value="0">
+ </div>
+
+ <div class="control">
+  <label>Choose Photo Effect</label>
+  <select id="effect">
+   <option value="normal">Original</option>
+   <option value="vintage">Vintage</option>
+   <option value="cinema">Cinematic</option>
+   <option value="warm">Warm</option>
+   <option value="cool">Cool</option>
+   <option value="dramatic">Dramatic</option>
+   <option value="noir">Noir</option>
+   <option value="fade">Fade</option>
+   <option value="dream">Dream</option>
+   <option value="vivid">Vivid</option>
+   <option value="retro">Retro</option>
+   <option value="mono">Black & White</option>
+  </select>
+ </div>
+
+</div>
+
+<div class="actions">
+ <button class="secondary" onclick="rotate(-90)">↶ Rotate</button>
+ <button class="secondary" onclick="rotate(90)">Rotate ↻</button>
+ <button class="secondary" onclick="flip()">Flip</button>
+ <button class="secondary" onclick="reset()">Reset</button>
+ <button onclick="download()">Download PNG</button>
+</div>
+
+</div>
+
+<h2 class="section-title">03 / More Creative Features</h2>
+
+<div class="grid">
+ <div class="card">
+  <h3>Photo Filters</h3>
+  <p>Vintage, cinematic, warm, cool, noir and more.</p>
+ </div>
+ <div class="card">
+  <h3>Photo Adjustments</h3>
+  <p>Control brightness, contrast, saturation and blur.</p>
+ </div>
+ <div class="card">
+  <h3>Image Transform</h3>
+  <p>Rotate and flip your pictures.</p>
+ </div>
+ <div class="card">
+  <h3>HD Export</h3>
+  <p>Export your edited image in PNG format.</p>
+ </div>
+</div>
+
+</main>
+
+<footer>
+ AIVEX © 2026 — CREATED BY YAFIZWANI
+ <br><br>Premium AI Creative Platform
+</footer>
 
 <script>
-function showToast(message){
-  const t=document.getElementById('toast');
-  t.textContent=message;
-  t.style.display='block';
-  clearTimeout(window.toastTimer);
-  window.toastTimer=setTimeout(()=>t.style.display='none',2600);
-}
-function openTool(name){
-  showToast(name+' interface is coming soon.');
-}
-document.getElementById('searchInput').addEventListener('input',function(){
-  const q=this.value.toLowerCase();
-  document.querySelectorAll('.tool').forEach(card=>{
-    card.style.display=card.innerText.toLowerCase().includes(q) ||
-      (card.dataset.search||'').includes(q) ? '' : 'none';
-  });
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+const upload=document.getElementById("upload");
+const placeholder=document.getElementById("placeholder");
+
+let img=new Image();
+let loaded=false;
+let angle=0;
+let flipped=false;
+
+upload.addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ const url=URL.createObjectURL(file);
+ img.onload=()=>{
+  loaded=true;
+  angle=0;flipped=false;
+  placeholder.style.display="none";
+  canvas.style.display="block";
+  reset();
+  URL.revokeObjectURL(url);
+ };
+ img.src=url;
 });
-document.getElementById('notificationBtn').addEventListener('click',()=>{
-  showToast('You are all caught up!');
+
+function filterValue(){
+ const effect=document.getElementById("effect").value;
+ const b=document.getElementById("brightness").value;
+ const c=document.getElementById("contrast").value;
+ const s=document.getElementById("saturation").value;
+ const blur=document.getElementById("blur").value;
+ const sepia=document.getElementById("sepia").value;
+ const gray=document.getElementById("gray").value;
+
+ let extra="";
+ if(effect==="vintage")extra=" sepia(35%) contrast(90%)";
+ if(effect==="cinema")extra=" contrast(125%) saturate(115%)";
+ if(effect==="warm")extra=" sepia(22%) saturate(120%)";
+ if(effect==="cool")extra=" hue-rotate(12deg) saturate(110%)";
+ if(effect==="dramatic")extra=" contrast(145%) saturate(115%)";
+ if(effect==="noir")extra=" grayscale(100%) contrast(140%)";
+ if(effect==="fade")extra=" contrast(85%) brightness(110%)";
+ if(effect==="dream")extra=" blur(0.3px) brightness(110%) saturate(125%)";
+ if(effect==="vivid")extra=" saturate(160%) contrast(110%)";
+ if(effect==="retro")extra=" sepia(30%) saturate(140%)";
+ if(effect==="mono")extra=" grayscale(100%)";
+
+ return `brightness(${b}%) contrast(${c}%) saturate(${s}%) blur(${blur}px) sepia(${sepia}%) grayscale(${gray}%)${extra}`;
+}
+
+function draw(){
+ if(!loaded)return;
+ const swap=Math.abs(angle)%180===90;
+ canvas.width=swap?img.height:img.width;
+ canvas.height=swap?img.width:img.height;
+
+ ctx.save();
+ ctx.translate(canvas.width/2,canvas.height/2);
+ ctx.rotate(angle*Math.PI/180);
+ ctx.scale(flipped?-1:1,1);
+ ctx.filter=filterValue();
+ ctx.drawImage(img,-img.width/2,-img.height/2);
+ ctx.restore();
+}
+
+document.querySelectorAll('input[type="range"],#effect').forEach(el=>{
+ el.addEventListener("input",draw);
 });
-function submitReview(){
-  const message=document.getElementById('reviewText').value.trim();
-  const rating=document.getElementById('reviewRating').value;
-  if(!message){showToast('Please write your review first.');return;}
-  const card=document.createElement('div');
-  card.className='review-card';
-  const heading=document.createElement('strong');
-  heading.textContent='⭐ Guest · '+rating+'/5';
-  const body=document.createElement('p');
-  body.textContent=message;
-  card.append(heading,body);
-  document.getElementById('reviewList').prepend(card);
-  document.getElementById('reviewText').value='';
-  showToast('Review added on this device.');
+
+function rotate(deg){angle+=deg;draw()}
+function flip(){flipped=!flipped;draw()}
+
+function reset(){
+ if(!loaded)return;
+ ["brightness","contrast","saturation"].forEach(id=>{
+  document.getElementById(id).value=100;
+ });
+ ["blur","sepia","gray"].forEach(id=>{
+  document.getElementById(id).value=0;
+ });
+ document.getElementById("effect").value="normal";
+ angle=0;flipped=false;
+ draw();
+}
+
+function download(){
+ if(!loaded){
+  alert("Please upload a photo first.");
+  return;
+ }
+ const a=document.createElement("a");
+ a.download="AIVEX-Edited-Photo.png";
+ a.href=canvas.toDataURL("image/png");
+ a.click();
 }
 </script>
+
 </body>
 </html>
