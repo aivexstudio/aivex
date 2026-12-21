@@ -4,376 +4,821 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yafizwanie | AI Creative Studio</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+<title>AIVEX | Premium AI Studio</title>
 
-:root {
-  --gold:#d9b574;
-  --gold2:#f4d9a4;
-  --bg:#090a0c;
-  --panel:#151619;
-  --muted:#92949b;
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --bg:#090a0d;
+ --panel:#111318;
+ --gold:#d9bd89;
+ --silver:#c9cbd0;
+ --muted:#858893;
+ --line:#ffffff16;
 }
-*{box-sizing:border-box}
 body{
- margin:0;background:var(--bg);color:#f7f5f0;
+ background:var(--bg);
+ color:#fff;
  font-family:Inter,Arial,sans-serif;
+ min-height:100vh;
 }
-header{
- display:flex;justify-content:space-between;align-items:center;
- padding:17px 5%;border-bottom:1px solid #302b22;
- background:#0c0d0f;position:sticky;top:0;z-index:10;
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{
+ height:70px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 5%;
+ border-bottom:1px solid var(--line);
+ background:#0b0c10;
+ position:sticky;
+ top:0;
+ z-index:20;
 }
-.brand{font-size:24px;font-weight:700;letter-spacing:-1px}
-.brand span{color:var(--gold)}
-.owner{font-size:11px;color:var(--muted);margin-top:4px}
-nav{display:flex;gap:25px;align-items:center}
-nav a{color:#ddd;text-decoration:none;font-size:13px}
-nav a:hover{color:var(--gold)}
+.brand{
+ font-size:25px;
+ letter-spacing:5px;
+ font-weight:900;
+ color:var(--gold);
+}
+.brand small{
+ font-size:9px;
+ color:#aaa;
+ letter-spacing:2px;
+ display:block;
+ margin-top:3px;
+}
+.creator{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ font-size:12px;
+ color:#ccc;
+}
+.creator strong{color:var(--gold)}
+.creator a{color:#eee;text-decoration:none}
+.creator .ig{
+ border:1px solid #a88b5d;
+ padding:8px 11px;
+ border-radius:30px;
+}
 .hero{
- min-height:360px;padding:65px 7%;
- display:flex;align-items:center;
- background:linear-gradient(90deg,#090a0c 5%,#101114cc 48%,#090a0c33),
- url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1800') center/cover;
- border-bottom:1px solid #332b20;
+ min-height:245px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:35px 15px;
+ position:relative;
+ overflow:hidden;
+ background:
+ linear-gradient(90deg,#090a0de8,#090a0d99,#090a0de8),
+ url("https://images.unsplash.com/photo-1566837497312-7be7830ae9b1?auto=format&fit=crop&w=1800&q=85")
+ center/cover;
+ border-bottom:1px solid #bda27633;
 }
-.hero-content{max-width:600px}
-.insta{color:var(--gold2);font-size:14px;margin-bottom:20px}
+.hero:after{
+ content:"";
+ position:absolute;
+ width:300px;height:200px;
+ background:#c5a36b20;
+ filter:blur(100px);
+}
+.hero-content{position:relative;z-index:1}
+.eyebrow{
+ font-size:10px;
+ letter-spacing:5px;
+ color:var(--gold);
+ margin-bottom:16px;
+}
 .hero h1{
- font-family:'Playfair Display',serif;
- font-size:clamp(48px,8vw,86px);margin:0;
- letter-spacing:-3px;color:#f3e6cf;
+ font-size:clamp(36px,7vw,65px);
+ letter-spacing:3px;
+ font-weight:800;
 }
-.hero h2{font-size:17px;font-weight:400;letter-spacing:3px}
-.hero p{color:#aaa;line-height:1.8}
-.btn{
- background:linear-gradient(120deg,#f4d9a4,#c49b5e);
- color:#17120b;border:0;padding:14px 24px;
- border-radius:30px;font-weight:700;cursor:pointer;
+.hero h1 span{color:var(--gold)}
+.hero p{
+ color:#c0c0c0;
+ margin-top:13px;
+ font-size:13px;
 }
-.btn-outline{
- background:transparent;color:white;border:1px solid #82704e;
- padding:13px 23px;border-radius:30px;cursor:pointer;
+.hero .credit{
+ margin-top:20px;
+ font-size:12px;
+ color:#ddd;
 }
-.tools{
- display:grid;grid-template-columns:repeat(6,1fr);
- gap:12px;padding:25px 4%;
+.credit b{color:var(--gold)}
+.container{
+ max-width:1250px;
+ margin:auto;
+ padding:30px 20px 60px;
+}
+.section-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:18px;
+}
+.section-head h2{
+ font-size:20px;
+ color:#eee;
+}
+.section-head span{
+ font-size:10px;
+ letter-spacing:2px;
+ color:var(--gold);
+}
+.tools-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:13px;
 }
 .tool{
- background:linear-gradient(145deg,#1b1c20,#101114);
- border:1px solid #303136;border-radius:17px;
- padding:22px 10px;text-align:center;
- cursor:pointer;transition:.2s;
+ background:linear-gradient(145deg,#191b21,#101115);
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:19px;
+ min-height:116px;
+ transition:.2s;
+ cursor:pointer;
 }
-.tool:hover{border-color:var(--gold);transform:translateY(-3px)}
-.tool .ico{font-size:27px;color:var(--gold)}
-.tool h3{font-size:14px;margin:12px 0 5px}
-.tool p{font-size:10px;color:var(--muted);margin:0}
-.section-title{padding:10px 5%}
-.section-title h2{font-size:23px}
-.section-title span{color:var(--gold)}
+.tool:hover,.tool.selected{
+ border-color:#c5a46b;
+ transform:translateY(-2px);
+ background:linear-gradient(145deg,#29241b,#121318);
+}
+.tool .symbol{
+ font-size:23px;
+ color:var(--gold);
+ margin-bottom:13px;
+}
+.tool h3{font-size:14px;margin-bottom:6px}
+.tool p{font-size:11px;color:var(--muted);line-height:1.5}
 .editor{
- margin:10px 3% 45px;
- display:grid;grid-template-columns:210px 1fr 330px;
- background:#121316;border:1px solid #343438;
- border-radius:22px;overflow:hidden;
+ margin-top:30px;
+ border:1px solid #c5a46b55;
+ background:#101217;
+ border-radius:18px;
+ overflow:hidden;
 }
-.sidebar{padding:20px;border-right:1px solid #303035}
-.side-item{
- padding:12px;border-radius:10px;color:#c5c5c5;
- font-size:13px;cursor:pointer;margin-bottom:5px;
+.editor-head{
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid var(--line);
 }
-.side-item.active,.side-item:hover{
- background:#332b20;color:var(--gold2)
-}
-.preview-area{padding:25px;min-width:0}
+.editor-head h2{font-size:19px}
+.editor-head span{font-size:10px;color:var(--gold)}
+.editor-body{padding:18px}
 .preview{
- min-height:330px;background:#0b0c0e;
- border:1px dashed #555;border-radius:15px;
- display:flex;align-items:center;justify-content:center;
- overflow:hidden;position:relative;
+ min-height:240px;
+ max-height:480px;
+ background:#08090c;
+ border:1px dashed #75664c;
+ border-radius:12px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ overflow:hidden;
+ position:relative;
 }
-#photo{
- display:none;max-width:100%;max-height:500px;
- object-fit:contain;transition:filter .2s;
+.preview img{
+ max-width:100%;
+ max-height:460px;
+ object-fit:contain;
+ display:none;
 }
-.upload-text{text-align:center;color:#aaa;padding:25px}
-.upload-text div{font-size:45px}
-.upload-text h3{color:white}
-#file{display:none}
-.preview-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.controls{padding:22px;border-left:1px solid #303035}
-.controls h3{font-size:16px}
-.gold{color:var(--gold)}
+.empty{
+ text-align:center;
+ color:#92939a;
+ line-height:2;
+ padding:20px;
+}
+.empty b{
+ display:block;
+ color:var(--gold);
+ font-size:35px;
+}
+.upload-row{
+ display:flex;
+ gap:10px;
+ margin-top:13px;
+}
+.upload-btn{
+ flex:1;
+ padding:14px;
+ background:linear-gradient(110deg,#b99964,#e7d2aa);
+ color:#111;
+ font-weight:bold;
+ text-align:center;
+ border-radius:9px;
+ cursor:pointer;
+ font-size:12px;
+}
+.upload-btn input{display:none}
+.secondary{
+ padding:12px 15px;
+ border:1px solid var(--line);
+ color:#ddd;
+ background:#191b21;
+ border-radius:9px;
+}
+.tabbar{
+ display:flex;
+ gap:8px;
+ overflow-x:auto;
+ padding:17px 0;
+ scrollbar-width:none;
+}
+.tab{
+ white-space:nowrap;
+ padding:11px 17px;
+ background:#191b20;
+ border:1px solid var(--line);
+ color:#bbb;
+ border-radius:8px;
+ font-size:11px;
+}
+.tab.active{
+ color:#e8d1a8;
+ border-color:#b99b69;
+ background:#30291e;
+}
+.control-area{
+ border-top:1px solid var(--line);
+ padding-top:18px;
+}
+.control-title{
+ font-size:14px;
+ color:var(--gold);
+ margin-bottom:15px;
+}
 .filters{
- display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:9px;
 }
 .filter{
- background:#202126;border:1px solid #36363a;
- border-radius:11px;overflow:hidden;cursor:pointer;
- color:white;font-size:11px;padding:0 0 9px;
+ background:#202228;
+ border:1px solid #ffffff15;
+ border-radius:9px;
+ color:#ddd;
+ padding:13px 5px;
+ font-size:11px;
 }
-.filter img{width:100%;height:65px;object-fit:cover;display:block}
-.filter.active{border:1px solid var(--gold)}
-.filter span{display:block;padding-top:8px}
-.control{margin:19px 0}
-.control label{display:flex;justify-content:space-between;
- font-size:12px;color:#c4c4c4;margin-bottom:10px}
-input[type=range]{width:100%;accent-color:var(--gold)}
-.reset{background:#27272b;color:#eee;border:1px solid #555}
-.note{font-size:11px;color:#85858b;line-height:1.6}
-footer{text-align:center;padding:30px;color:#888;border-top:1px solid #252525}
-footer span{color:var(--gold)}
-@media(max-width:900px){
- .editor{grid-template-columns:1fr}
- .sidebar{display:flex;overflow:auto;border:0;gap:5px}
- .side-item{white-space:nowrap}
- .controls{border:0;border-top:1px solid #333}
- .tools{grid-template-columns:repeat(3,1fr)}
- nav{gap:12px}
+.filter.active{
+ border-color:var(--gold);
+ color:var(--gold);
+ background:#302a20;
 }
-@media(max-width:520px){
- header{padding:14px 4%}
- .brand{font-size:20px}
- nav a:not(:first-child){display:none}
- .hero{padding:45px 6%;min-height:320px}
- .tools{grid-template-columns:repeat(2,1fr);padding:15px 3%}
- .editor{margin:8px 3% 30px}
- .preview-area{padding:12px}
- .preview{min-height:240px}
+.filter span{
+ display:block;
+ font-size:17px;
+ margin-bottom:7px;
+}
+.sliders{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+ margin-top:23px;
+}
+.slider-box{
+ background:#191b21;
+ padding:13px;
+ border-radius:10px;
+}
+.slider-box label{
+ display:flex;
+ justify-content:space-between;
+ font-size:11px;
+ color:#ccc;
+ margin-bottom:12px;
+}
+.slider-box input{width:100%;accent-color:#d4b77e}
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-top:20px;
+}
+.btn{
+ padding:13px 19px;
+ border-radius:8px;
+ border:1px solid #c4a36e;
+ background:transparent;
+ color:#e8d1a8;
+ font-size:11px;
+}
+.btn.primary{
+ background:linear-gradient(110deg,#b99a66,#ead5ae);
+ color:#111;
+ font-weight:bold;
+}
+.ai-panel{
+ margin-top:24px;
+ padding:20px;
+ border:1px solid var(--line);
+ border-radius:14px;
+ background:#15171c;
+}
+.ai-panel textarea{
+ width:100%;
+ min-height:90px;
+ background:#090b0f;
+ border:1px solid #ffffff20;
+ border-radius:9px;
+ padding:14px;
+ color:white;
+ resize:vertical;
+ outline:none;
+}
+.ai-panel textarea:focus{border-color:var(--gold)}
+.ai-panel label{
+ display:block;
+ color:var(--gold);
+ font-size:13px;
+ margin-bottom:12px;
+}
+.ai-panel input[type=file]{
+ display:block;
+ width:100%;
+ margin:13px 0;
+ color:#aaa;
+ font-size:11px;
+}
+.status{
+ color:#aaa;
+ font-size:11px;
+ line-height:1.7;
+ margin-top:12px;
+}
+footer{
+ border-top:1px solid var(--line);
+ padding:25px;
+ text-align:center;
+ color:#85858a;
+ font-size:11px;
+ letter-spacing:1px;
+}
+@media(max-width:650px){
+ .topbar{padding:0 15px;height:65px}
+ .brand{font-size:21px}
+ .creator{font-size:10px;gap:6px}
+ .creator .ig{padding:7px}
+ .tools-grid{grid-template-columns:repeat(2,1fr)}
+ .container{padding:22px 13px}
+ .sliders{grid-template-columns:1fr}
+ .filters{grid-template-columns:repeat(3,1fr)}
+ .editor-body{padding:12px}
+ .hero{min-height:220px}
 }
 </style>
 </head>
+
 <body>
 
-<header>
- <div>
-  <div class="brand">Yafiz<span>wanie</span></div>
-  <div class="owner">OWNER · Yafizwanie</div>
+<header class="topbar">
+ <div class="brand">
+  AIVEX
+  <small>CREATIVE INTELLIGENCE</small>
  </div>
- <nav>
-  <a href="#home">Home</a>
-  <a href="#tools">AI Tools</a>
-  <a href="#editor">Photo Editor</a>
-  <a href="https://instagram.com/ayooooafterhrs" target="_blank">Instagram ↗</a>
- </nav>
+ <div class="creator">
+  <span>BY <strong>Yafizwani</strong></span>
+  <a class="ig" href="https://instagram.com/ayooooafterhrs" target="_blank">◎ @ayooooafterhrs</a>
+ </div>
 </header>
 
-<section class="hero" id="home">
+<section class="hero">
  <div class="hero-content">
-  <div class="insta">◎ @ayooooafterhrs</div>
-  <h1>Yafizwanie</h1>
-  <h2>AI CREATIVE STUDIO</h2>
-  <p>One creative space. Endless possibilities.<br>
-  Edit · Enhance · Create · Transform.</p>
-  <button class="btn" onclick="document.getElementById('editor').scrollIntoView({behavior:'smooth'})">Start Editing →</button>
-  <button class="btn-outline" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">Explore Tools</button>
+  <div class="eyebrow">NEXT GENERATION CREATIVE STUDIO</div>
+  <h1>CREATE <span>WITHOUT</span><br>LIMITS.</h1>
+  <p>One platform. Endless creative possibilities.</p>
+  <div class="credit">Designed & created by <b>Yafizwani</b> · Kashmir</div>
  </div>
 </section>
 
-<section class="tools" id="tools">
- <div class="tool" onclick="goEditor()"><div class="ico">▧</div><h3>AI Photo Editor</h3><p>Filters & Adjustments</p></div>
- <div class="tool"><div class="ico">▷</div><h3>AI Video Editor</h3><p>Video editing tools</p></div>
- <div class="tool"><div class="ico">▣</div><h3>Image to Video</h3><p>Photo animation</p></div>
- <div class="tool"><div class="ico">T</div><h3>Text to Video</h3><p>Create from text</p></div>
- <div class="tool"><div class="ico">✧</div><h3>AI Enhancer</h3><p>Image enhancement</p></div>
- <div class="tool"><div class="ico">◈</div><h3>Background</h3><p>Background tools</p></div>
-</section>
+<main class="container">
 
-<div class="section-title" id="editor">
- <h2>Creative <span>Photo Studio</span></h2>
- <p class="note">Upload your photo and create your own look.</p>
-</div>
+ <div class="section-head">
+  <h2>Explore Studio</h2>
+  <span>01 / AI TOOLS</span>
+ </div>
 
-<section class="editor">
- <aside class="sidebar">
-  <div class="side-item active">▧ Photo Editor</div>
-  <div class="side-item" onclick="document.getElementById('filters').scrollIntoView({behavior:'smooth'})">◉ Filters</div>
-  <div class="side-item" onclick="document.getElementById('adjust').scrollIntoView({behavior:'smooth'})">☷ Adjust</div>
-  <div class="side-item">✧ Effects</div>
-  <div class="side-item">☼ Light & Color</div>
-  <div class="side-item">◌ Blur</div>
- </aside>
+ <section class="tools-grid">
 
- <div class="preview-area">
-  <div class="preview">
-   <div class="upload-text" id="uploadText">
-    <div>⇧</div>
-    <h3>Upload Your Photo</h3>
-    <p>JPG · PNG · WEBP</p>
-    <button class="btn" onclick="document.getElementById('file').click()">Choose Photo</button>
+  <div class="tool selected" data-mode="photo">
+   <div class="symbol">✧</div>
+   <h3>AI Photo Editor</h3>
+   <p>Enhance and transform your images.</p>
+  </div>
+
+  <div class="tool" data-mode="free">
+   <div class="symbol">◈</div>
+   <h3>Free Photo Editor</h3>
+   <p>Professional filters and manual controls.</p>
+  </div>
+
+  <div class="tool" data-mode="imagevideo">
+   <div class="symbol">▷</div>
+   <h3>Image to Video</h3>
+   <p>Turn still images into motion.</p>
+  </div>
+
+  <div class="tool" data-mode="textimage">
+   <div class="symbol">✎</div>
+   <h3>Text to Image</h3>
+   <p>Create visuals from your ideas.</p>
+  </div>
+
+  <div class="tool" data-mode="video">
+   <div class="symbol">▣</div>
+   <h3>AI Video Editor</h3>
+   <p>Creative video editing workspace.</p>
+  </div>
+
+  <div class="tool" data-mode="background">
+   <div class="symbol">◉</div>
+   <h3>Background Remover</h3>
+   <p>Isolate subjects from backgrounds.</p>
+  </div>
+
+  <div class="tool" data-mode="effects">
+   <div class="symbol">✺</div>
+   <h3>Photo Effects</h3>
+   <p>Explore cinematic looks and styles.</p>
+  </div>
+
+  <div class="tool" data-mode="color">
+   <div class="symbol">◌</div>
+   <h3>Color Grading</h3>
+   <p>Fine-tune the look of your images.</p>
+  </div>
+
+  <div class="tool" data-mode="upscale">
+   <div class="symbol">⤢</div>
+   <h3>AI Image Upscaler</h3>
+   <p>High-resolution image enhancement.</p>
+  </div>
+
+ </section>
+
+ <section class="editor" id="studio">
+
+  <div class="editor-head">
+   <h2 id="editorTitle">Photo Editor Studio</h2>
+   <span>CREATIVE WORKSPACE</span>
+  </div>
+
+  <div class="editor-body">
+
+   <div class="section-head">
+    <h2 style="font-size:14px">Live Canvas</h2>
+    <span>PREVIEW</span>
    </div>
-   <img id="photo" alt="Your edited photo">
-  </div>
-  <input id="file" type="file" accept="image/*">
-  <div class="preview-actions">
-   <button class="btn" onclick="document.getElementById('file').click()">＋ Change Photo</button>
-   <button class="btn-outline reset" onclick="resetEdit()">↺ Reset</button>
-   <button class="btn" onclick="downloadPhoto()">↓ Download Photo</button>
-  </div>
-  <p class="note">Your selected photo stays in this browser editor.</p>
- </div>
 
- <div class="controls">
-  <h3 id="filters">✧ <span class="gold">Popular Filters</span></h3>
-  <div class="filters" id="filterList">
-   <button class="filter active" data-filter="original"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=200"><span>Original</span></button>
-   <button class="filter" data-filter="cinematic"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=200"><span>Cinematic</span></button>
-   <button class="filter" data-filter="moody"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=200"><span>Moody</span></button>
-   <button class="filter" data-filter="vintage"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=200"><span>Vintage</span></button>
-   <button class="filter" data-filter="hdr"><img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=200"><span>HDR</span></button>
-   <button class="filter" data-filter="aesthetic"><img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=200"><span>Aesthetic</span></button>
-   <button class="filter" data-filter="bw"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=200"><span>B&W</span></button>
-   <button class="filter" data-filter="warm"><img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=200"><span>Warm</span></button>
-   <button class="filter" data-filter="cool"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=200"><span>Cool</span></button>
-   <button class="filter" data-filter="film"><img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=200"><span>Film</span></button>
-   <button class="filter" data-filter="portrait"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200"><span>Portrait</span></button>
-  </div>
+   <div class="preview">
+    <div class="empty" id="empty">
+     <b>✧</b>
+     Upload an image to start creating
+    </div>
+    <img id="photo" alt="Your edited image">
+   </div>
 
-  <h3 id="adjust">Adjustments</h3>
-  <div class="control"><label>Brightness <span id="bv">100%</span></label><input id="brightness" type="range" min="30" max="180" value="100"></div>
-  <div class="control"><label>Contrast <span id="cv">100%</span></label><input id="contrast" type="range" min="30" max="200" value="100"></div>
-  <div class="control"><label>Saturation <span id="sv">100%</span></label><input id="saturation" type="range" min="0" max="200" value="100"></div>
-  <div class="control"><label>Blur <span id="blv">0px</span></label><input id="blur" type="range" min="0" max="10" value="0"></div>
-  <p class="note">Filters and adjustments are free and work locally in your browser.</p>
- </div>
-</section>
+   <div class="upload-row">
+    <label class="upload-btn">
+     + Upload Image
+     <input type="file" id="imageInput" accept="image/*">
+    </label>
+    <button class="secondary" id="reset">Reset</button>
+   </div>
+
+   <div class="tabbar">
+    <button class="tab active" data-tab="filters">Filters</button>
+    <button class="tab" data-tab="adjust">Adjustments</button>
+    <button class="tab" data-tab="effects">Effects</button>
+    <button class="tab" data-tab="transform">Transform</button>
+   </div>
+
+   <div class="control-area" id="filterArea">
+    <div class="control-title">Premium Filter Collection</div>
+    <div class="filters" id="filterGrid"></div>
+   </div>
+
+   <div class="control-area" id="adjustArea" hidden>
+    <div class="control-title">Image Adjustments</div>
+    <div class="sliders" id="sliders"></div>
+   </div>
+
+   <div class="control-area" id="effectsArea" hidden>
+    <div class="control-title">Creative Effects</div>
+    <div class="filters" id="effectGrid"></div>
+   </div>
+
+   <div class="control-area" id="transformArea" hidden>
+    <div class="control-title">Image Transform</div>
+    <div class="actions">
+     <button class="btn" id="rotate">↻ Rotate</button>
+     <button class="btn" id="flip">⇋ Flip</button>
+     <button class="btn" id="mirror">↔ Mirror</button>
+    </div>
+   </div>
+
+   <div class="actions">
+    <button class="btn" id="resetAll">Reset All</button>
+    <button class="btn primary" id="download">↓ Export Image</button>
+   </div>
+
+   <div class="ai-panel" id="aiPanel" hidden>
+    <label id="promptLabel">AI Creative Prompt</label>
+    <textarea id="prompt" placeholder="Describe what you want to create..."></textarea>
+    <input type="file" id="aiInput" accept="image/*,video/*" hidden>
+    <button class="btn" id="aiUpload" hidden>+ Add source file</button>
+    <button class="btn primary" id="generate">Generate</button>
+    <p class="status" id="aiStatus">
+     AI generation requires a connected generation API.
+    </p>
+   </div>
+
+  </div>
+ </section>
+</main>
 
 <footer>
- <div>Made with ✦ for <span>Yafizwanie</span></div>
- <p>Instagram · @ayooooafterhrs</p>
+ AIVEX © 2026 · CREATED IN KASHMIR · YAFIZWANI
 </footer>
 
 <script>
-const photo=document.getElementById('photo');
-const file=document.getElementById('file');
-const uploadText=document.getElementById('uploadText');
+const $ = id => document.getElementById(id);
+let source = null;
+let filter = '';
+let effect = '';
+let rotation = 0;
+let flipX = 1;
+let mirrorY = 1;
 
-let imageURL=null;
-let selected='original';
-
-const presets={
- original:[100,100,100,0],
- cinematic:[95,125,115,0],
- moody:[82,135,90,0],
- vintage:[110,90,75,0],
- hdr:[110,145,140,0],
- aesthetic:[110,105,90,0],
- bw:[100,120,0,0],
- warm:[110,105,125,0],
- cool:[105,110,95,0],
- film:[95,115,85,0],
- portrait:[105,110,110,0]
+const filters = {
+ 'Original':'none',
+ 'Cinematic':'contrast(1.2) saturate(.85)',
+ 'Golden Hour':'sepia(.3) saturate(1.3) brightness(1.05)',
+ 'Vintage':'sepia(.55) contrast(.9)',
+ 'Noir':'grayscale(1) contrast(1.3)',
+ 'Moody':'brightness(.85) contrast(1.2) saturate(.8)',
+ 'Luxury':'contrast(1.12) saturate(1.15)',
+ 'Arctic':'hue-rotate(15deg) saturate(.85)',
+ 'Warm Film':'sepia(.2) saturate(1.4)',
+ 'Soft Glow':'brightness(1.1) saturate(.9)',
+ 'Drama':'contrast(1.45) saturate(1.1)',
+ 'Matte':'contrast(.85) brightness(1.08)',
+ 'Retro':'sepia(.3) contrast(1.1)',
+ 'Vivid':'saturate(1.8)',
+ 'Fade':'contrast(.8) brightness(1.1)',
+ 'Monochrome':'grayscale(1)',
+ 'Dream':'brightness(1.15) saturate(1.2)',
+ 'Emerald':'hue-rotate(35deg) saturate(1.2)',
+ 'Rose':'hue-rotate(-20deg) saturate(1.2)',
+ 'Silver':'grayscale(.8) contrast(1.15)'
 };
 
-function goEditor(){
- document.getElementById('editor').scrollIntoView({behavior:'smooth'});
+const effects = {
+ 'None':'none',
+ 'Blur':'blur(2px)',
+ 'Sharpen':'contrast(1.3)',
+ 'Sepia':'sepia(1)',
+ 'Black & White':'grayscale(1)',
+ 'Glow':'brightness(1.2)',
+ 'Frost':'saturate(.5) brightness(1.1)',
+ 'High Contrast':'contrast(1.6)',
+ 'Soft Focus':'blur(1px)',
+ 'Color Pop':'saturate(2)',
+ 'Fade':'opacity(.9)',
+ 'Night':'brightness(.7) contrast(1.3)'
+};
+
+const filterGrid=$('filterGrid');
+Object.entries(filters).forEach(([name,value])=>{
+ const b=document.createElement('button');
+ b.className='filter';
+ b.innerHTML='<span>✧</span>'+name;
+ b.onclick=()=>{
+  filter=value;
+  document.querySelectorAll('#filterGrid button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  render();
+ };
+ filterGrid.appendChild(b);
+});
+
+Object.entries(effects).forEach(([name,value])=>{
+ const b=document.createElement('button');
+ b.className='filter';
+ b.innerHTML='<span>◈</span>'+name;
+ b.onclick=()=>{
+  effect=value;
+  document.querySelectorAll('#effectGrid button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  render();
+ };
+ $('effectGrid').appendChild(b);
+});
+
+const controls=[
+ ['Brightness',50,150,100,'%'],
+ ['Contrast',50,200,100,'%'],
+ ['Saturation',0,200,100,'%'],
+ ['Exposure',50,150,100,'%'],
+ ['Warmth',0,200,100,'%'],
+ ['Blur',0,8,0,'px'],
+ ['Grayscale',0,100,0,'%'],
+ ['Sepia',0,100,0,'%']
+];
+
+const values={};
+controls.forEach(([name,min,max,start,unit])=>{
+ values[name]=start;
+ const box=document.createElement('div');
+ box.className='slider-box';
+ const label=document.createElement('label');
+ const title=document.createElement('span');
+ title.textContent=name;
+ const val=document.createElement('span');
+ val.textContent=start+unit;
+ label.append(title,val);
+ const input=document.createElement('input');
+ input.type='range';
+ input.min=min;
+ input.max=max;
+ input.value=start;
+ input.oninput=()=>{
+  values[name]=Number(input.value);
+  val.textContent=input.value+unit;
+  render();
+ };
+ box.append(label,input);
+ $('sliders').appendChild(box);
+});
+
+function render(){
+ const v=values;
+ const adjustments=
+ `brightness(${v.Brightness*v.Exposure/10000}) `+
+ `contrast(${v.Contrast}%) `+
+ `saturate(${v.Saturation}%) `+
+ `sepia(${v.Sepia}%) `+
+ `grayscale(${v.Grayscale}%) `+
+ `blur(${v.Blur}px)`;
+
+ $('photo').style.filter=
+ [filter,adjustments,effect].filter(Boolean).join(' ');
+
+ $('photo').style.transform=
+ `rotate(${rotation}deg) scale(${flipX},${mirrorY})`;
 }
 
-file.addEventListener('change',()=>{
- const f=file.files[0];
- if(!f)return;
- if(!f.type.startsWith('image/')){
-  alert('Please choose an image file.');
+$('imageInput').onchange=e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ if(!file.type.startsWith('image/')){
+  alert('Choose a valid image');
   return;
  }
- if(imageURL)URL.revokeObjectURL(imageURL);
- imageURL=URL.createObjectURL(f);
- photo.src=imageURL;
- photo.style.display='block';
- uploadText.style.display='none';
- resetEdit();
-});
+ const reader=new FileReader();
+ reader.onload=()=>{
+  source=reader.result;
+  $('photo').src=source;
+  $('photo').style.display='block';
+  $('empty').style.display='none';
+  reset();
+ };
+ reader.readAsDataURL(file);
+};
 
-function applyFilter(name){
- selected=name;
- const values=presets[name];
- ['brightness','contrast','saturation','blur'].forEach((id,i)=>{
-  document.getElementById(id).value=values[i];
+function reset(){
+ filter='';
+ effect='';
+ rotation=0;
+ flipX=1;
+ mirrorY=1;
+ controls.forEach(([name,,,,],i)=>{
+  values[name]=controls[i][3];
  });
- document.querySelectorAll('.filter').forEach(b=>{
-  b.classList.toggle('active',b.dataset.filter===name);
+ document.querySelectorAll('.slider-box input').forEach((input,i)=>{
+  input.value=controls[i][3];
  });
- update();
+ document.querySelectorAll('.slider-box label span:last-child').forEach((span,i)=>{
+  span.textContent=controls[i][3]+controls[i][4];
+ });
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+ render();
 }
+$('reset').onclick=reset;
+$('resetAll').onclick=reset;
 
-document.querySelectorAll('.filter').forEach(b=>{
- b.addEventListener('click',()=>applyFilter(b.dataset.filter));
-});
+$('rotate').onclick=()=>{
+ rotation=(rotation+90)%360;
+ render();
+};
+$('flip').onclick=()=>{
+ flipX*=-1;
+ render();
+};
+$('mirror').onclick=()=>{
+ mirrorY*=-1;
+ render();
+};
 
-function update(){
- const b=+document.getElementById('brightness').value;
- const c=+document.getElementById('contrast').value;
- const s=+document.getElementById('saturation').value;
- const bl=+document.getElementById('blur').value;
-
- document.getElementById('bv').textContent=b+'%';
- document.getElementById('cv').textContent=c+'%';
- document.getElementById('sv').textContent=s+'%';
- document.getElementById('blv').textContent=bl+'px';
-
- let extra='';
- if(selected==='vintage')extra=' sepia(25%)';
- if(selected==='warm')extra=' sepia(15%)';
- if(selected==='cool')extra=' hue-rotate(12deg)';
- if(selected==='film')extra=' sepia(12%)';
- if(selected==='bw')extra=' grayscale(100%)';
- if(selected==='cinematic')extra=' saturate(115%)';
- if(selected==='moody')extra=' brightness(90%)';
- if(selected==='hdr')extra=' saturate(125%) contrast(110%)';
-
- photo.style.filter=
- `brightness(${b}%) contrast(${c}%) saturate(${s}%) blur(${bl}px)${extra}`;
-}
-
-['brightness','contrast','saturation','blur'].forEach(id=>{
- document.getElementById(id).addEventListener('input',update);
-});
-
-function resetEdit(){
- applyFilter('original');
-}
-
-function downloadPhoto(){
- if(!photo.src || photo.style.display==='none'){
-  alert('Please upload a photo first.');
+$('download').onclick=()=>{
+ if(!source){
+  alert('Upload an image first');
   return;
  }
- const b=+document.getElementById('brightness').value;
- const c=+document.getElementById('contrast').value;
- const s=+document.getElementById('saturation').value;
- const bl=+document.getElementById('blur').value;
-
- const canvas=document.createElement('canvas');
- const ctx=canvas.getContext('2d');
- const scale=Math.min(1,3000/Math.max(photo.naturalWidth,photo.naturalHeight));
- canvas.width=photo.naturalWidth*scale;
- canvas.height=photo.naturalHeight*scale;
-
- let extra='';
- if(selected==='vintage')extra=' sepia(25%)';
- if(selected==='warm')extra=' sepia(15%)';
- if(selected==='cool')extra=' hue-rotate(12deg)';
- if(selected==='film')extra=' sepia(12%)';
- if(selected==='bw')extra=' grayscale(100%)';
- if(selected==='cinematic')extra=' saturate(115%)';
- if(selected==='moody')extra=' brightness(90%)';
- if(selected==='hdr')extra=' saturate(125%) contrast(110%)';
-
- ctx.filter=`brightness(${b}%) contrast(${c}%) saturate(${s}%) blur(${bl}px)${extra}`;
- ctx.drawImage(photo,0,0,canvas.width,canvas.height);
-
- canvas.toBlob(blob=>{
-  if(!blob){alert('Could not export this photo.');return;}
-  const url=URL.createObjectURL(blob);
+ const img=new Image();
+ img.onload=()=>{
+  const canvas=document.createElement('canvas');
+  const sideways=rotation%180!==0;
+  canvas.width=sideways?img.naturalHeight:img.naturalWidth;
+  canvas.height=sideways?img.naturalWidth:img.naturalHeight;
+  const ctx=canvas.getContext('2d');
+  ctx.translate(canvas.width/2,canvas.height/2);
+  ctx.rotate(rotation*Math.PI/180);
+  ctx.scale(flipX,mirrorY);
+  ctx.filter=[
+   filter,
+   `brightness(${values.Brightness*values.Exposure/10000})`,
+   `contrast(${values.Contrast}%)`,
+   `saturate(${values.Saturation}%)`,
+   `sepia(${values.Sepia}%)`,
+   `grayscale(${values.Grayscale}%)`,
+   `blur(${values.Blur}px)`,
+   effect
+  ].filter(Boolean).join(' ');
+  ctx.drawImage(img,-img.width/2,-img.height/2);
   const a=document.createElement('a');
-  a.href=url;
-  a.download='Yafizwanie-Edited.png';
+  a.download='AIVEX-CREATION.png';
+  a.href=canvas.toDataURL('image/png');
   a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
- },'image/png');
-}
+ };
+ img.src=source;
+};
+
+const tabNames=['filters','adjust','effects','transform'];
+document.querySelectorAll('.tab').forEach(tab=>{
+ tab.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  tab.classList.add('active');
+  tabNames.forEach(name=>{
+   $(name+'Area').hidden=name!==tab.dataset.tab;
+  });
+ };
+});
+
+const modes={
+ photo:['AI Photo Editor','Describe how you want to transform your photo.','image/*'],
+ free:['Free Photo Editor','Upload an image and use the editing tools above.','image/*'],
+ imagevideo:['Image to Video','Describe the motion you want in your image.','image/*'],
+ textimage:['Text to Image','Describe the image you want to generate.',''],
+ video:['AI Video Editor','Describe your video editing idea.','video/*'],
+ background:['Background Remover','Upload a photo to remove its background.','image/*'],
+ effects:['Photo Effects','Describe the effect you want.','image/*'],
+ color:['AI Color Grading','Describe your desired color style.','image/*'],
+ upscale:['AI Image Upscaler','Describe the enhancement you need.','image/*']
+};
+
+let currentMode='photo';
+document.querySelectorAll('.tool').forEach(tool=>{
+ tool.onclick=()=>{
+  currentMode=tool.dataset.mode;
+  document.querySelectorAll('.tool').forEach(t=>t.classList.remove('selected'));
+  tool.classList.add('selected');
+  $('editorTitle').textContent=modes[currentMode][0];
+  $('aiPanel').hidden=currentMode==='free';
+  $('promptLabel').textContent=modes[currentMode][0]+' Prompt';
+  $('prompt').placeholder=modes[currentMode][1];
+  $('aiInput').accept=modes[currentMode][2];
+  $('aiInput').value='';
+  $('aiUpload').hidden=currentMode==='textimage';
+  $('aiStatus').textContent=
+   'Connect a compatible AI API to enable generation.';
+  if(currentMode==='free'){
+   $('filterArea').hidden=false;
+   $('adjustArea').hidden=true;
+   $('effectsArea').hidden=true;
+   $('transformArea').hidden=true;
+   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+   document.querySelector('[data-tab="filters"]').classList.add('active');
+  }
+  $('studio').scrollIntoView({behavior:'smooth'});
+ };
+});
+
+$('aiUpload').onclick=()=>$('aiInput').click();
+
+$('generate').onclick=()=>{
+ $('aiStatus').textContent=
+ 'AI service is not connected yet. Add your image or video generation API endpoint to enable this feature.';
+};
 </script>
 </body>
 </html>
