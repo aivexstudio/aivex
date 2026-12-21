@@ -455,33 +455,142 @@ document.getElementById('sendComment').onclick=()=>{
 };
 </script>
  
- <!-- IMAGE ENHANCER SECTION -->
- <section class="wrap" id="image-enhancer">
+
+<!-- AIVEX AI PHOTO STUDIO -->
+<section class="wrap" id="image-enhancer">
+
   <div class="section-top">
     <div>
-      <div class="eyebrow">CREATIVE STUDIO</div>
-      <h2>Image Enhancer</h2>
+      <div class="eyebrow">AIVEX CREATIVE STUDIO</div>
+      <h2>AI Photo Studio</h2>
     </div>
-    <p>Improve your photo preview.</p>
+    <p>Transform your photos with AIVEX.</p>
   </div>
 
-  <div class="editor">
-    <label class="upload">
-      UPLOAD PHOTO
-      <input type="file" id="enhancerFile" accept="image/*">
+  <div class="editor" style="padding:20px;">
+
+    <label class="upload" style="display:block;text-align:center;padding:22px;cursor:pointer;">
+      <span>UPLOAD YOUR PHOTO</span>
+      <input
+        type="file"
+        id="enhancerFile"
+        accept="image/*"
+        style="display:block;margin:12px auto 0;max-width:100%;">
     </label>
 
-    <div class="preview" style="margin-top:20px">
-      <img id="enhancerPreview" alt="Enhanced photo preview"
-        style="max-width:100%;max-height:400px;display:none">
+    <div style="margin-top:20px;">
+      <h3>Photo Preview</h3>
+
+      <div style="background:#171717;padding:12px;border-radius:12px;text-align:center;">
+        <img
+          id="enhancerPreview"
+          alt="Your photo preview"
+          style="max-width:100%;max-height:420px;display:none;border-radius:8px;">
+        <p id="enhancerPlaceholder" style="color:#aaa;">
+          Your uploaded photo will appear here.
+        </p>
+      </div>
     </div>
 
-    <div style="margin-top:20px">
-      <button type="button" id="enhanceImage">ENHANCE PREVIEW</button>
-      <button type="button" id="downloadEnhanced">DOWNLOAD PHOTO</button>
+    <div style="margin-top:24px;">
+      <h3>AI Editing Tools</h3>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;">
+
+        <button type="button" id="enhanceImage">
+          HD ENHANCE
+        </button>
+
+        <button type="button" onclick="aivexToolInfo('Background Remover')">
+          REMOVE BACKGROUND
+        </button>
+
+        <button type="button" onclick="aivexToolInfo('Background Changer')">
+          CHANGE BACKGROUND
+        </button>
+
+        <button type="button" onclick="aivexToolInfo('Object Remover')">
+          OBJECT REMOVER
+        </button>
+
+        <button type="button" onclick="aivexToolInfo('Person Remover')">
+          PERSON REMOVER
+        </button>
+
+      </div>
     </div>
+
+    <div style="margin-top:24px;">
+      <h3>AI Prompt Editor</h3>
+
+      <textarea
+        id="aivexPhotoPrompt"
+        placeholder="Describe how you want to edit your photo..."
+        rows="4"
+        style="width:100%;padding:12px;border-radius:10px;box-sizing:border-box;"></textarea>
+
+      <button
+        type="button"
+        style="margin-top:10px;width:100%;"
+        onclick="aivexToolInfo('AI Prompt Editor')">
+        APPLY AI PROMPT
+      </button>
+    </div>
+
+    <div style="margin-top:24px;">
+      <h3>Before / After</h3>
+
+      <button type="button" onclick="aivexComparePhoto('before')">
+        BEFORE
+      </button>
+
+      <button type="button" onclick="aivexComparePhoto('after')">
+        AFTER
+      </button>
+    </div>
+
+    <p id="aivexPhotoStatus"
+       style="margin-top:18px;padding:12px;background:#f1f1f1;color:#222;border-radius:8px;">
+       Upload a photo to begin editing.
+    </p>
+
+    <button
+      type="button"
+      id="downloadEnhanced"
+      style="width:100%;margin-top:15px;">
+      DOWNLOAD PHOTO
+    </button>
+
   </div>
- </section>
+</section>
+
+<script>
+function aivexToolInfo(tool) {
+  const status = document.getElementById('aivexPhotoStatus');
+  status.textContent =
+    tool + ' requires an AI image-processing service. The interface is ready, but this feature is not connected yet.';
+}
+
+function aivexComparePhoto(mode) {
+  const preview = document.getElementById('enhancerPreview');
+  const status = document.getElementById('aivexPhotoStatus');
+
+  if (!preview.src || preview.style.display === 'none') {
+    status.textContent = 'Please upload a photo first.';
+    return;
+  }
+
+  if (mode === 'before') {
+    preview.style.filter = 'none';
+    status.textContent = 'Showing original photo.';
+  } else {
+    preview.style.filter =
+      'contrast(115%) saturate(110%) brightness(105%)';
+    status.textContent = 'Showing enhanced preview.';
+  }
+}
+</script>
+
  <script>
 const AIVEX_API = "https://aivex-api-57uc.onrender.com";
 
