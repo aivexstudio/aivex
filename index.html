@@ -698,5 +698,134 @@ downloadButton.onclick = function() {
   link.click();
 };
  </script>
+ 
+<script>
+(() => {
+  const API = "https://aivex-api-57uc.onrender.com";
+
+  const fileInput = document.getElementById("enhancerFile");
+  const preview = document.getElementById("enhancerPreview");
+  const placeholder = document.getElementById("enhancerPlaceholder");
+  const enhanceBtn = document.getElementById("enhanceImage");
+
+  if (!fileInput || !preview || !enhanceBtn) {
+    console.error("AIVEX Photo Studio elements not found.");
+    return;
+  }
+
+  let originalImage = "";
+  let processedImage = "";
+
+  const status = document.getElementById("aivexPhotoStatus");
+
+  function showStatus(message) {
+    if (status) status.textContent = message;
+  }
+
+  fileInput.addEventListener("change", (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      showStatus("Please select a valid image.");
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      originalImage = reader.result;
+      processedImage = "";
+
+      preview.src = originalImage;
+      preview.style.display = "block";
+
+      if (placeholder) placeholder.style.display = "none";
+
+      showStatus("Photo uploaded successfully.");
+    };
+
+    reader.readAsDataURL(file);
+  });
+
+  enhanceBtn.addEventListener("click", async () => {
+    if (!originalImage) {
+      showStatus("Please upload a photo first.");
+      return;
+    }
+
+    enhanceBtn.disabled = true;
+    enhanceBtn.textContent = "PROCESSING...";
+    showStatus("Processing your photo...");
+
+    try {
+      const response = await fetch(API + "/api/resize-photo", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          image: originalImage,
+          width: 1200,
+          height: 1200
+        })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success || !result.image) {
+        throw new Error(result.message || "Photo processing failed.");
+      }
+
+      processedImage = result.image;
+      preview.src = processedImage;
+
+      showStatus("Photo processed successfully. You can download it now.");
+
+    } catch (error) {
+      console.error("AIVEX Photo Error:", error);
+      showStatus("Processing failed. Please try again.");
+    } finally {
+      enhanceBtn.disabled = false;
+      enhanceBtn.textContent = "HD ENHANCE";
+    }
+  });
+
+  const downloadBtn = document.getElementById("downloadEnhanced");
+
+  if (downloadBtn) {
+    downloadBtn.addEventListener("click", () => {
+      const image = processedImage || originalImage;
+
+      if (!image) {
+        showStatus("Please upload a photo first.");
+        return;
+      }
+
+      const link = document.createElement("a");
+      link.href = image;
+      link.download = "aivex-processed-photo.jpg";
+      link.click();
+    });
+  }
+
+  window.aivexToolInfo = function(tool) {
+    showStatus(tool + " is not connected to an AI processing service yet.");
+  };
+
+  window.aivexComparePhoto = function(mode) {
+    if (!originalImage) {
+      showStatus("Please upload a photo first.");
+      return;
+    }
+
+    preview.src = mode === "before"
+      ? originalImage
+      : (processedImage || originalImage);
+  };
+
+})();
+</script>
+
 </body>
 </html>
