@@ -3391,11 +3391,23 @@ function openAuth(signup = false){
 }
 
 document.getElementById("loginBtn").addEventListener("click",() => {
-  openAuth(false);
+  if(currentUser){
+    authMessage.textContent = "You're already connected to AIVEX!";
+    authTitle.textContent = "Already Logged In";
+    authModal.style.display = "flex";
+  }else{
+    openAuth(false);
+  }
 });
 
 document.getElementById("signupBtn").addEventListener("click",() => {
-  openAuth(true);
+  if(currentUser){
+    authMessage.textContent = "You're already connected to AIVEX!";
+    authTitle.textContent = "Already Logged In";
+    authModal.style.display = "flex";
+  }else{
+    openAuth(true);
+  }
 });
 
 // One delegated listener handles the changing Login/Signup link.
