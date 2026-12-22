@@ -1668,11 +1668,12 @@ $("applyPrompt").addEventListener("click", async () => {
   const auth = getAuth(app);
 
   window.aivexAuth = {
-    auth,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    signOut
-  };
+  auth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+};
 </script>
 
 </body>
