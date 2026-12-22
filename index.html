@@ -570,20 +570,40 @@ footer{
 
 <p id="authSubtitle">Login to your creative space</p>
 
-<input type="email" id="authEmail" placeholder="Email address">
+<!-- LOGIN FORM -->
+<div id="loginForm">
+  <input type="email" id="authEmail"
+    placeholder="Email address">
 
-<input type="password" id="authPassword" placeholder="Password">
+  <input type="password" id="authPassword"
+    placeholder="Password">
 
-<button type="button" id="authSubmit">LOGIN</button>
+  <button type="button" id="authSubmit">LOGIN</button>
 
-<button type="button" id="googleLogin">
-  Continue with Google
-</button>
+  <button type="button" id="googleLogin">
+    Continue with Google
+  </button>
 
-<p id="authSwitch">
-  Don't have an account?
-  <a href="#" id="switchAuth">Sign up</a>
-</p>
+  <p id="authSwitch">
+    Don't have an account?
+    <a href="#" id="switchAuth">Sign up</a>
+  </p>
+</div>
+
+<!-- CONNECTED ACCOUNT -->
+<div id="connectedPanel" style="display:none;">
+
+  <h2>You're Connected!</h2>
+
+  <p>Your Google account is connected to AIVEX.</p>
+
+  <p id="connectedEmail"></p>
+
+  <button type="button" id="logoutBtn">
+    LOG OUT
+  </button>
+
+</div>
 
 <p id="authMessage" aria-live="polite"></p>
       
