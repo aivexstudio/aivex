@@ -565,48 +565,50 @@ footer{
 <!-- AIVEX LOGIN / SIGNUP MODAL -->
 <div id="authModal" class="auth-modal" style="display:none;">
   <div class="auth-box">
-    <button type="button" id="closeAuth">×</button>
+
+    <button type="button" id="closeAuth" class="close-auth">×</button>
+
+    <div class="auth-logo">AI<span>VEX</span></div>
+
     <h2 id="authTitle">Welcome to AIVEX</h2>
+    <p id="authSubtitle">Login to your creative space</p>
 
-<p id="authSubtitle">Login to your creative space</p>
+    <div class="auth-tabs">
+      <button type="button" id="loginTab" class="active">Login</button>
+      <button type="button" id="signupTab">Sign Up</button>
+    </div>
 
-<!-- LOGIN FORM -->
-<div id="loginForm">
-  <input type="email" id="authEmail"
-    placeholder="Email address">
+    <div id="loginForm">
 
-  <input type="password" id="authPassword"
-    placeholder="Password">
+      <input type="email" id="authEmail" placeholder="Email address">
 
-  <button type="button" id="authSubmit">LOGIN</button>
+      <input type="password" id="authPassword" placeholder="Password">
 
-  <button type="button" id="googleLogin">
-    Continue with Google
-  </button>
+      <button type="button" id="authSubmit">LOGIN</button>
 
-  <p id="authSwitch">
-    Don't have an account?
-    <a href="#" id="switchAuth">Sign up</a>
-  </p>
-</div>
+      <div class="auth-divider"><span>OR</span></div>
 
-<!-- CONNECTED ACCOUNT -->
-<div id="connectedPanel" style="display:none;">
+      <button type="button" id="googleLogin">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+        Continue with Google
+      </button>
 
-  <h2>You're Connected!</h2>
+      <p id="authSwitch">
+        Don't have an account?
+        <a href="#" id="switchAuth">Sign up</a>
+      </p>
 
-  <p>Your Google account is connected to AIVEX.</p>
+    </div>
 
-  <p id="connectedEmail"></p>
+    <div id="connectedPanel" style="display:none;">
+      <h2>You're Connected!</h2>
+      <p>Your account is connected to AIVEX.</p>
+      <p id="connectedEmail"></p>
+      <button type="button" id="logoutBtn">LOG OUT</button>
+    </div>
 
-  <button type="button" id="logoutBtn">
-    LOG OUT
-  </button>
+    <p id="authMessage" aria-live="polite"></p>
 
-</div>
-
-<p id="authMessage" aria-live="polite"></p>
-      
   </div>
 </div>
 
