@@ -827,5 +827,173 @@ downloadButton.onclick = function() {
 })();
 </script>
 
+<script>
+(() => {
+  const API = "https://aivex-api-57uc.onrender.com";
+
+  const get = id => document.getElementById(id);
+
+  let originalImage = "";
+  let processedImage = "";
+
+  const fileInput = get("enhancerFile");
+  const preview = get("enhancerPreview");
+  const placeholder = get("enhancerPlaceholder");
+  const status = get("aivexPhotoStatus");
+
+  let enhanceBtn = get("enhanceImage");
+  let downloadBtn = get("downloadEnhanced");
+
+  if (!fileInput || !preview || !enhanceBtn || !downloadBtn) {
+    console.error("AIVEX Photo Studio elements missing.");
+    return;
+  }
+
+  // Remove old JavaScript event handlers
+  const cleanFile = fileInput.cloneNode(true);
+  fileInput.replaceWith(cleanFile);
+
+  enhanceBtn = enhanceBtn.cloneNode(true);
+  get("enhanceImage").replaceWith(enhanceBtn);
+
+  downloadBtn = downloadBtn.cloneNode(true);
+  get("downloadEnhanced").replaceWith(downloadBtn);
+
+  function showStatus(message) {
+    if (status) status.textContent = message;
+  }
+
+  // Upload photo
+  cleanFile.addEventListener("change", event => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      showStatus("Please select a valid image.");
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      originalImage = reader.result;
+      processedImage = "";
+
+      preview.src = originalImage;
+      preview.style.display = "block";
+      preview.style.filter = "none";
+
+      if (placeholder) placeholder.style.display = "none";
+
+      showStatus("Photo uploaded successfully. Ready to process.");
+    };
+
+    reader.onerror = () => {
+      showStatus("Could not read this photo. Please try again.");
+    };
+
+    reader.readAsDataURL(file);
+  });
+
+  // HD processing using AIVEX backend
+  enhanceBtn.addEventListener("click", async () => {
+    if (!originalImage) {
+      showStatus("Please upload a photo first.");
+      return;
+    }
+
+    enhanceBtn.disabled = true;
+    enhanceBtn.textContent = "PROCESSING...";
+
+    showStatus("Processing your photo. Please wait...");
+
+    try {
+      const response = await fetch(API + "/api/resize-photo", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          image: originalImage,
+          width: 1200,
+          height: 1200
+        })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success || !result.image) {
+        throw new Error(result.message || "Processing failed.");
+      }
+
+      processedImage = result.image;
+
+      preview.src = processedImage;
+      preview.style.filter = "none";
+
+      showStatus(
+        "Photo processing complete! Your resized photo is ready to download."
+      );
+
+    } catch (error) {
+      console.error("AIVEX processing error:", error);
+      showStatus("Processing failed. Please try again.");
+    } finally {
+      enhanceBtn.disabled = false;
+      enhanceBtn.textContent = "HD ENHANCE";
+    }
+  });
+
+  // Download processed photo
+  downloadBtn.addEventListener("click", () => {
+    const image = processedImage || originalImage;
+
+    if (!image) {
+      showStatus("Please upload a photo first.");
+      return;
+    }
+
+    const link = document.createElement("a");
+    link.href = image;
+    link.download = "aivex-processed-photo.jpg";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    showStatus("Your photo download has started.");
+  });
+
+  // Before / After comparison
+  window.aivexComparePhoto = function(mode) {
+    if (!originalImage) {
+      showStatus("Please upload a photo first.");
+      return;
+    }
+
+    if (mode === "before") {
+      preview.src = originalImage;
+      showStatus("Showing original photo.");
+    } else {
+      preview.src = processedImage || originalImage;
+      showStatus(
+        processedImage
+          ? "Showing processed photo."
+          : "No processed photo yet. Showing original photo."
+      );
+    }
+
+    preview.style.filter = "none";
+  };
+
+  // Informational buttons
+  window.aivexToolInfo = function(tool) {
+    showStatus(
+      tool + " needs a separate AI processing service. It is not connected yet."
+    );
+  };
+
+})();
+</script>
+
 </body>
 </html>
