@@ -1345,23 +1345,66 @@ footer{
     });
   });
 
-  $("applyPrompt").addEventListener("click",() => {
-    const prompt = $("aivexPhotoPrompt").value.trim();
+$("applyPrompt").addEventListener("click", async () => {
+  const prompt = $("aivexPhotoPrompt").value.trim();
+  const button = $("applyPrompt");
 
-    if(!originalImage){
-      showStudioStatus("Please upload a photo first.");
-      return;
+  if (!originalImage) {
+    showStudioStatus("Please upload a photo first.");
+    return;
+  }
+
+  if (!prompt) {
+    showStudioStatus("Please describe the edit you want.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "AI EDITING...";
+  showStudioStatus("AIVEX AI is editing your photo. Please wait...");
+
+  try {
+    const response = await fetch(API + "/api/edit-photo", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        image: originalImage,
+        prompt: prompt
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success || !result.image) {
+      throw new Error(result.message || "AI editing failed.");
     }
 
-    if(!prompt){
-      showStudioStatus("Please describe the edit you want.");
-      return;
-    }
+    processedImage = result.image;
 
-    showStudioStatus(
-      "Your prompt is ready, but an AI prompt-editing service is not connected yet."
-    );
-  });
+    enhancerPreview.onload = () => {
+      enhancerPreview.style.display = "block";
+      enhancerPreview.style.filter = "none";
+      enhancerPreview.onload = null;
+      showStudioStatus("AI editing complete! Your edited photo is ready.");
+    };
+
+    enhancerPreview.onerror = () => {
+      showStudioStatus("AI returned an image that could not be displayed.");
+    };
+
+    enhancerPreview.src = processedImage;
+
+  } catch (error) {
+    console.error("AIVEX AI Prompt Error:", error);
+    showStudioStatus("AI editing failed: " + error.message);
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "APPLY AI PROMPT";
+  }
+});
 
   // BACKEND CONNECTION CHECK
 
