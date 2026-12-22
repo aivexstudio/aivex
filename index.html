@@ -1737,7 +1737,8 @@ onAuthStateChanged(auth,user => {
     authMessage.textContent = "";
     console.log("AIVEX user signed in:",user.uid);
   }else{
-    openAuth(false);
+  authModal.style.display = "none";
+  authMessage.textContent = "";
   }
 });
 </script>
