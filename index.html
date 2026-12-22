@@ -1676,10 +1676,9 @@ authSwitch.addEventListener("click",event => {
   }
 });
 
-document.getElementById("closeAuth").addEventListener("click",() => {
-  if(currentUser){
-    authModal.style.display = "none";
-  }
+document.getElementById("closeAuth").addEventListener("click", () => {
+  authModal.style.display = "none";
+  authMessage.textContent = "";
 });
   document.getElementById("googleLogin").onclick = async () => {
   try {
