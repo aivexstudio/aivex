@@ -1674,15 +1674,90 @@ $("applyPrompt").addEventListener("click", async () => {
   signOut,
   onAuthStateChanged
 };
- window.aivexAuth = {
-  auth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
+let currentUser = null;
+let isSignup = false;
+
+const authModal = document.getElementById("authModal");
+const authTitle = document.getElementById("authTitle");
+const authSubtitle = document.getElementById("authSubtitle");
+const authSubmit = document.getElementById("authSubmit");
+const authEmail = document.getElementById("authEmail");
+const authPassword = document.getElementById("authPassword");
+const authMessage = document.getElementById("authMessage");
+
+function openAuth(signup = false) {
+  isSignup = signup;
+  authModal.style.display = "flex";
+
+  authTitle.textContent = signup ? "Create AIVEX Account" : "Welcome to AIVEX";
+  authSubtitle.textContent = signup ? "Join the creative studio" : "Login to your creative space";
+  authSubmit.textContent = signup ? "SIGN UP" : "LOGIN";
+
+  document.getElementById("authSwitch").innerHTML = signup
+    ? 'Already have an account? <a href="#" id="switchAuth">Login</a>'
+    : 'Don\'t have an account? <a href="#" id="switchAuth">Sign up</a>';
+
+  authMessage.textContent = "";
+}
+
+document.getElementById("loginBtn").onclick = () => openAuth(false);
+document.getElementById("signupBtn").onclick = () => openAuth(true);
+
+document.getElementById("switchAuth").onclick = (event) => {
+  event.preventDefault();
+  openAuth(!isSignup);
 };
 
-// यहाँ मेरा दिया हुआ पूरा JavaScript कोड पेस्ट करना है
+document.getElementById("authSwitch").onclick = (event) => {
+  if (event.target.id === "switchAuth") {
+    event.preventDefault();
+    openAuth(!isSignup);
+  }
+};
+
+document.getElementById("closeAuth").onclick = () => {
+  if (currentUser) authModal.style.display = "none";
+};
+
+authSubmit.onclick = async () => {
+  const email = authEmail.value.trim();
+  const password = authPassword.value;
+
+  if (!email || !password) {
+    authMessage.textContent = "Enter email and password.";
+    return;
+  }
+
+  if (password.length < 6) {
+    authMessage.textContent = "Password must be at least 6 characters.";
+    return;
+  }
+
+  authSubmit.disabled = true;
+  authMessage.textContent = "Please wait...";
+
+  try {
+    if (isSignup) {
+      await createUserWithEmailAndPassword(auth, email, password);
+    } else {
+      await signInWithEmailAndPassword(auth, email, password);
+    }
+  } catch (error) {
+    authMessage.textContent = error.message;
+  } finally {
+    authSubmit.disabled = false;
+  }
+};
+
+onAuthStateChanged(auth, (user) => {
+  currentUser = user;
+
+  if (user) {
+    authModal.style.display = "none";
+  } else {
+    openAuth(false);
+  }
+});
 
 </script> 
 </script>
