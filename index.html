@@ -1531,6 +1531,40 @@ $("applyPrompt").addEventListener("click", async () => {
 
 })();
 </script>
+  </script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyANiRXtzzoL9wyAlw9sLXe66TQOz8CWyCw",
+    authDomain: "aivex-1f702.firebaseapp.com",
+    projectId: "aivex-1f702",
+    storageBucket: "aivex-1f702.firebasestorage.app",
+    messagingSenderId: "405116713276",
+    appId: "1:405116713276:web:a40fc4815d9ec2c6684639",
+    measurementId: "G-CR9SRHBRX7"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  window.aivexAuth = {
+    auth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut
+  };
+</script>
+
+</body>
+</html>
 
 </body>
 </html>
