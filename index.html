@@ -22,12 +22,22 @@ a{color:inherit;text-decoration:none}
 .logo span{color:var(--teal)}
 .navlinks{display:flex;gap:25px;color:#b5c4c0;font-size:11px;letter-spacing:1.3px}
 .navlinks a:hover{color:var(--teal)}
-.auth-actions{display:flex;gap:8px}
+.auth-actions{display:flex;align-items:center;gap:8px}
 .btn{border:1px solid var(--teal);background:var(--teal);color:#06110f;padding:11px 17px;border-radius:9px;font-weight:800;font-size:11px;letter-spacing:.6px;transition:.2s}
 .btn:hover{background:var(--teal2);transform:translateY(-1px)}
 .btn.outline{background:transparent;color:var(--teal)}
 .btn.dark{background:#172323;color:var(--white);border-color:#314343}
 .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+/* VOICE BUTTON */
+.voice-btn{
+width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+border:1px solid #35504a;border-radius:50%;background:#101b1a;color:var(--teal);
+font-size:17px;cursor:pointer;transition:.2s;padding:0;
+}
+.voice-btn:hover{background:var(--teal);color:#07110f;transform:scale(1.06)}
+.voice-btn:disabled{opacity:.5;cursor:wait}
+
 .hero{padding:100px 0 85px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 82% 25%,#1d756344,transparent 35%),linear-gradient(120deg,#080d0d,#0b1514 70%,#0b1b19)}
 .hero:after{content:"";position:absolute;width:390px;height:390px;border:1px solid #55e0c122;border-radius:50%;right:5%;top:10%;box-shadow:0 0 0 45px #55e0c10a,0 0 0 90px #55e0c108;pointer-events:none}
 .hero-inner{position:relative;z-index:1;max-width:760px}
@@ -125,6 +135,7 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .logo{font-size:21px}
 .navlinks{order:3;width:100%;justify-content:center;font-size:9px;gap:18px}
 .auth-actions button{padding:8px 10px;font-size:10px}
+.auth-actions .voice-btn{width:34px;height:34px;padding:0;font-size:16px}
 .hero{padding:72px 0 60px}
 .hero h1{letter-spacing:-2px}
 .hero:after{right:-220px}
@@ -155,6 +166,7 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <a href="#community">COMMUNITY</a>
 </nav>
 <div class="auth-actions">
+<button class="voice-btn" id="welcomeMic" type="button" aria-label="Explore AIVEX by voice" title="Explore AIVEX">🎙</button>
 <button class="btn outline" id="loginBtn">LOGIN</button>
 <button class="btn" id="signupBtn">SIGN UP</button>
 </div>
@@ -401,6 +413,119 @@ function status(id,msg){
 const el=$(id);
 if(el)el.textContent=msg;
 }
+
+/* AIVEX WELCOME VOICE */
+
+const welcomeMessage=
+"Explore AIVEX and enjoy your creative journey. Create stunning photos, make amazing videos, experiment with creative tools, and bring your imagination to life. Have fun exploring!";
+
+let availableVoices=[];
+
+function loadVoices(){
+if(!("speechSynthesis" in window))return;
+availableVoices=window.speechSynthesis.getVoices();
+}
+
+function getFemaleEnglishVoice(){
+loadVoices();
+
+const englishVoices=availableVoices.filter(v=>
+v.lang && v.lang.toLowerCase().startsWith("en")
+);
+
+const preferredNames=[
+"aria","jenny","samantha","zira","female",
+"google uk english female","google us english"
+];
+
+for(const name of preferredNames){
+const found=englishVoices.find(v=>
+v.name.toLowerCase().includes(name)
+);
+if(found)return found;
+}
+
+return englishVoices[0]||null;
+}
+
+if("speechSynthesis" in window){
+loadVoices();
+window.speechSynthesis.addEventListener?.("voiceschanged",loadVoices);
+}
+
+function speakAIVEX(message){
+if(!("speechSynthesis" in window)){
+alert("Voice is not supported in this browser.");
+return;
+}
+
+window.speechSynthesis.cancel();
+
+const speech=new SpeechSynthesisUtterance(message);
+const selectedVoice=getFemaleEnglishVoice();
+
+if(selectedVoice)speech.voice=selectedVoice;
+
+speech.lang="en-US";
+speech.rate=0.92;
+speech.pitch=1.12;
+speech.volume=1;
+
+window.speechSynthesis.speak(speech);
+}
+
+$("welcomeMic").addEventListener("click",()=>{
+speakAIVEX(welcomeMessage);
+});
+
+/* AUTOMATIC FIRST WELCOME */
+
+function playFirstWelcome(){
+if(!("speechSynthesis" in window))return;
+
+try{
+if(sessionStorage.getItem("aivexWelcomed"))return;
+}catch(e){}
+
+loadVoices();
+
+const greeting=new SpeechSynthesisUtterance("Welcome to AIVEX.");
+const selectedVoice=getFemaleEnglishVoice();
+
+if(selectedVoice)greeting.voice=selectedVoice;
+
+greeting.lang="en-US";
+greeting.rate=0.88;
+greeting.pitch=1.12;
+greeting.volume=1;
+
+greeting.onstart=()=>{
+try{sessionStorage.setItem("aivexWelcomed","yes");}catch(e){}
+};
+
+window.speechSynthesis.speak(greeting);
+}
+
+let welcomeAttempted=false;
+
+function attemptWelcome(){
+if(welcomeAttempted)return;
+welcomeAttempted=true;
+playFirstWelcome();
+}
+
+window.addEventListener("load",()=>{
+setTimeout(attemptWelcome,1000);
+});
+
+/* If the browser blocks autoplay, try again after the visitor's first interaction. */
+document.addEventListener("pointerdown",()=>{
+if(!welcomeAttempted){
+attemptWelcome();
+}
+},{once:true});
+
+/* IMAGE READER */
 
 function readImage(file,ok,bad){
 if(!file)return;
@@ -749,7 +874,7 @@ downloadCanvas(editorCanvas,"AIVEX-"+chosen+"-edited.png");
 setTimeout(()=>{
 button.disabled=false;
 button.textContent="DOWNLOAD PHOTO";
-},700);
+},1200);
 }catch(error){
 console.error("AIVEX download error:",error);
 button.disabled=false;
