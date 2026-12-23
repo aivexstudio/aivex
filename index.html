@@ -58,7 +58,7 @@ a{color:inherit;text-decoration:none}
 .preview{min-height:290px;background:#091010;border:1px dashed #39504c;border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:15px}
 .preview canvas{display:none;max-width:100%;max-height:480px;width:auto;height:auto;object-fit:contain;border-radius:8px}
 .placeholder{text-align:center;color:var(--muted);font-size:13px}
-.upload{display:inline-block;margin-top:12px}
+.upload{display:inline-flex;align-items:center;justify-content:center;margin-top:12px}
 .upload input{display:none}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .control{background:#0b1313;border:1px solid var(--line);border-radius:11px;padding:13px}
@@ -69,6 +69,8 @@ a{color:inherit;text-decoration:none}
 .mini{background:#152121;color:#d9e8e3;border:1px solid #31413e;border-radius:8px;padding:10px 6px;font-size:11px;transition:.2s}
 .mini.active,.mini:hover{background:var(--teal);color:#07110f;border-color:var(--teal)}
 .row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.row .upload{margin-top:0}
+.row #download{min-height:42px}
 .status{margin-top:15px;padding:12px 14px;background:#0b1514;border:1px solid var(--line);border-radius:9px;color:#b4c4bf;font-size:12px;overflow-wrap:anywhere}
 .studio-preview{min-height:220px;background:#091010;border:1px dashed #39504c;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden}
 .studio-preview img{display:none;max-width:100%;max-height:420px;object-fit:contain}
@@ -103,44 +105,12 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .auth-message{font-size:12px;color:var(--teal);min-height:20px}
 .hide{display:none!important}
 
-/* CAMERA FILTER GALLERY — SMALL PREVIEWS */
-.filter-grid.camera-grid{
-display:grid;
-grid-template-columns:repeat(4,minmax(0,1fr));
-gap:7px;
-}
-.filter-card{
-min-width:0;
-padding:4px;
-background:#101b1b;
-border:1px solid #293c39;
-border-radius:9px;
-color:var(--white);
-text-align:center;
-overflow:hidden;
-transition:.2s;
-}
-.filter-card:hover,.filter-card.active{
-border-color:var(--teal);
-background:#16302c;
-}
-.filter-card canvas{
-display:block;
-width:100%;
-height:auto;
-aspect-ratio:1/1;
-object-fit:cover;
-border-radius:6px;
-background:#0a1212;
-}
-.filter-card span{
-display:block;
-padding:5px 1px 2px;
-font-size:9px;
-line-height:1.3;
-font-weight:800;
-text-align:center;
-}
+/* CAMERA FILTER GALLERY */
+.filter-grid.camera-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.filter-card{min-width:0;padding:4px;background:#101b1b;border:1px solid #293c39;border-radius:9px;color:var(--white);text-align:center;overflow:hidden;transition:.2s}
+.filter-card:hover,.filter-card.active{border-color:var(--teal);background:#16302c}
+.filter-card canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:6px;background:#0a1212;pointer-events:none}
+.filter-card span{display:block;padding:5px 1px 2px;font-size:9px;line-height:1.3;font-weight:800;text-align:center;pointer-events:none}
 .filter-hint{font-size:11px;color:var(--muted);margin:8px 0 0}
 
 @media(max-width:850px){
@@ -167,11 +137,7 @@ text-align:center;
 .card{padding:15px}
 .preview{min-height:220px}
 .filter-grid,.button-grid{grid-template-columns:repeat(2,1fr)}
-/* Camera gallery stays 3 columns on mobile */
-.filter-grid.camera-grid{
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:6px;
-}
+.filter-grid.camera-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .filter-card{padding:3px}
 .filter-card span{font-size:8px;padding:4px 1px 2px}
 }
@@ -271,41 +237,34 @@ gap:6px;
 </div>
 <div class="row">
 <label class="btn upload">CHANGE PHOTO<input type="file" id="file2" accept="image/*"></label>
-<button class="btn outline" id="download">DOWNLOAD PHOTO</button>
+<button class="btn upload" id="download" type="button">DOWNLOAD PHOTO</button>
 </div>
 <h3 style="margin-top:24px">01 — FILTERS</h3>
 <p class="filter-hint">Choose a camera look. Every preview uses your uploaded photo.</p>
 <div class="filter-grid camera-grid" id="filters">
-<button class="filter-card active" data-filter="none"><canvas width="160" height="160"></canvas><span>Original</span></button>
-<button class="filter-card" data-filter="cat"><canvas width="160" height="160"></canvas><span>Cat Film</span></button>
-<button class="filter-card" data-filter="flower"><canvas width="160" height="160"></canvas><span>Flower Ride</span></button>
-<button class="filter-card" data-filter="ccd"><canvas width="160" height="160"></canvas><span>CCD Camera</span></button>
-<button class="filter-card" data-filter="kodak"><canvas width="160" height="160"></canvas><span>Kodak 200</span></button>
-<button class="filter-card" data-filter="flash"><canvas width="160" height="160"></canvas><span>Flash Diary</span></button>
-<button class="filter-card" data-filter="cloud"><canvas width="160" height="160"></canvas><span>Cloudy Day</span></button>
-<button class="filter-card" data-filter="bloom"><canvas width="160" height="160"></canvas><span>Soft Bloom</span></button>
-<button class="filter-card" data-filter="pastel"><canvas width="160" height="160"></canvas><span>Pastel Dream</span></button>
-<button class="filter-card" data-filter="night"><canvas width="160" height="160"></canvas><span>Night Walk</span></button>
-<button class="filter-card" data-filter="memory"><canvas width="160" height="160"></canvas><span>Old Memories</span></button>
-<button class="filter-card" data-filter="indie"><canvas width="160" height="160"></canvas><span>Indie Film</span></button>
-<button class="filter-card" data-filter="dream"><canvas width="160" height="160"></canvas><span>Dream Glow</span></button>
+<button class="filter-card active" type="button" data-filter="none"><canvas width="160" height="160"></canvas><span>Original</span></button>
+<button class="filter-card" type="button" data-filter="cat"><canvas width="160" height="160"></canvas><span>Cat Film</span></button>
+<button class="filter-card" type="button" data-filter="flower"><canvas width="160" height="160"></canvas><span>Flower Ride</span></button>
+<button class="filter-card" type="button" data-filter="ccd"><canvas width="160" height="160"></canvas><span>CCD Camera</span></button>
+<button class="filter-card" type="button" data-filter="kodak"><canvas width="160" height="160"></canvas><span>Kodak 200</span></button>
+<button class="filter-card" type="button" data-filter="flash"><canvas width="160" height="160"></canvas><span>Flash Diary</span></button>
+<button class="filter-card" type="button" data-filter="cloud"><canvas width="160" height="160"></canvas><span>Cloudy Day</span></button>
+<button class="filter-card" type="button" data-filter="bloom"><canvas width="160" height="160"></canvas><span>Soft Bloom</span></button>
+<button class="filter-card" type="button" data-filter="pastel"><canvas width="160" height="160"></canvas><span>Pastel Dream</span></button>
+<button class="filter-card" type="button" data-filter="night"><canvas width="160" height="160"></canvas><span>Night Walk</span></button>
+<button class="filter-card" type="button" data-filter="memory"><canvas width="160" height="160"></canvas><span>Old Memories</span></button>
+<button class="filter-card" type="button" data-filter="indie"><canvas width="160" height="160"></canvas><span>Indie Film</span></button>
+<button class="filter-card" type="button" data-filter="dream"><canvas width="160" height="160"></canvas><span>Dream Glow</span></button>
 </div>
 </div>
 
 <div class="editor-right">
-<h3 style="margin-top:0">02 — ADJUSTMENTS</h3>
-<div class="controls">
-<div class="control"><label>Brightness <span id="brightnessVal">100%</span></label><input id="brightness" type="range" min="0" max="200" value="100"></div>
-<div class="control"><label>Contrast <span id="contrastVal">100%</span></label><input id="contrast" type="range" min="0" max="200" value="100"></div>
-<div class="control"><label>Saturation <span id="saturationVal">100%</span></label><input id="saturation" type="range" min="0" max="200" value="100"></div>
-<div class="control"><label>Blur <span id="blurVal">0px</span></label><input id="blur" type="range" min="0" max="10" value="0"></div>
-<div class="control"><label>Sepia <span id="sepiaVal">0%</span></label><input id="sepia" type="range" min="0" max="100" value="0"></div>
-<div class="control"><label>Preview ratio</label><select id="ratio"><option value="original">Original</option><option value="1">Square 1:1</option><option value="1.777">Landscape 16:9</option><option value=".8">Portrait 4:5</option></select></div>
-</div>
+<h3 style="margin-top:0">02 — CONTROLS</h3>
+<p class="filter-hint">Fine-tune your photo position.</p>
 <div class="row">
-<button class="btn dark" id="rotate">↻ ROTATE</button>
-<button class="btn dark" id="flip">⇋ FLIP</button>
-<button class="btn outline" id="reset">RESET</button>
+<button class="btn dark" id="rotate" type="button">↻ ROTATE</button>
+<button class="btn dark" id="flip" type="button">⇋ FLIP</button>
+<button class="btn outline" id="reset" type="button">RESET</button>
 </div>
 </div>
 </div>
@@ -492,7 +451,7 @@ let originalPhoto=null;
 let chosen="none";
 let rotation=0;
 let flipped=false;
-let vals={brightness:100,contrast:100,saturation:100,blur:0,sepia:0};
+const filterCache=new Map();
 
 const cameraLooks={
 none:{},
@@ -519,43 +478,34 @@ return seed/4294967296;
 };
 }
 
-function drawBase(ctx,w,h,cover){
-const iw=originalPhoto.naturalWidth;
-const ih=originalPhoto.naturalHeight;
-const scale=cover?Math.max(w/iw,h/ih):Math.min(w/iw,h/ih);
-const dw=iw*scale;
-const dh=ih*scale;
-ctx.drawImage(originalPhoto,(w-dw)/2,(h-dh)/2,dw,dh);
-}
+function makeFilteredCanvas(key,maxSize){
+const canvas=document.createElement("canvas");
+if(!originalPhoto)return canvas;
 
-function applyCameraEffect(canvas,key,thumbnail=false,includeAdjustments=true){
-if(!originalPhoto)return;
+const scale=Math.min(1,maxSize/Math.max(originalPhoto.naturalWidth,originalPhoto.naturalHeight));
+const w=Math.max(1,Math.round(originalPhoto.naturalWidth*scale));
+const h=Math.max(1,Math.round(originalPhoto.naturalHeight*scale));
 
-const w=thumbnail?160:originalPhoto.naturalWidth;
-const h=thumbnail?160:originalPhoto.naturalHeight;
 canvas.width=w;
 canvas.height=h;
 
-const ctx=canvas.getContext("2d");
-ctx.clearRect(0,0,w,h);
-drawBase(ctx,w,h,thumbnail);
+const ctx=canvas.getContext("2d",{willReadFrequently:true});
+ctx.drawImage(originalPhoto,0,0,w,h);
 
 const look=cameraLooks[key]||{};
 const image=ctx.getImageData(0,0,w,h);
 const pixels=image.data;
-const random=seededRandom(key.split("").reduce((a,c)=>a+c.charCodeAt(0),0)+123);
+const random=seededRandom(key.split("").reduce((a,c)=>a+c.charCodeAt(0),123));
 
-const brightness=(look.brightness||1)*(includeAdjustments?vals.brightness/100:1);
-const contrast=(look.contrast||1)*(includeAdjustments?vals.contrast/100:1);
-const saturation=(look.saturation||1)*(includeAdjustments?vals.saturation/100:1);
+const brightness=look.brightness||1;
+const contrast=look.contrast||1;
+const saturation=look.saturation||1;
 const grain=look.grain||0;
 const warmth=look.warmth||0;
 const cool=look.cool||0;
 const fade=look.fade||0;
 const softness=look.softness||0;
 const vignette=look.vignette||0;
-const blur=includeAdjustments?vals.blur:0;
-const sepia=includeAdjustments?vals.sepia/100:0;
 
 for(let y=0;y<h;y++){
 for(let x=0;x<w;x++){
@@ -571,39 +521,40 @@ r=(r-128)*contrast+128;
 g=(g-128)*contrast+128;
 b=(b-128)*contrast+128;
 
-r*=brightness;g*=brightness;b*=brightness;
-r+=warmth;b-=warmth;b+=cool;
+r*=brightness;
+g*=brightness;
+b*=brightness;
+
+r+=warmth;
+b-=warmth;
+b+=cool;
 
 if(fade){
 r=r*(1-fade)+225*fade;
 g=g*(1-fade)+218*fade;
 b=b*(1-fade)+205*fade;
 }
+
 if(softness){
 r=r*(1-softness)+235*softness;
 g=g*(1-softness)+235*softness;
 b=b*(1-softness)+235*softness;
 }
 
+if(vignette){
 const nx=(x-w/2)/(w/2);
 const ny=(y-h/2)/(h/2);
-const distance=nx*nx+ny*ny;
-
-if(vignette){
-const shade=Math.max(.55,1-distance*vignette);
-r*=shade;g*=shade;b*=shade;
+const shade=Math.max(.55,1-(nx*nx+ny*ny)*vignette);
+r*=shade;
+g*=shade;
+b*=shade;
 }
+
 if(grain){
 const noise=(random()-.5)*grain;
-r+=noise;g+=noise;b+=noise;
-}
-if(sepia){
-const sr=.393*r+.769*g+.189*b;
-const sg=.349*r+.686*g+.168*b;
-const sb=.272*r+.534*g+.131*b;
-r=r*(1-sepia)+sr*sepia;
-g=g*(1-sepia)+sg*sepia;
-b=b*(1-sepia)+sb*sepia;
+r+=noise;
+g+=noise;
+b+=noise;
 }
 
 pixels[i]=clamp(r);
@@ -625,10 +576,11 @@ ctx.fillRect(0,0,w,h);
 
 if(look.glow||look.softness){
 const copy=document.createElement("canvas");
-copy.width=w;copy.height=h;
+copy.width=w;
+copy.height=h;
 copy.getContext("2d").drawImage(canvas,0,0);
 ctx.save();
-ctx.globalAlpha=look.glow?0.22:0.13;
+ctx.globalAlpha=look.glow?.22:.13;
 ctx.filter="blur(9px)";
 ctx.drawImage(copy,0,0);
 ctx.restore();
@@ -644,33 +596,35 @@ ctx.fillStyle="rgba(15,25,35,.025)";
 for(let y=0;y<h;y+=3)ctx.fillRect(0,y,w,1);
 }
 
-if(blur>0){
-const copy=document.createElement("canvas");
-copy.width=w;copy.height=h;
-copy.getContext("2d").drawImage(canvas,0,0);
-ctx.clearRect(0,0,w,h);
-ctx.filter="blur("+blur+"px)";
-ctx.drawImage(copy,0,0);
-ctx.filter="none";
+return canvas;
 }
+
+function getFiltered(key){
+if(!filterCache.has(key)){
+filterCache.set(key,makeFilteredCanvas(key,1800));
+}
+return filterCache.get(key);
 }
 
 function renderMain(){
 if(!originalPhoto)return;
-const temp=document.createElement("canvas");
-applyCameraEffect(temp,chosen,false,true);
 
-const w=temp.width,h=temp.height;
+const temp=getFiltered(chosen);
+const w=temp.width;
+const h=temp.height;
 const side=rotation%180!==0;
+
 editorCanvas.width=side?h:w;
 editorCanvas.height=side?w:h;
 
 const ctx=editorCanvas.getContext("2d");
 ctx.clearRect(0,0,editorCanvas.width,editorCanvas.height);
+ctx.save();
 ctx.translate(editorCanvas.width/2,editorCanvas.height/2);
 ctx.rotate(rotation*Math.PI/180);
 ctx.scale(flipped?-1:1,1);
 ctx.drawImage(temp,-w/2,-h/2);
+ctx.restore();
 
 editorCanvas.style.display="block";
 placeholder.style.display="none";
@@ -678,88 +632,133 @@ placeholder.style.display="none";
 
 function updateFilterCards(){
 document.querySelectorAll("#filters [data-filter]").forEach(button=>{
-const key=button.dataset.filter;
-const thumb=button.querySelector("canvas");
-if(originalPhoto)applyCameraEffect(thumb,key,true,false);
-button.classList.toggle("active",key===chosen);
+button.classList.toggle("active",button.dataset.filter===chosen);
 });
 }
 
-function updateEditor(){
-renderMain();
-updateFilterCards();
+function makeThumbnails(){
+if(!originalPhoto)return;
+
+const buttons=[...document.querySelectorAll("#filters [data-filter]")];
+
+buttons.forEach((button,index)=>{
+requestAnimationFrame(()=>{
+const key=button.dataset.filter;
+const thumb=button.querySelector("canvas");
+const small=makeFilteredCanvas(key,160);
+thumb.width=small.width;
+thumb.height=small.height;
+thumb.getContext("2d").drawImage(small,0,0);
+});
+});
 }
 
 function reset(){
 chosen="none";
 rotation=0;
 flipped=false;
-
-Object.keys(vals).forEach(k=>{
-vals[k]=(k==="brightness"||k==="contrast"||k==="saturation")?100:0;
-$(k).value=vals[k];
-$(k+"Val").textContent=vals[k]+(k==="blur"?"px":"%");
-});
-
-$("ratio").value="original";
-editorCanvas.style.aspectRatio="auto";
-updateEditor();
+renderMain();
+updateFilterCards();
 }
 
 function loadEditor(file){
 readImage(file,data=>{
 const photo=new Image();
+
 photo.onload=()=>{
 originalPhoto=photo;
+filterCache.clear();
 reset();
+makeThumbnails();
 };
+
 photo.onerror=()=>alert("Could not open this image.");
 photo.src=data;
 },alert);
 }
 
-$("file").onchange=e=>loadEditor(e.target.files[0]);
-$("file2").onchange=e=>loadEditor(e.target.files[0]);
-
-Object.keys(vals).forEach(k=>{
-$(k).oninput=e=>{
-vals[k]=Number(e.target.value);
-$(k+"Val").textContent=e.target.value+(k==="blur"?"px":"%");
-updateEditor();
+$("file").onchange=e=>{
+loadEditor(e.target.files[0]);
+e.target.value="";
 };
-});
+
+$("file2").onchange=e=>{
+loadEditor(e.target.files[0]);
+e.target.value="";
+};
 
 document.querySelectorAll("#filters [data-filter]").forEach(button=>{
 button.onclick=()=>{
+if(!originalPhoto){
+alert("Upload a photo first.");
+return;
+}
 chosen=button.dataset.filter;
-updateEditor();
+renderMain();
+updateFilterCards();
 };
 });
 
 $("rotate").onclick=()=>{
+if(!originalPhoto)return;
 rotation=(rotation+90)%360;
 renderMain();
 };
 
 $("flip").onclick=()=>{
+if(!originalPhoto)return;
 flipped=!flipped;
 renderMain();
 };
 
-$("reset").onclick=reset;
-
-$("ratio").onchange=e=>{
-const ratio=e.target.value;
-editorCanvas.style.aspectRatio=ratio==="original"?"auto":ratio;
+$("reset").onclick=()=>{
+if(!originalPhoto)return;
+reset();
 };
 
+/* DOWNLOAD PHOTO — WORKING PNG EXPORT */
+
 $("download").onclick=()=>{
-if(!originalPhoto){alert("Upload a photo first.");return;}
+if(!originalPhoto){
+alert("Upload a photo first.");
+return;
+}
+
+const button=$("download");
+button.disabled=true;
+button.textContent="PREPARING...";
+
+try{
 renderMain();
-const a=document.createElement("a");
-a.download="AIVEX-"+chosen+"-edited.png";
-a.href=editorCanvas.toDataURL("image/png");
-a.click();
+
+editorCanvas.toBlob(blob=>{
+button.disabled=false;
+button.textContent="DOWNLOAD PHOTO";
+
+if(!blob){
+alert("Could not create the image. Please try again.");
+return;
+}
+
+const url=URL.createObjectURL(blob);
+const link=document.createElement("a");
+
+link.href=url;
+link.download="AIVEX-"+chosen+"-edited.png";
+document.body.appendChild(link);
+link.click();
+link.remove();
+
+setTimeout(()=>URL.revokeObjectURL(url),3000);
+
+},"image/png");
+
+}catch(error){
+console.error("AIVEX download error:",error);
+button.disabled=false;
+button.textContent="DOWNLOAD PHOTO";
+alert("Download failed. Please try another photo.");
+}
 };
 
 /* PHOTO EFFECTS */
@@ -790,14 +789,20 @@ ep.style.filter=b.dataset.photoEffect;
 $("effectDownload").onclick=()=>{
 if(!effectData){alert("Upload a photo first.");return;}
 const c=document.createElement("canvas");
-c.width=ep.naturalWidth;c.height=ep.naturalHeight;
+c.width=ep.naturalWidth;
+c.height=ep.naturalHeight;
 const x=c.getContext("2d");
 x.filter=ep.style.filter||"none";
 x.drawImage(ep,0,0);
+c.toBlob(blob=>{
+if(!blob){alert("Could not create the image.");return;}
+const url=URL.createObjectURL(blob);
 const a=document.createElement("a");
+a.href=url;
 a.download="aivex-photo-effects.png";
-a.href=c.toDataURL("image/png");
 a.click();
+setTimeout(()=>URL.revokeObjectURL(url),2000);
+},"image/png");
 };
 
 /* AI IMAGE ENHANCER */
@@ -839,7 +844,8 @@ return j.image;
 $("enhanceImage").onclick=async()=>{
 if(!originalImage){status("aivexPhotoStatus","Upload a photo first.");return;}
 const b=$("enhanceImage");
-b.disabled=true;b.textContent="PROCESSING...";
+b.disabled=true;
+b.textContent="PROCESSING...";
 status("aivexPhotoStatus","Enhancing your photo...");
 try{
 processedImage=await postImage("/api/resize-photo",{image:originalImage,width:1200,height:1200});
@@ -849,7 +855,8 @@ status("aivexPhotoStatus","Enhancement complete. Download your photo.");
 console.error(e);
 status("aivexPhotoStatus","Enhancement failed: "+e.message);
 }finally{
-b.disabled=false;b.textContent="HD ENHANCE";
+b.disabled=false;
+b.textContent="HD ENHANCE";
 }
 };
 
@@ -858,7 +865,8 @@ const p=$("aivexPhotoPrompt").value.trim();
 const b=$("applyPrompt");
 if(!originalImage){status("aivexPhotoStatus","Upload a photo first.");return;}
 if(!p){status("aivexPhotoStatus","Describe the edit you want.");return;}
-b.disabled=true;b.textContent="AI EDITING...";
+b.disabled=true;
+b.textContent="AI EDITING...";
 status("aivexPhotoStatus","AI is processing your edit...");
 try{
 processedImage=await postImage("/api/edit-photo",{image:originalImage,prompt:p});
@@ -868,7 +876,8 @@ status("aivexPhotoStatus","AI editing complete.");
 console.error(e);
 status("aivexPhotoStatus","AI editing failed: "+e.message);
 }finally{
-b.disabled=false;b.textContent="APPLY AI PROMPT";
+b.disabled=false;
+b.textContent="APPLY AI PROMPT";
 }
 };
 
