@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -104,13 +103,46 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .auth-message{font-size:12px;color:var(--teal);min-height:20px}
 .hide{display:none!important}
 
-/* AIVEX CAMERA FILTER GALLERY */
-.filter-grid.camera-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
-.filter-card{min-width:0;padding:6px;background:#101b1b;border:1px solid #293c39;border-radius:11px;color:var(--white);text-align:left;overflow:hidden;transition:.2s}
-.filter-card:hover,.filter-card.active{border-color:var(--teal);background:#16302c}
-.filter-card canvas{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:7px;background:#0a1212}
-.filter-card span{display:block;padding:7px 2px 3px;font-size:10px;font-weight:800;text-align:center}
+/* CAMERA FILTER GALLERY — SMALL PREVIEWS */
+.filter-grid.camera-grid{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:7px;
+}
+.filter-card{
+min-width:0;
+padding:4px;
+background:#101b1b;
+border:1px solid #293c39;
+border-radius:9px;
+color:var(--white);
+text-align:center;
+overflow:hidden;
+transition:.2s;
+}
+.filter-card:hover,.filter-card.active{
+border-color:var(--teal);
+background:#16302c;
+}
+.filter-card canvas{
+display:block;
+width:100%;
+height:auto;
+aspect-ratio:1/1;
+object-fit:cover;
+border-radius:6px;
+background:#0a1212;
+}
+.filter-card span{
+display:block;
+padding:5px 1px 2px;
+font-size:9px;
+line-height:1.3;
+font-weight:800;
+text-align:center;
+}
 .filter-hint{font-size:11px;color:var(--muted);margin:8px 0 0}
+
 @media(max-width:850px){
 .grid{grid-template-columns:repeat(2,1fr)}
 .editor-layout,.about{grid-template-columns:1fr}
@@ -135,13 +167,18 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .card{padding:15px}
 .preview{min-height:220px}
 .filter-grid,.button-grid{grid-template-columns:repeat(2,1fr)}
-.filter-grid.camera-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Camera gallery stays 3 columns on mobile */
+.filter-grid.camera-grid{
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:6px;
+}
+.filter-card{padding:3px}
+.filter-card span{font-size:8px;padding:4px 1px 2px}
 }
 </style>
 </head>
 
 <body>
-
 <header class="topbar">
 <div class="nav">
 <a class="logo" href="#">AI<span>VEX</span></a>
@@ -184,7 +221,6 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </div>
 
 <main>
-
 <section class="hero">
 <div class="wrap hero-inner">
 <div class="eyebrow">THE CREATIVE SPACE · PHOTO & VIDEO</div>
@@ -223,10 +259,8 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div><div class="eyebrow">YOUR WORKSPACE</div><h2>Free Photo Editor</h2></div>
 <p>Upload · Customize · Download</p>
 </div>
-
 <div class="card">
 <div class="editor-layout">
-
 <div class="editor-left">
 <div class="preview">
 <div id="placeholder" class="placeholder">
@@ -235,15 +269,12 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </div>
 <canvas id="editorCanvas"></canvas>
 </div>
-
 <div class="row">
 <label class="btn upload">CHANGE PHOTO<input type="file" id="file2" accept="image/*"></label>
 <button class="btn outline" id="download">DOWNLOAD PHOTO</button>
 </div>
-
 <h3 style="margin-top:24px">01 — FILTERS</h3>
 <p class="filter-hint">Choose a camera look. Every preview uses your uploaded photo.</p>
-
 <div class="filter-grid camera-grid" id="filters">
 <button class="filter-card active" data-filter="none"><canvas width="160" height="160"></canvas><span>Original</span></button>
 <button class="filter-card" data-filter="cat"><canvas width="160" height="160"></canvas><span>Cat Film</span></button>
@@ -277,7 +308,6 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <button class="btn outline" id="reset">RESET</button>
 </div>
 </div>
-
 </div>
 </div>
 </section>
@@ -419,7 +449,6 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </div>
 <p class="status">Community posts are currently saved in this browser only. Shared community and owner email notifications require a secure backend connection.</p>
 </section>
-
 </main>
 
 <footer>
@@ -454,24 +483,16 @@ r.onerror=()=>bad("Could not read this file.");
 r.readAsDataURL(file);
 }
 
-/* AIVEX CAMERA PHOTO EDITOR */
+/* PHOTO EDITOR */
 
 const editorCanvas=$("editorCanvas");
-const editorCtx=editorCanvas.getContext("2d");
 const placeholder=$("placeholder");
 
 let originalPhoto=null;
 let chosen="none";
 let rotation=0;
 let flipped=false;
-
-let vals={
-brightness:100,
-contrast:100,
-saturation:100,
-blur:0,
-sepia:0
-};
+let vals={brightness:100,contrast:100,saturation:100,blur:0,sepia:0};
 
 const cameraLooks={
 none:{},
@@ -489,9 +510,7 @@ indie:{warmth:7,contrast:1.12,saturation:.91,fade:.12,grain:9,vignette:.12},
 dream:{brightness:1.08,softness:.20,saturation:1.12,warmth:7,glow:true}
 };
 
-function clamp(v){
-return Math.max(0,Math.min(255,v));
-}
+function clamp(v){return Math.max(0,Math.min(255,v));}
 
 function seededRandom(seed){
 return function(){
@@ -524,10 +543,7 @@ drawBase(ctx,w,h,thumbnail);
 const look=cameraLooks[key]||{};
 const image=ctx.getImageData(0,0,w,h);
 const pixels=image.data;
-
-const random=seededRandom(
-key.split("").reduce((a,c)=>a+c.charCodeAt(0),0)+123
-);
+const random=seededRandom(key.split("").reduce((a,c)=>a+c.charCodeAt(0),0)+123);
 
 const brightness=(look.brightness||1)*(includeAdjustments?vals.brightness/100:1);
 const contrast=(look.contrast||1)*(includeAdjustments?vals.contrast/100:1);
@@ -544,11 +560,7 @@ const sepia=includeAdjustments?vals.sepia/100:0;
 for(let y=0;y<h;y++){
 for(let x=0;x<w;x++){
 const i=(y*w+x)*4;
-
-let r=pixels[i];
-let g=pixels[i+1];
-let b=pixels[i+2];
-
+let r=pixels[i],g=pixels[i+1],b=pixels[i+2];
 const gray=.299*r+.587*g+.114*b;
 
 r=gray+(r-gray)*saturation;
@@ -559,20 +571,14 @@ r=(r-128)*contrast+128;
 g=(g-128)*contrast+128;
 b=(b-128)*contrast+128;
 
-r*=brightness;
-g*=brightness;
-b*=brightness;
-
-r+=warmth;
-b-=warmth;
-b+=cool;
+r*=brightness;g*=brightness;b*=brightness;
+r+=warmth;b-=warmth;b+=cool;
 
 if(fade){
 r=r*(1-fade)+225*fade;
 g=g*(1-fade)+218*fade;
 b=b*(1-fade)+205*fade;
 }
-
 if(softness){
 r=r*(1-softness)+235*softness;
 g=g*(1-softness)+235*softness;
@@ -585,18 +591,12 @@ const distance=nx*nx+ny*ny;
 
 if(vignette){
 const shade=Math.max(.55,1-distance*vignette);
-r*=shade;
-g*=shade;
-b*=shade;
+r*=shade;g*=shade;b*=shade;
 }
-
 if(grain){
 const noise=(random()-.5)*grain;
-r+=noise;
-g+=noise;
-b+=noise;
+r+=noise;g+=noise;b+=noise;
 }
-
 if(sepia){
 const sr=.393*r+.769*g+.189*b;
 const sg=.349*r+.686*g+.168*b;
@@ -614,7 +614,6 @@ pixels[i+2]=clamp(b);
 
 ctx.putImageData(image,0,0);
 
-/* Flash lighting */
 if(look.flash){
 const glow=ctx.createRadialGradient(w*.5,h*.4,0,w*.5,h*.4,w*.8);
 glow.addColorStop(0,"rgba(255,245,220,.23)");
@@ -624,38 +623,30 @@ ctx.fillStyle=glow;
 ctx.fillRect(0,0,w,h);
 }
 
-/* Bloom and dream glow */
 if(look.glow||look.softness){
 const copy=document.createElement("canvas");
-copy.width=w;
-copy.height=h;
+copy.width=w;copy.height=h;
 copy.getContext("2d").drawImage(canvas,0,0);
 ctx.save();
-ctx.globalAlpha=look.glow?.22:.13;
+ctx.globalAlpha=look.glow?0.22:0.13;
 ctx.filter="blur(9px)";
 ctx.drawImage(copy,0,0);
 ctx.restore();
 }
 
-/* Film color wash */
 if(key==="memory"||key==="cat"){
 ctx.fillStyle="rgba(180,120,65,.055)";
 ctx.fillRect(0,0,w,h);
 }
 
-/* CCD digital scan texture */
 if(key==="ccd"){
 ctx.fillStyle="rgba(15,25,35,.025)";
-for(let y=0;y<h;y+=3){
-ctx.fillRect(0,y,w,1);
-}
+for(let y=0;y<h;y+=3)ctx.fillRect(0,y,w,1);
 }
 
-/* Blur adjustment */
 if(blur>0){
 const copy=document.createElement("canvas");
-copy.width=w;
-copy.height=h;
+copy.width=w;copy.height=h;
 copy.getContext("2d").drawImage(canvas,0,0);
 ctx.clearRect(0,0,w,h);
 ctx.filter="blur("+blur+"px)";
@@ -666,14 +657,11 @@ ctx.filter="none";
 
 function renderMain(){
 if(!originalPhoto)return;
-
 const temp=document.createElement("canvas");
 applyCameraEffect(temp,chosen,false,true);
 
-const w=temp.width;
-const h=temp.height;
+const w=temp.width,h=temp.height;
 const side=rotation%180!==0;
-
 editorCanvas.width=side?h:w;
 editorCanvas.height=side?w:h;
 
@@ -692,11 +680,7 @@ function updateFilterCards(){
 document.querySelectorAll("#filters [data-filter]").forEach(button=>{
 const key=button.dataset.filter;
 const thumb=button.querySelector("canvas");
-
-if(originalPhoto){
-applyCameraEffect(thumb,key,true,false);
-}
-
+if(originalPhoto)applyCameraEffect(thumb,key,true,false);
 button.classList.toggle("active",key===chosen);
 });
 }
@@ -765,17 +749,13 @@ renderMain();
 $("reset").onclick=reset;
 
 $("ratio").onchange=e=>{
-editorCanvas.style.aspectRatio=e.target.value==="original"?"auto":e.target.value;
+const ratio=e.target.value;
+editorCanvas.style.aspectRatio=ratio==="original"?"auto":ratio;
 };
 
 $("download").onclick=()=>{
-if(!originalPhoto){
-alert("Upload a photo first.");
-return;
-}
-
+if(!originalPhoto){alert("Upload a photo first.");return;}
 renderMain();
-
 const a=document.createElement("a");
 a.download="AIVEX-"+chosen+"-edited.png";
 a.href=editorCanvas.toDataURL("image/png");
@@ -802,22 +782,15 @@ ep.style.filter="none";
 
 document.querySelectorAll("[data-photo-effect]").forEach(b=>{
 b.onclick=()=>{
-if(!effectData){
-alert("Upload a photo first.");
-return;
-}
+if(!effectData){alert("Upload a photo first.");return;}
 ep.style.filter=b.dataset.photoEffect;
 };
 });
 
 $("effectDownload").onclick=()=>{
-if(!effectData){
-alert("Upload a photo first.");
-return;
-}
+if(!effectData){alert("Upload a photo first.");return;}
 const c=document.createElement("canvas");
-c.width=ep.naturalWidth;
-c.height=ep.naturalHeight;
+c.width=ep.naturalWidth;c.height=ep.naturalHeight;
 const x=c.getContext("2d");
 x.filter=ep.style.filter||"none";
 x.drawImage(ep,0,0);
@@ -864,42 +837,28 @@ return j.image;
 }
 
 $("enhanceImage").onclick=async()=>{
-if(!originalImage){
-status("aivexPhotoStatus","Upload a photo first.");
-return;
-}
+if(!originalImage){status("aivexPhotoStatus","Upload a photo first.");return;}
 const b=$("enhanceImage");
-b.disabled=true;
-b.textContent="PROCESSING...";
+b.disabled=true;b.textContent="PROCESSING...";
 status("aivexPhotoStatus","Enhancing your photo...");
 try{
-processedImage=await postImage("/api/resize-photo",{
-image:originalImage,width:1200,height:1200
-});
+processedImage=await postImage("/api/resize-photo",{image:originalImage,width:1200,height:1200});
 enhancerPreview.src=processedImage;
 status("aivexPhotoStatus","Enhancement complete. Download your photo.");
 }catch(e){
 console.error(e);
 status("aivexPhotoStatus","Enhancement failed: "+e.message);
 }finally{
-b.disabled=false;
-b.textContent="HD ENHANCE";
+b.disabled=false;b.textContent="HD ENHANCE";
 }
 };
 
 $("applyPrompt").onclick=async()=>{
 const p=$("aivexPhotoPrompt").value.trim();
 const b=$("applyPrompt");
-if(!originalImage){
-status("aivexPhotoStatus","Upload a photo first.");
-return;
-}
-if(!p){
-status("aivexPhotoStatus","Describe the edit you want.");
-return;
-}
-b.disabled=true;
-b.textContent="AI EDITING...";
+if(!originalImage){status("aivexPhotoStatus","Upload a photo first.");return;}
+if(!p){status("aivexPhotoStatus","Describe the edit you want.");return;}
+b.disabled=true;b.textContent="AI EDITING...";
 status("aivexPhotoStatus","AI is processing your edit...");
 try{
 processedImage=await postImage("/api/edit-photo",{image:originalImage,prompt:p});
@@ -909,35 +868,25 @@ status("aivexPhotoStatus","AI editing complete.");
 console.error(e);
 status("aivexPhotoStatus","AI editing failed: "+e.message);
 }finally{
-b.disabled=false;
-b.textContent="APPLY AI PROMPT";
+b.disabled=false;b.textContent="APPLY AI PROMPT";
 }
 };
 
 $("showBefore").onclick=()=>{
-if(!originalImage){
-status("aivexPhotoStatus","Upload a photo first.");
-return;
-}
+if(!originalImage){status("aivexPhotoStatus","Upload a photo first.");return;}
 enhancerPreview.src=originalImage;
 status("aivexPhotoStatus","Showing original photo.");
 };
 
 $("showAfter").onclick=()=>{
-if(!originalImage){
-status("aivexPhotoStatus","Upload a photo first.");
-return;
-}
+if(!originalImage){status("aivexPhotoStatus","Upload a photo first.");return;}
 enhancerPreview.src=processedImage||originalImage;
 status("aivexPhotoStatus",processedImage?"Showing processed photo.":"No processed version yet.");
 };
 
 $("downloadEnhanced").onclick=()=>{
 const d=processedImage||originalImage;
-if(!d){
-status("aivexPhotoStatus","Upload a photo first.");
-return;
-}
+if(!d){status("aivexPhotoStatus","Upload a photo first.");return;}
 const a=document.createElement("a");
 a.href=d;
 a.download=processedImage?"aivex-enhanced-photo.jpg":"aivex-original-photo.jpg";
@@ -969,11 +918,14 @@ status("imageVideoStatus",f
 
 /* VIDEO EDITOR */
 
+let currentVideoURL="";
 $("videoFile").onchange=e=>{
 const f=e.target.files[0];
 if(!f)return;
 const v=$("videoPreview");
-v.src=URL.createObjectURL(f);
+if(currentVideoURL)URL.revokeObjectURL(currentVideoURL);
+currentVideoURL=URL.createObjectURL(f);
+v.src=currentVideoURL;
 v.classList.remove("hide");
 status("videoStatus","Video loaded for browser preview. AI editing/export service is not connected yet.");
 };
@@ -1067,10 +1019,7 @@ com.append(d);
 }
 
 $("submitStars").onclick=()=>{
-if(!chosenStars){
-status("starStatus","Choose a star rating first.");
-return;
-}
+if(!chosenStars){status("starStatus","Choose a star rating first.");return;}
 data.rating=chosenStars;
 save();
 status("starStatus","Thanks! Your "+chosenStars+"-star rating was saved in this browser.");
@@ -1095,7 +1044,6 @@ render();
 };
 
 render();
-
 })();
 </script>
 
@@ -1198,6 +1146,5 @@ modal.style.display="none";
 }
 });
 </script>
-
 </body>
 </html>
