@@ -414,116 +414,37 @@ const el=$(id);
 if(el)el.textContent=msg;
 }
 
-/* AIVEX WELCOME VOICE */
+/* AIVEX MP3 WELCOME VOICE */
 
-const welcomeMessage=
-"Explore AIVEX and enjoy your creative journey. Create stunning photos, make amazing videos, experiment with creative tools, and bring your imagination to life. Have fun exploring!";
+const welcomeAudio=new Audio("./welcome-to-aivex-explore-aivex.mp3");
+welcomeAudio.preload="auto";
+welcomeAudio.volume=1;
 
-let availableVoices=[];
+const welcomeMic=$("welcomeMic");
 
-function loadVoices(){
-if(!("speechSynthesis" in window))return;
-availableVoices=window.speechSynthesis.getVoices();
-}
-
-function getFemaleEnglishVoice(){
-loadVoices();
-
-const englishVoices=availableVoices.filter(v=>
-v.lang && v.lang.toLowerCase().startsWith("en")
-);
-
-const preferredNames=[
-"aria","jenny","samantha","zira","female",
-"google uk english female","google us english"
-];
-
-for(const name of preferredNames){
-const found=englishVoices.find(v=>
-v.name.toLowerCase().includes(name)
-);
-if(found)return found;
-}
-
-return englishVoices[0]||null;
-}
-
-if("speechSynthesis" in window){
-loadVoices();
-window.speechSynthesis.addEventListener?.("voiceschanged",loadVoices);
-}
-
-function speakAIVEX(message){
-if(!("speechSynthesis" in window)){
-alert("Voice is not supported in this browser.");
-return;
-}
-
-window.speechSynthesis.cancel();
-
-const speech=new SpeechSynthesisUtterance(message);
-const selectedVoice=getFemaleEnglishVoice();
-
-if(selectedVoice)speech.voice=selectedVoice;
-
-speech.lang="en-US";
-speech.rate=0.92;
-speech.pitch=1.12;
-speech.volume=1;
-
-window.speechSynthesis.speak(speech);
-}
-
-$("welcomeMic").addEventListener("click",()=>{
-speakAIVEX(welcomeMessage);
-});
-
-/* AUTOMATIC FIRST WELCOME */
-
-function playFirstWelcome(){
-if(!("speechSynthesis" in window))return;
-
+welcomeMic.addEventListener("click",async()=>{
 try{
-if(sessionStorage.getItem("aivexWelcomed"))return;
-}catch(e){}
+welcomeMic.disabled=true;
+welcomeMic.textContent="…";
 
-loadVoices();
+welcomeAudio.pause();
+welcomeAudio.currentTime=0;
 
-const greeting=new SpeechSynthesisUtterance("Welcome to AIVEX.");
-const selectedVoice=getFemaleEnglishVoice();
+await welcomeAudio.play();
 
-if(selectedVoice)greeting.voice=selectedVoice;
-
-greeting.lang="en-US";
-greeting.rate=0.88;
-greeting.pitch=1.12;
-greeting.volume=1;
-
-greeting.onstart=()=>{
-try{sessionStorage.setItem("aivexWelcomed","yes");}catch(e){}
-};
-
-window.speechSynthesis.speak(greeting);
+}catch(error){
+console.error("AIVEX voice playback error:",error);
+alert("Voice could not play. Please check your internet connection and make sure the MP3 file is uploaded to your GitHub repository.");
+}finally{
+welcomeMic.disabled=false;
+welcomeMic.textContent="🎙";
 }
-
-let welcomeAttempted=false;
-
-function attemptWelcome(){
-if(welcomeAttempted)return;
-welcomeAttempted=true;
-playFirstWelcome();
-}
-
-window.addEventListener("load",()=>{
-setTimeout(attemptWelcome,1000);
 });
 
-/* If the browser blocks autoplay, try again after the visitor's first interaction. */
-document.addEventListener("pointerdown",()=>{
-if(!welcomeAttempted){
-attemptWelcome();
-}
-},{once:true});
+welcomeAudio.addEventListener("ended",()=>{
+welcomeMic.disabled=false;
+welcomeMic.textContent="🎙";
+});
 
 /* IMAGE READER */
 
