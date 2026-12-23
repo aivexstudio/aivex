@@ -191,7 +191,7 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div class="wrap hero-inner">
 <div class="eyebrow">THE CREATIVE SPACE · PHOTO & VIDEO</div>
 <h1>Create.<br>Imagine.<br><span>Elevate.</span></h1>
-<p>AIVEX is a creative studio built for visual ideas. Edit photos, explore effects, enhance images and discover new ways to create with photo and video tools — all in one place.</p>
+<p>AIVEX is a creative studio built for visual ideas. Edit photos, enhance images and discover new ways to create with photo and video tools — all in one place.</p>
 <div class="hero-buttons">
 <a class="btn" href="#tools">EXPLORE TOOLS ↗</a>
 <a class="btn outline" href="#about">DISCOVER AIVEX</a>
@@ -209,9 +209,8 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="section wrap" id="tools">
 <div class="section-head"><div><div class="eyebrow">EXPLORE AIVEX</div><h2>Creative Tools</h2></div><p>Everything starts with an idea.</p></div>
 <div class="grid">
-<a class="tool" href="#editor"><span class="ico">✦</span><b>Free Photo Editor</b><small>Adjust, transform and export your photos.</small></a>
+<a class="tool" href="#editor"><span class="ico">✦</span><b>Free Photo Editor</b><small>Apply camera filters, transform and export your photos.</small></a>
 <a class="tool" href="#image-enhancer"><span class="ico">⬡</span><b>AI Image Enhancer</b><small>Improve image size and clarity.</small></a>
-<a class="tool" href="#photo-effects"><span class="ico">◌</span><b>Photo Effects</b><small>Explore creative visual styles.</small></a>
 <a class="tool" href="#text-to-image"><span class="ico">✧</span><b>Text to Image</b><small>Turn written ideas into visuals.</small></a>
 <a class="tool" href="#image-to-video"><span class="ico">▧</span><b>Image to Video</b><small>Bring still images into motion.</small></a>
 <a class="tool" href="#video-editor"><span class="ico">▶</span><b>AI Video Editor</b><small>A workspace for video creativity.</small></a>
@@ -268,26 +267,6 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </div>
 </div>
 </div>
-</div>
-</section>
-
-<section class="section wrap" id="photo-effects">
-<div class="section-head"><div><div class="eyebrow">CREATIVE STUDIO</div><h2>Photo Effects</h2></div><p>Give your photo a different mood.</p></div>
-<div class="card">
-<label class="btn upload">UPLOAD PHOTO<input type="file" id="effectFile" accept="image/*"></label>
-<div class="preview" style="margin-top:18px">
-<p id="effectPlaceholder" class="placeholder">Your effects preview will appear here.</p>
-<img id="effectPreview" alt="Photo effects preview">
-</div>
-<div class="filter-grid" style="margin-top:15px">
-<button class="mini" data-photo-effect="none">Original</button>
-<button class="mini" data-photo-effect="grayscale(100%)">B&W</button>
-<button class="mini" data-photo-effect="sepia(100%)">Vintage</button>
-<button class="mini" data-photo-effect="contrast(140%)">Contrast</button>
-<button class="mini" data-photo-effect="saturate(180%)">Vivid</button>
-<button class="mini" data-photo-effect="brightness(115%)">Bright</button>
-</div>
-<button class="btn" id="effectDownload" style="margin-top:15px">DOWNLOAD PHOTO</button>
 </div>
 </section>
 
@@ -365,7 +344,7 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div class="about-copy">
 <div class="eyebrow">A NOTE FROM THE FOUNDER</div>
 <h2 class="main-title">Hi, I'm Yafizwani.</h2>
-<p class="muted">I built AIVEX around one simple idea: creative tools should feel easier to explore and bring together in one place. From editing photos and experimenting with effects to discovering new possibilities in video creation, AIVEX is being shaped as a home for visual creativity.</p>
+<p class="muted">I built AIVEX around one simple idea: creative tools should feel easier to explore and bring together in one place. From editing photos to discovering new possibilities in video creation, AIVEX is being shaped as a home for visual creativity.</p>
 <p class="muted">This is an evolving creative project — built step by step, with more tools and possibilities ahead.</p>
 <a class="btn outline" href="https://instagram.com/ayooooafterhrs" target="_blank" rel="noopener noreferrer">FOLLOW THE FOUNDER ↗</a>
 </div>
@@ -638,17 +617,20 @@ button.classList.toggle("active",button.dataset.filter===chosen);
 
 function makeThumbnails(){
 if(!originalPhoto)return;
-
 const buttons=[...document.querySelectorAll("#filters [data-filter]")];
 
 buttons.forEach((button,index)=>{
 requestAnimationFrame(()=>{
 const key=button.dataset.filter;
 const thumb=button.querySelector("canvas");
+try{
 const small=makeFilteredCanvas(key,160);
 thumb.width=small.width;
 thumb.height=small.height;
 thumb.getContext("2d").drawImage(small,0,0);
+}catch(error){
+console.warn("Filter thumbnail error:",key,error);
+}
 });
 });
 }
@@ -664,14 +646,12 @@ updateFilterCards();
 function loadEditor(file){
 readImage(file,data=>{
 const photo=new Image();
-
 photo.onload=()=>{
 originalPhoto=photo;
 filterCache.clear();
 reset();
 makeThumbnails();
 };
-
 photo.onerror=()=>alert("Could not open this image.");
 photo.src=data;
 },alert);
@@ -700,23 +680,65 @@ updateFilterCards();
 });
 
 $("rotate").onclick=()=>{
-if(!originalPhoto)return;
+if(!originalPhoto){alert("Upload a photo first.");return;}
 rotation=(rotation+90)%360;
 renderMain();
 };
 
 $("flip").onclick=()=>{
-if(!originalPhoto)return;
+if(!originalPhoto){alert("Upload a photo first.");return;}
 flipped=!flipped;
 renderMain();
 };
 
 $("reset").onclick=()=>{
-if(!originalPhoto)return;
+if(!originalPhoto){alert("Upload a photo first.");return;}
 reset();
 };
 
-/* DOWNLOAD PHOTO — WORKING PNG EXPORT */
+/* PHOTO DOWNLOAD */
+
+function downloadCanvas(canvas,filename){
+const link=document.createElement("a");
+link.download=filename;
+
+function triggerDownload(url){
+link.href=url;
+document.body.appendChild(link);
+link.click();
+link.remove();
+if(url.startsWith("blob:")){
+setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+}
+
+try{
+if(canvas.toBlob){
+canvas.toBlob(blob=>{
+if(blob){
+triggerDownload(URL.createObjectURL(blob));
+}else{
+try{
+triggerDownload(canvas.toDataURL("image/png"));
+}catch(error){
+console.error(error);
+alert("Could not export this photo. Try a smaller image.");
+}
+}
+},"image/png");
+}else{
+triggerDownload(canvas.toDataURL("image/png"));
+}
+}catch(error){
+console.error("AIVEX download error:",error);
+try{
+triggerDownload(canvas.toDataURL("image/png"));
+}catch(fallbackError){
+console.error(fallbackError);
+alert("Download failed. Please try another photo.");
+}
+}
+}
 
 $("download").onclick=()=>{
 if(!originalPhoto){
@@ -730,79 +752,17 @@ button.textContent="PREPARING...";
 
 try{
 renderMain();
-
-editorCanvas.toBlob(blob=>{
+downloadCanvas(editorCanvas,"AIVEX-"+chosen+"-edited.png");
+setTimeout(()=>{
 button.disabled=false;
 button.textContent="DOWNLOAD PHOTO";
-
-if(!blob){
-alert("Could not create the image. Please try again.");
-return;
-}
-
-const url=URL.createObjectURL(blob);
-const link=document.createElement("a");
-
-link.href=url;
-link.download="AIVEX-"+chosen+"-edited.png";
-document.body.appendChild(link);
-link.click();
-link.remove();
-
-setTimeout(()=>URL.revokeObjectURL(url),3000);
-
-},"image/png");
-
+},700);
 }catch(error){
 console.error("AIVEX download error:",error);
 button.disabled=false;
 button.textContent="DOWNLOAD PHOTO";
 alert("Download failed. Please try another photo.");
 }
-};
-
-/* PHOTO EFFECTS */
-
-let effectData="";
-const ep=$("effectPreview");
-
-$("effectFile").onchange=e=>{
-readImage(e.target.files[0],d=>{
-ep.onload=()=>{
-effectData=d;
-ep.style.display="block";
-$("effectPlaceholder").style.display="none";
-ep.onload=null;
-};
-ep.src=d;
-ep.style.filter="none";
-},alert);
-};
-
-document.querySelectorAll("[data-photo-effect]").forEach(b=>{
-b.onclick=()=>{
-if(!effectData){alert("Upload a photo first.");return;}
-ep.style.filter=b.dataset.photoEffect;
-};
-});
-
-$("effectDownload").onclick=()=>{
-if(!effectData){alert("Upload a photo first.");return;}
-const c=document.createElement("canvas");
-c.width=ep.naturalWidth;
-c.height=ep.naturalHeight;
-const x=c.getContext("2d");
-x.filter=ep.style.filter||"none";
-x.drawImage(ep,0,0);
-c.toBlob(blob=>{
-if(!blob){alert("Could not create the image.");return;}
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download="aivex-photo-effects.png";
-a.click();
-setTimeout(()=>URL.revokeObjectURL(url),2000);
-},"image/png");
 };
 
 /* AI IMAGE ENHANCER */
@@ -899,7 +859,9 @@ if(!d){status("aivexPhotoStatus","Upload a photo first.");return;}
 const a=document.createElement("a");
 a.href=d;
 a.download=processedImage?"aivex-enhanced-photo.jpg":"aivex-original-photo.jpg";
+document.body.appendChild(a);
 a.click();
+a.remove();
 };
 
 document.querySelectorAll("[data-info-tool]").forEach(b=>{
