@@ -1,14 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#080d0d">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d0d">
 <meta name="description" content="AIVEX — a creative studio for photo editing, video creation and visual ideas.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
 <title>AIVEX — Creative Studio</title>
 
 <style>
@@ -416,6 +415,11 @@ const welcomeMic=$("welcomeMic");
 let welcomePlayed=false;
 let welcomePlaying=false;
 
+function welcomeFallback(event){
+if(event.target instanceof Element && event.target.closest("#welcomeMic"))return;
+if(!welcomePlayed)playWelcomeVoice();
+}
+
 async function playWelcomeVoice(force=false){
 if(welcomePlaying)return;
 if(welcomePlayed&&!force)return;
@@ -430,6 +434,7 @@ welcomeAudio.currentTime=0;
 
 await welcomeAudio.play();
 welcomePlayed=true;
+document.removeEventListener("pointerdown",welcomeFallback);
 
 }catch(error){
 console.warn("AIVEX welcome voice playback:",error);
@@ -440,20 +445,14 @@ welcomeMic.textContent="🎙";
 }
 }
 
-/* Attempt autoplay after page load */
 window.addEventListener("load",()=>{
 setTimeout(()=>{
 playWelcomeVoice();
 },800);
 });
 
-/* Browser fallback: first user interaction */
-document.addEventListener("pointerdown",event=>{
-if(event.target.closest("#welcomeMic"))return;
-if(!welcomePlayed)playWelcomeVoice();
-},{once:true});
+document.addEventListener("pointerdown",welcomeFallback);
 
-/* Mic button manually replays the welcome audio */
 welcomeMic.addEventListener("click",()=>{
 playWelcomeVoice(true);
 });
@@ -1179,6 +1178,21 @@ modal.style.display="none";
 }
 });
 </script>
+
+<!-- PWA SERVICE WORKER REGISTRATION -->
+<script>
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./service-worker.js")
+.then(registration=>{
+console.log("AIVEX Service Worker registered:",registration.scope);
+})
+.catch(error=>{
+console.error("AIVEX Service Worker registration failed:",error);
+});
+});
+}
+</script>
+
 </body>
 </html>
-
