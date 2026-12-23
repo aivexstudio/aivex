@@ -1,1392 +1,794 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080d0d">
 <meta name="description" content="AIVEX — a creative studio for photo editing, video creation and visual ideas.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.json">
 <title>AIVEX — Creative Studio</title>
-
 <style>
 :root{--bg:#080d0d;--panel:#101919;--panel2:#142020;--line:#263535;--teal:#55e0c1;--teal2:#a0ffe9;--white:#f3fbf8;--muted:#9aadaa;--danger:#ff8d8d}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.6}
-button,input,textarea,select{font:inherit}
-button,a{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1160px,90%);margin:auto}
-.topbar{height:76px;position:sticky;top:0;z-index:50;background:#080d0dee;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);display:flex;align-items:center}
-.nav{width:min(1280px,92%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-size:25px;font-weight:950;letter-spacing:4px}
-.logo span{color:var(--teal)}
-.navlinks{display:flex;gap:25px;color:#b5c4c0;font-size:11px;letter-spacing:1.3px}
-.navlinks a:hover{color:var(--teal)}
-.auth-actions{display:flex;align-items:center;gap:8px}
-.btn{border:1px solid var(--teal);background:var(--teal);color:#06110f;padding:11px 17px;border-radius:9px;font-weight:800;font-size:11px;letter-spacing:.6px;transition:.2s}
-.btn:hover{background:var(--teal2);transform:translateY(-1px)}
-.btn.outline{background:transparent;color:var(--teal)}
-.btn.dark{background:#172323;color:var(--white);border-color:#314343}
-.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
-.voice-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid #35504a;border-radius:50%;background:#101b1a;color:var(--teal);font-size:17px;cursor:pointer;transition:.2s;padding:0}
-.voice-btn:hover{background:var(--teal);color:#07110f;transform:scale(1.06)}
-.voice-btn:disabled{opacity:.5;cursor:wait}
-.hero{padding:100px 0 85px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 82% 25%,#1d756344,transparent 35%),linear-gradient(120deg,#080d0d,#0b1514 70%,#0b1b19)}
-.hero:after{content:"";position:absolute;width:390px;height:390px;border:1px solid #55e0c122;border-radius:50%;right:5%;top:10%;box-shadow:0 0 0 45px #55e0c10a,0 0 0 90px #55e0c108;pointer-events:none}
-.hero-inner{position:relative;z-index:1;max-width:760px}
-.eyebrow{font-size:10px;letter-spacing:4px;color:var(--teal);font-weight:900}
-.hero h1{font-size:clamp(48px,9vw,94px);line-height:.98;letter-spacing:-4px;margin:22px 0}
-.hero h1 span{color:var(--teal)}
-.hero p{max-width:620px;color:#a9b9b5;font-size:15px;line-height:1.9}
-.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.founder{margin-top:55px;border-left:2px solid var(--teal);padding:6px 0 6px 18px}
-.founder-photo{width:120px;height:120px;object-fit:cover;border-radius:50%;display:block;margin-bottom:18px;border:2px solid var(--teal)}
-.founder small{font-size:10px;letter-spacing:3px;color:var(--muted)}
-.founder h2{font-size:25px;margin:5px 0;color:var(--teal)}
-.founder p{font-size:12px;margin:3px 0}
-.founder a{font-size:12px;color:var(--teal)}
-.section{padding:76px 0}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}
-.section-head h2,.section h2.main-title{font-size:clamp(26px,4vw,38px);letter-spacing:-1px;margin:7px 0}
-.section-head p{color:var(--muted);font-size:12px;margin:0}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.tool{background:linear-gradient(145deg,#14201f,#0e1717);border:1px solid var(--line);border-radius:15px;padding:22px;min-height:158px;transition:.25s}
-.tool:hover{transform:translateY(-5px);border-color:var(--teal);background:#152321}
-.tool .ico{font-size:25px;color:var(--teal)}
-.tool b{display:block;margin:13px 0 5px;font-size:14px}
-.tool small{color:var(--muted);font-size:11px}
-.card{background:linear-gradient(145deg,#111b1b,#0d1515);border:1px solid var(--line);border-radius:18px;padding:24px}
-.editor-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
-.editor-left,.editor-right{min-width:0}
-.preview{min-height:290px;background:#091010;border:1px dashed #39504c;border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:15px}
-.preview canvas{display:none;max-width:100%;max-height:480px;width:auto;height:auto;object-fit:contain;border-radius:8px}
-.placeholder{text-align:center;color:var(--muted);font-size:13px}
-.upload{display:inline-flex;align-items:center;justify-content:center;margin-top:12px}
-.upload input{display:none}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.control{background:#0b1313;border:1px solid var(--line);border-radius:11px;padding:13px}
-.control label{display:flex;justify-content:space-between;font-size:11px;color:#c1d0cc;margin-bottom:8px}
-.control input[type=range]{width:100%;accent-color:var(--teal)}
-.control select,.field{width:100%;background:#0a1212;border:1px solid #344543;border-radius:9px;padding:11px;color:var(--white)}
-.filter-grid,.button-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.mini{background:#152121;color:#d9e8e3;border:1px solid #31413e;border-radius:8px;padding:10px 6px;font-size:11px;transition:.2s}
-.mini.active,.mini:hover{background:var(--teal);color:#07110f;border-color:var(--teal)}
-.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-.row .upload{margin-top:0}
-.row #download{min-height:42px}
-.status{margin-top:15px;padding:12px 14px;background:#0b1514;border:1px solid var(--line);border-radius:9px;color:#b4c4bf;font-size:12px;overflow-wrap:anywhere}
-.studio-preview{min-height:220px;background:#091010;border:1px dashed #39504c;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden}
-.studio-preview img{display:none;max-width:100%;max-height:420px;object-fit:contain}
-.field{margin:8px 0;resize:vertical}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.feature-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.feature{padding:21px;border-radius:14px;border:1px solid var(--line);background:#101a19}
-.feature h3{font-size:14px;margin:8px 0}
-.feature p{font-size:12px;color:var(--muted);margin:0}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
-.about-art{min-height:260px;border-radius:18px;border:1px solid #28524a;background:radial-gradient(circle at 50% 40%,#267d6c66,transparent 45%),linear-gradient(145deg,#132321,#0b1212);display:flex;align-items:center;justify-content:center;font-size:64px;color:var(--teal);letter-spacing:5px;font-weight:950;overflow:hidden}
-.about-art img{width:100%;height:260px;object-fit:cover;display:block;border-radius:inherit}
-.about-copy{min-width:0}
-.muted{color:var(--muted)}
-.community-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.community-card{background:#111b1b;border:1px solid var(--line);border-radius:14px;padding:20px}
-.community-card h3{font-size:15px;margin:0 0 6px}
-.community-card p{font-size:12px;color:var(--muted)}
-.stars{display:flex;gap:6px;margin:12px 0}
-.star{font-size:25px;border:0;background:transparent;color:#60736e;padding:0}
-.star.selected{color:#ffd76a}
-.review,.comment{padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;overflow-wrap:anywhere}
-.review strong,.comment strong{color:var(--teal)}
-footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:11px}
-footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.modal{position:fixed;inset:0;z-index:100;background:#000c;display:none;align-items:center;justify-content:center;padding:18px}
-.modal-box{width:min(420px,100%);background:#101b1a;border:1px solid #35504a;border-radius:18px;padding:27px;position:relative}
-.modal-box h2{color:var(--teal);margin:8px 0}
-.close{position:absolute;right:13px;top:8px;background:none;border:0;color:white;font-size:27px}
-.auth-message{font-size:12px;color:var(--teal);min-height:20px}
-.hide{display:none!important}
-.filter-grid.camera-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.filter-card{min-width:0;padding:4px;background:#101b1b;border:1px solid #293c39;border-radius:9px;color:var(--white);text-align:center;overflow:hidden;transition:.2s}
-.filter-card:hover,.filter-card.active{border-color:var(--teal);background:#16302c}
-.filter-card canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:6px;background:#0a1212;pointer-events:none}
-.filter-card span{display:block;padding:5px 1px 2px;font-size:9px;line-height:1.3;font-weight:800;text-align:center;pointer-events:none}
-.filter-hint{font-size:11px;color:var(--muted);margin:8px 0 0}
-
-/* AIVEX GOOGLE ACCOUNT SYSTEM */
-#welcomeGate{position:fixed;inset:0;z-index:9999;background:#080d0d;display:flex;align-items:center;justify-content:center;padding:20px}
-.welcome-card{width:min(420px,100%);padding:35px 25px;text-align:center;background:linear-gradient(145deg,#14201f,#0d1515);border:1px solid #35504a;border-radius:20px;box-shadow:0 20px 80px #0008}
-.welcome-card .logo{font-size:34px;margin-bottom:22px}
-.welcome-card h1{font-size:27px;margin:8px 0;color:var(--white)}
-.welcome-card p{font-size:13px;color:var(--muted)}
-#welcomeMessage{min-height:22px;color:var(--teal);overflow-wrap:anywhere}
-#googleLogin{width:100%;margin-top:18px;padding:14px}
-#settingsBtn{width:39px;height:39px;padding:0;font-size:20px;border-radius:10px}
-#accountModal{z-index:10000}
-.account-avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--teal);margin:15px auto;display:block}
-.account-detail{padding:10px;margin:9px 0;background:#0b1514;border:1px solid var(--line);border-radius:9px;font-size:13px;overflow-wrap:anywhere}
-#logoutBtn{width:100%;margin-top:18px}
-
-@media(max-width:850px){
-.grid{grid-template-columns:repeat(2,1fr)}
-.editor-layout,.about{grid-template-columns:1fr}
-.feature-list{grid-template-columns:repeat(2,1fr)}
-.navlinks{gap:13px}
-}
-@media(max-width:600px){
-.topbar{height:auto;min-height:68px}
-.nav{flex-wrap:wrap;padding:12px 0}
-.logo{font-size:21px}
-.navlinks{order:3;width:100%;justify-content:center;font-size:9px;gap:18px}
-.auth-actions button{padding:8px 10px;font-size:10px}
-.auth-actions .voice-btn{width:34px;height:34px;padding:0;font-size:16px}
-.hero{padding:72px 0 60px}
-.hero h1{letter-spacing:-2px}
-.hero:after{right:-220px}
-.section{padding:54px 0}
-.section-head{align-items:start;flex-direction:column}
-.grid{gap:10px}
-.tool{padding:17px;min-height:145px}
-.controls,.two,.community-grid{grid-template-columns:1fr}
-.feature-list{grid-template-columns:1fr 1fr}
-.card{padding:15px}
-.preview{min-height:220px}
-.filter-grid,.button-grid{grid-template-columns:repeat(2,1fr)}
-.filter-grid.camera-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.filter-card{padding:3px}
-.filter-card span{font-size:8px;padding:4px 1px 2px}
-}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.6}button,input,textarea,select{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,90%);margin:auto}
+.topbar{height:76px;position:sticky;top:0;z-index:50;background:#080d0dee;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);display:flex;align-items:center}.nav{width:min(1280px,92%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:25px;font-weight:950;letter-spacing:4px}.logo span{color:var(--teal)}.navlinks{display:flex;gap:25px;color:#b5c4c0;font-size:11px;letter-spacing:1.3px}.navlinks a:hover{color:var(--teal)}.auth-actions{display:flex;align-items:center;gap:8px}
+.btn{border:1px solid var(--teal);background:var(--teal);color:#06110f;padding:11px 17px;border-radius:9px;font-weight:800;font-size:11px;letter-spacing:.6px;transition:.2s}.btn:hover{background:var(--teal2);transform:translateY(-1px)}.btn.outline{background:transparent;color:var(--teal)}.btn.dark{background:#172323;color:var(--white);border-color:#314343}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.voice-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid #35504a;border-radius:50%;background:#101b1a;color:var(--teal);font-size:17px;padding:0}
+.hero{padding:100px 0 85px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 82% 25%,#1d756344,transparent 35%),linear-gradient(120deg,#080d0d,#0b1514 70%,#0b1b19)}.hero:after{content:"";position:absolute;width:390px;height:390px;border:1px solid #55e0c122;border-radius:50%;right:5%;top:10%;box-shadow:0 0 0 45px #55e0c10a,0 0 0 90px #55e0c108;pointer-events:none}.hero-inner{position:relative;z-index:1;max-width:760px}.eyebrow{font-size:10px;letter-spacing:4px;color:var(--teal);font-weight:900}.hero h1{font-size:clamp(48px,9vw,94px);line-height:.98;letter-spacing:-4px;margin:22px 0}.hero h1 span{color:var(--teal)}.hero p{max-width:620px;color:#a9b9b5;font-size:15px;line-height:1.9}.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.founder{margin-top:55px;border-left:2px solid var(--teal);padding:6px 0 6px 18px}.founder-photo{width:120px;height:120px;object-fit:cover;border-radius:50%;display:block;margin-bottom:18px;border:2px solid var(--teal)}.founder small{font-size:10px;letter-spacing:3px;color:var(--muted)}.founder h2{font-size:25px;margin:5px 0;color:var(--teal)}.founder p,.founder a{font-size:12px}.founder a{color:var(--teal)}
+.section{padding:76px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}.section-head h2,.section h2.main-title{font-size:clamp(26px,4vw,38px);letter-spacing:-1px;margin:7px 0}.section-head p{color:var(--muted);font-size:12px;margin:0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.tool{background:linear-gradient(145deg,#14201f,#0e1717);border:1px solid var(--line);border-radius:15px;padding:22px;min-height:158px;transition:.25s}.tool:hover{transform:translateY(-5px);border-color:var(--teal);background:#152321}.tool .ico{font-size:25px;color:var(--teal)}.tool b{display:block;margin:13px 0 5px;font-size:14px}.tool small{color:var(--muted);font-size:11px}
+.card{background:linear-gradient(145deg,#111b1b,#0d1515);border:1px solid var(--line);border-radius:18px;padding:24px}.editor-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}.preview,.studio-preview{min-height:290px;background:#091010;border:1px dashed #39504c;border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:15px}.preview canvas{display:none;max-width:100%;max-height:480px;width:auto;height:auto;object-fit:contain;border-radius:8px}.placeholder{text-align:center;color:var(--muted);font-size:13px}.upload{display:inline-flex;align-items:center;justify-content:center;margin-top:12px}.upload input{display:none}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.row .upload{margin-top:0}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.control{background:#0b1313;border:1px solid var(--line);border-radius:11px;padding:13px}.control label{display:flex;justify-content:space-between;font-size:11px;color:#c1d0cc;margin-bottom:8px}.control input[type=range]{width:100%;accent-color:var(--teal)}.filter-grid,.button-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mini{background:#152121;color:#d9e8e3;border:1px solid #31413e;border-radius:8px;padding:10px 6px;font-size:11px}.mini.active,.mini:hover{background:var(--teal);color:#07110f;border-color:var(--teal)}.field,.control select{width:100%;background:#0a1212;border:1px solid #344543;border-radius:9px;padding:11px;color:var(--white)}.field{margin:8px 0;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.muted{color:var(--muted)}.about{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.about-art{min-height:260px;border-radius:18px;border:1px solid #28524a;background:radial-gradient(circle at 50% 40%,#267d6c66,transparent 45%),linear-gradient(145deg,#132321,#0b1212);display:flex;align-items:center;justify-content:center;overflow:hidden}.about-art img{width:100%;height:260px;object-fit:cover;border-radius:inherit}.community-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.community-card{background:#111b1b;border:1px solid var(--line);border-radius:14px;padding:20px}.community-card h3{font-size:15px;margin:0 0 6px}.community-card p{font-size:12px;color:var(--muted)}.stars{display:flex;gap:6px;margin:12px 0}.star{font-size:25px;border:0;background:transparent;color:#60736e;padding:0}.star.selected{color:#ffd76a}.review,.comment{padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;overflow-wrap:anywhere}.review strong,.comment strong{color:var(--teal)}.status{margin-top:15px;padding:12px 14px;background:#0b1514;border:1px solid var(--line);border-radius:9px;color:#b4c4bf;font-size:12px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:11px}footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.modal{position:fixed;inset:0;z-index:10000;background:#000c;display:none;align-items:center;justify-content:center;padding:18px}.modal-box{width:min(440px,100%);max-height:90vh;overflow:auto;background:#101b1a;border:1px solid #35504a;border-radius:18px;padding:27px;position:relative}.modal-box h2{color:var(--teal);margin:8px 0}.close{position:absolute;right:13px;top:8px;background:none;border:0;color:white;font-size:27px}.hide{display:none!important}
+#welcomeGate{position:fixed;inset:0;z-index:9999;background:#080d0d;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}.welcome-card{width:min(420px,100%);padding:32px 25px;text-align:center;background:linear-gradient(145deg,#14201f,#0d1515);border:1px solid #35504a;border-radius:20px;box-shadow:0 20px 80px #0008}.welcome-card .logo{font-size:34px;margin-bottom:22px}.welcome-card h1{font-size:27px;margin:8px 0;color:var(--white)}.welcome-card p{font-size:13px;color:var(--muted)}.auth-input{display:block;width:100%;margin:12px 0;padding:14px;border:1px solid #344543;border-radius:9px;background:#0a1212;color:var(--white);outline:none}.auth-input:focus{border-color:var(--teal)}.auth-submit{width:100%;margin-top:12px;padding:14px}.auth-link{border:0;background:transparent;color:var(--teal);font-size:12px;padding:5px}.auth-message{font-size:12px;color:var(--teal);min-height:22px;overflow-wrap:anywhere}.account-avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--teal);margin:15px auto;display:block}.account-detail{padding:10px;margin:9px 0;background:#0b1514;border:1px solid var(--line);border-radius:9px;font-size:13px;overflow-wrap:anywhere}#logoutBtn{width:100%;margin-top:18px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.editor-layout,.about{grid-template-columns:1fr}.navlinks{gap:13px}}
+@media(max-width:600px){.topbar{height:auto;min-height:68px}.nav{flex-wrap:wrap;padding:12px 0}.logo{font-size:21px}.navlinks{order:3;width:100%;justify-content:center;font-size:9px;gap:18px}.auth-actions button{padding:8px 10px;font-size:10px}.auth-actions .voice-btn{width:34px;height:34px;padding:0;font-size:16px}.hero{padding:72px 0 60px}.hero h1{letter-spacing:-2px}.hero:after{right:-220px}.section{padding:54px 0}.section-head{align-items:start;flex-direction:column}.grid{gap:10px}.tool{padding:17px;min-height:145px}.controls,.two,.community-grid{grid-template-columns:1fr}.card{padding:15px}.preview{min-height:220px}.filter-grid,.button-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
-
 <body>
 
-<!-- FIRST TIME GOOGLE WELCOME SCREEN -->
+<!-- EMAIL / PASSWORD ENTRY -->
 <div id="welcomeGate">
-  <div class="welcome-card">
-    <div class="logo">AI<span>VEX</span></div>
-    <h1>Welcome to AIVEX</h1>
-    <p>Your creative space starts here.</p>
-    <button class="btn" id="googleLogin" type="button">Continue with Google</button>
-    <p id="welcomeMessage" aria-live="polite"></p>
+ <div class="welcome-card">
+  <div class="logo">AI<span>VEX</span></div>
+  <div id="loginPanel">
+   <h1>Welcome back.</h1><p>Sign in to continue to your creative workspace.</p>
+   <form id="loginForm">
+    <input class="auth-input" id="loginEmail" type="email" placeholder="Email address" autocomplete="email" required>
+    <input class="auth-input" id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="btn auth-submit" id="loginButton" type="submit">LOG IN</button>
+   </form>
+   <button class="auth-link" id="forgotPassword" type="button">Forgot password?</button>
+   <p>New to AIVEX? <button class="auth-link" id="showCreate" type="button">Create an account</button></p>
   </div>
+  <div id="createPanel" class="hide">
+   <h1>Create your account.</h1><p>Set up your personal AIVEX workspace.</p>
+   <form id="createForm">
+    <input class="auth-input" id="createName" type="text" placeholder="Full name" autocomplete="name" maxlength="60" required>
+    <input class="auth-input" id="createEmail" type="email" placeholder="Email address" autocomplete="email" required>
+    <input class="auth-input" id="createPassword" type="password" placeholder="Create password (at least 6 characters)" autocomplete="new-password" minlength="6" required>
+    <input class="auth-input" id="confirmPassword" type="password" placeholder="Confirm password" autocomplete="new-password" minlength="6" required>
+    <button class="btn auth-submit" id="createButton" type="submit">CREATE ACCOUNT</button>
+   </form>
+   <p>Already have an account? <button class="auth-link" id="showLogin" type="button">Log in</button></p>
+  </div>
+  <p id="welcomeMessage" class="auth-message" aria-live="polite"></p>
+ </div>
 </div>
 
-<header class="topbar">
-<div class="nav">
-<a class="logo" href="#">AI<span>VEX</span></a>
-<nav class="navlinks">
-<a href="#tools">TOOLS</a>
-<a href="#about">ABOUT</a>
-<a href="#editor">PHOTO EDITOR</a>
-<a href="#community">COMMUNITY</a>
-</nav>
-<div class="auth-actions">
-<button class="voice-btn" id="welcomeMic" type="button" aria-label="Explore AIVEX by voice" title="Explore AIVEX">🎙</button>
-<button class="btn outline hide" id="settingsBtn" type="button" aria-label="Settings" title="My Account">⚙</button>
-</div>
-</div>
-</header>
+<header class="topbar"><div class="nav">
+ <a class="logo" href="#">AI<span>VEX</span></a>
+ <nav class="navlinks"><a href="#tools">TOOLS</a><a href="#about">ABOUT</a><a href="#editor">PHOTO EDITOR</a><a href="#community">COMMUNITY</a></nav>
+ <div class="auth-actions"><button class="voice-btn" id="welcomeMic" type="button" aria-label="Play AIVEX welcome audio" title="Welcome audio">🎙</button><button class="btn outline hide" id="settingsBtn" type="button" title="My Account">⚙</button></div>
+</div></header>
 
-<!-- MY ACCOUNT -->
 <div class="modal" id="accountModal" role="dialog" aria-modal="true" aria-label="My Account">
-<div class="modal-box">
-<button class="close" id="closeAccount" type="button" aria-label="Close">×</button>
-<div class="logo">AI<span>VEX</span></div>
-<h2>My Account</h2>
-<img id="accountAvatar" class="account-avatar hide" alt="Account profile">
-<div class="account-detail" id="accountName">AIVEX Creator</div>
-<div class="account-detail" id="accountEmail"></div>
-<button class="btn" id="logoutBtn" type="button">LOG OUT</button>
-<p id="accountMessage" class="auth-message" aria-live="polite"></p>
-</div>
+ <div class="modal-box">
+  <button class="close" id="closeAccount" type="button" aria-label="Close">×</button>
+  <div class="logo">AI<span>VEX</span></div><h2>My Account</h2>
+  <img id="accountAvatar" class="account-avatar hide" alt="Account profile">
+  <div class="account-detail" id="accountName">AIVEX Creator</div>
+  <div class="account-detail" id="accountEmail"></div>
+  <button class="btn" id="logoutBtn" type="button">LOG OUT</button>
+  <p id="accountMessage" class="auth-message" aria-live="polite"></p>
+ </div>
 </div>
 
 <main>
-<section class="hero">
-<div class="wrap hero-inner">
-<div class="eyebrow">THE CREATIVE SPACE · PHOTO & VIDEO</div>
-<h1>Create.<br>Imagine.<br><span>Elevate.</span></h1>
-<p>AIVEX is a creative studio built for visual ideas. Edit photos, enhance images and discover new ways to create with photo and video tools — all in one place.</p>
-<div class="hero-buttons">
-<a class="btn" href="#tools">EXPLORE TOOLS ↗</a>
-<a class="btn outline" href="#about">DISCOVER AIVEX</a>
-</div>
-<div class="founder">
-<img src="./file_0000000034c482119206840f03667ec4.png" alt="Yafizwani" class="founder-photo">
-<small>FOUNDER & WEBSITE OWNER</small>
-<h2>Yafizwani</h2>
-<p>Building a creative space for the next generation of visual creators.</p>
-<a href="https://instagram.com/ayooooafterhrs" target="_blank" rel="noopener noreferrer">@ayooooafterhrs ↗</a>
-</div>
-</div>
+<section class="hero"><div class="wrap hero-inner">
+ <div class="eyebrow">THE CREATIVE SPACE · PHOTO & VIDEO</div><h1>Create.<br>Imagine.<br><span>Elevate.</span></h1>
+ <p>AIVEX is a creative studio built for visual ideas. Edit photos, enhance images and discover new ways to create with photo and video tools — all in one place.</p>
+ <div class="hero-buttons"><a class="btn" href="#tools">EXPLORE TOOLS ↗</a><a class="btn outline" href="#about">DISCOVER AIVEX</a></div>
+ <div class="founder"><img src="./file_0000000034c482119206840f03667ec4.png" alt="Yafizwani" class="founder-photo"><small>FOUNDER & WEBSITE OWNER</small><h2>Yafizwani</h2><p>Building a creative space for the next generation of visual creators.</p><a href="https://instagram.com/ayooooafterhrs" target="_blank" rel="noopener noreferrer">@ayooooafterhrs ↗</a></div>
+</div></section>
+
+<section class="section wrap" id="tools"><div class="section-head"><div><div class="eyebrow">EXPLORE AIVEX</div><h2>Creative Tools</h2></div><p>Everything starts with an idea.</p></div>
+ <div class="grid">
+  <a class="tool" href="#editor"><span class="ico">✦</span><b>Free Photo Editor</b><small>Apply camera looks, transform and export photos.</small></a>
+  <a class="tool" href="#image-enhancer"><span class="ico">⬡</span><b>AI Image Enhancer</b><small>Improve image size and clarity.</small></a>
+  <a class="tool" href="#text-to-image"><span class="ico">✧</span><b>Text to Image</b><small>Prepare prompts for image generation.</small></a>
+  <a class="tool" href="#image-to-video"><span class="ico">▧</span><b>Image to Video</b><small>Prepare still images for motion generation.</small></a>
+  <a class="tool" href="#video-editor"><span class="ico">▶</span><b>Video Workspace</b><small>Preview video files in your browser.</small></a>
+  <a class="tool" href="#background-remover"><span class="ico">◉</span><b>Background Remover</b><small>Prepare an image for background processing.</small></a>
+  <a class="tool" href="#community"><span class="ico">◎</span><b>Creator Community</b><small>Share feedback, ratings and reviews.</small></a>
+ </div>
 </section>
 
-<section class="section wrap" id="tools">
-<div class="section-head"><div><div class="eyebrow">EXPLORE AIVEX</div><h2>Creative Tools</h2></div><p>Everything starts with an idea.</p></div>
-<div class="grid">
-<a class="tool" href="#editor"><span class="ico">✦</span><b>Free Photo Editor</b><small>Apply camera filters, transform and export your photos.</small></a>
-<a class="tool" href="#image-enhancer"><span class="ico">⬡</span><b>AI Image Enhancer</b><small>Improve image size and clarity.</small></a>
-<a class="tool" href="#text-to-image"><span class="ico">✧</span><b>Text to Image</b><small>Turn written ideas into visuals.</small></a>
-<a class="tool" href="#image-to-video"><span class="ico">▧</span><b>Image to Video</b><small>Bring still images into motion.</small></a>
-<a class="tool" href="#video-editor"><span class="ico">▶</span><b>AI Video Editor</b><small>A workspace for video creativity.</small></a>
-<a class="tool" href="#background-remover"><span class="ico">◉</span><b>Background Remover</b><small>Separate a subject from its background.</small></a>
-<a class="tool" href="#community"><span class="ico">◎</span><b>Creator Community</b><small>Share feedback, ratings and reviews.</small></a>
-</div>
+<section class="section wrap" id="editor"><div class="section-head"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>Free Photo Editor</h2></div><p>Upload · Customize · Download</p></div>
+ <div class="card"><div class="editor-layout"><div>
+  <div class="preview"><div id="placeholder" class="placeholder">✧<br><br>Your photo preview appears here.<br><label class="btn upload">UPLOAD PHOTO<input type="file" id="file" accept="image/*"></label></div><canvas id="editorCanvas"></canvas></div>
+  <div class="row"><label class="btn upload">CHANGE PHOTO<input type="file" id="file2" accept="image/*"></label><button class="btn" id="download" type="button">DOWNLOAD PHOTO</button></div>
+  <h3>01 — CAMERA LOOKS</h3><div class="filter-grid" id="filters">
+   <button class="mini active" data-filter="none" type="button">Original</button><button class="mini" data-filter="cat" type="button">Cat Film</button><button class="mini" data-filter="flower" type="button">Flower Ride</button><button class="mini" data-filter="ccd" type="button">CCD Camera</button><button class="mini" data-filter="kodak" type="button">Kodak 200</button><button class="mini" data-filter="flash" type="button">Flash Diary</button><button class="mini" data-filter="cloud" type="button">Cloudy Day</button><button class="mini" data-filter="bloom" type="button">Soft Bloom</button><button class="mini" data-filter="pastel" type="button">Pastel Dream</button><button class="mini" data-filter="night" type="button">Night Walk</button><button class="mini" data-filter="memory" type="button">Old Memories</button><button class="mini" data-filter="indie" type="button">Indie Film</button><button class="mini" data-filter="dream" type="button">Dream Glow</button>
+  </div>
+ </div><div><h3 style="margin-top:0">02 — TRANSFORM</h3><p class="muted">Fine-tune your photo position.</p><div class="row"><button class="btn dark" id="rotate" type="button">↻ ROTATE</button><button class="btn dark" id="flip" type="button">⇋ FLIP</button><button class="btn outline" id="reset" type="button">RESET</button></div><div class="status">Edits are processed in your browser. Your original image is not uploaded by this editor.</div></div></div></div>
 </section>
 
-<section class="section wrap" id="editor">
-<div class="section-head">
-<div><div class="eyebrow">YOUR WORKSPACE</div><h2>Free Photo Editor</h2></div>
-<p>Upload · Customize · Download</p>
-</div>
-<div class="card">
-<div class="editor-layout">
-<div class="editor-left">
-<div class="preview">
-<div id="placeholder" class="placeholder">
-✧<br><br>Your photo preview appears here.<br>
-<label class="btn upload">UPLOAD PHOTO<input type="file" id="file" accept="image/*"></label>
-</div>
-<canvas id="editorCanvas"></canvas>
-</div>
-<div class="row">
-<label class="btn upload">CHANGE PHOTO<input type="file" id="file2" accept="image/*"></label>
-<button class="btn upload" id="download" type="button">DOWNLOAD PHOTO</button>
-</div>
-<h3 style="margin-top:24px">01 — FILTERS</h3>
-<p class="filter-hint">Choose a camera look. Every preview uses your uploaded photo.</p>
-<div class="filter-grid camera-grid" id="filters">
-<button class="filter-card active" type="button" data-filter="none"><canvas width="160" height="160"></canvas><span>Original</span></button>
-<button class="filter-card" type="button" data-filter="cat"><canvas width="160" height="160"></canvas><span>Cat Film</span></button>
-<button class="filter-card" type="button" data-filter="flower"><canvas width="160" height="160"></canvas><span>Flower Ride</span></button>
-<button class="filter-card" type="button" data-filter="ccd"><canvas width="160" height="160"></canvas><span>CCD Camera</span></button>
-<button class="filter-card" type="button" data-filter="kodak"><canvas width="160" height="160"></canvas><span>Kodak 200</span></button>
-<button class="filter-card" type="button" data-filter="flash"><canvas width="160" height="160"></canvas><span>Flash Diary</span></button>
-<button class="filter-card" type="button" data-filter="cloud"><canvas width="160" height="160"></canvas><span>Cloudy Day</span></button>
-<button class="filter-card" type="button" data-filter="bloom"><canvas width="160" height="160"></canvas><span>Soft Bloom</span></button>
-<button class="filter-card" type="button" data-filter="pastel"><canvas width="160" height="160"></canvas><span>Pastel Dream</span></button>
-<button class="filter-card" type="button" data-filter="night"><canvas width="160" height="160"></canvas><span>Night Walk</span></button>
-<button class="filter-card" type="button" data-filter="memory"><canvas width="160" height="160"></canvas><span>Old Memories</span></button>
-<button class="filter-card" type="button" data-filter="indie"><canvas width="160" height="160"></canvas><span>Indie Film</span></button>
-<button class="filter-card" type="button" data-filter="dream"><canvas width="160" height="160"></canvas><span>Dream Glow</span></button>
-</div>
-</div>
-
-<div class="editor-right">
-<h3 style="margin-top:0">02 — CONTROLS</h3>
-<p class="filter-hint">Fine-tune your photo position.</p>
-<div class="row">
-<button class="btn dark" id="rotate" type="button">↻ ROTATE</button>
-<button class="btn dark" id="flip" type="button">⇋ FLIP</button>
-<button class="btn outline" id="reset" type="button">RESET</button>
-</div>
-</div>
-</div>
-</div>
+<section class="section wrap" id="image-enhancer"><div class="section-head"><div><div class="eyebrow">AIVEX AI STUDIO</div><h2>AI Image Enhancer</h2></div><p>Enhance and process your image.</p></div>
+ <div class="card"><label class="btn upload">UPLOAD YOUR PHOTO<input type="file" id="enhancerFile" accept="image/*"></label>
+  <div class="two" style="margin-top:20px"><div><h3>Photo Preview</h3><div class="studio-preview"><p id="enhancerPlaceholder" class="placeholder">Your photo will appear here.</p><img id="enhancerPreview" alt="Image preview" style="display:none;max-width:100%;max-height:420px;object-fit:contain"></div></div>
+  <div><h3>AI Image Tools</h3><div class="filter-grid"><button class="mini" id="enhanceImage" type="button">HD ENHANCE</button><button class="mini" data-info-tool="Background Remover" type="button">REMOVE BACKGROUND</button><button class="mini" data-info-tool="Background Changer" type="button">CHANGE BACKGROUND</button><button class="mini" data-info-tool="Object Remover" type="button">OBJECT REMOVER</button><button class="mini" data-info-tool="Person Remover" type="button">PERSON REMOVER</button></div>
+  <h3>AI Prompt Editor</h3><textarea class="field" id="aivexPhotoPrompt" rows="4" placeholder="Describe how you want to edit your photo..."></textarea><button class="btn" id="applyPrompt" type="button">APPLY AI PROMPT</button></div></div>
+  <div class="row"><button class="btn dark" id="showBefore" type="button">BEFORE</button><button class="btn dark" id="showAfter" type="button">AFTER</button><button class="btn outline" id="downloadEnhanced" type="button">DOWNLOAD PHOTO</button></div>
+  <p class="status" id="aivexPhotoStatus" aria-live="polite">Upload a photo to begin editing.</p>
+ </div>
 </section>
 
-<section class="section wrap" id="image-enhancer">
-<div class="section-head"><div><div class="eyebrow">AIVEX AI STUDIO</div><h2>AI Image Enhancer</h2></div><p>Enhance and process your image.</p></div>
-<div class="card">
-<label class="btn upload">UPLOAD YOUR PHOTO<input type="file" id="enhancerFile" accept="image/*"></label>
-<div class="two" style="margin-top:20px">
-<div><h3>Photo Preview</h3><div class="studio-preview"><p id="enhancerPlaceholder" class="placeholder">Your photo will appear here.</p><img id="enhancerPreview" alt="Enhanced photo preview"></div></div>
-<div><h3>AI Image Tools</h3>
-<div class="button-grid">
-<button class="mini" id="enhanceImage">HD ENHANCE</button>
-<button class="mini" data-info-tool="Background Remover">REMOVE BACKGROUND</button>
-<button class="mini" data-info-tool="Background Changer">CHANGE BACKGROUND</button>
-<button class="mini" data-info-tool="Object Remover">OBJECT REMOVER</button>
-<button class="mini" data-info-tool="Person Remover">PERSON REMOVER</button>
-</div>
-<h3 style="margin-top:22px">AI Prompt Editor</h3>
-<textarea class="field" id="aivexPhotoPrompt" rows="4" placeholder="Describe how you want to edit your photo..."></textarea>
-<button class="btn" id="applyPrompt">APPLY AI PROMPT</button>
-</div>
-</div>
-<div class="row">
-<button class="btn dark" id="showBefore">BEFORE</button>
-<button class="btn dark" id="showAfter">AFTER</button>
-<button class="btn outline" id="downloadEnhanced">DOWNLOAD PHOTO</button>
-</div>
-<p class="status" id="aivexPhotoStatus" aria-live="polite">Upload a photo to begin editing.</p>
-</div>
-</section>
+<section class="section wrap" id="text-to-image"><div class="eyebrow">AI CREATION</div><h2 class="main-title">Text to Image</h2><div class="card"><p class="muted">Describe a visual idea and prepare your prompt for image generation.</p><textarea class="field" id="textPrompt" rows="4" placeholder="A cinematic mountain landscape at sunset..."></textarea><button class="btn" id="textPromptButton" type="button">CREATE IMAGE</button><p class="status" id="textStatus">An image-generation API connection is required to generate images.</p></div></section>
 
-<section class="section wrap" id="text-to-image">
-<div class="eyebrow">AI CREATION</div><h2 class="main-title">Text to Image</h2>
-<div class="card">
-<p class="muted">Describe a visual idea and prepare your prompt for image generation.</p>
-<textarea class="field" id="textPrompt" rows="4" placeholder="A cinematic mountain landscape at sunset..."></textarea>
-<button class="btn" id="textPromptButton">CREATE IMAGE</button>
-<p class="status" id="textStatus">Image generation needs an AI image-generation service connection.</p>
-</div>
-</section>
+<section class="section wrap" id="image-to-video"><div class="eyebrow">MOTION CREATION</div><h2 class="main-title">Image to Video</h2><div class="card"><p class="muted">Choose an image to prepare it for an image-to-video AI service.</p><label class="btn upload">SELECT IMAGE<input type="file" id="videoImageFile" accept="image/*"></label><p class="status" id="imageVideoStatus">Choose an image. A video-generation service is required to render a video.</p></div></section>
 
-<section class="section wrap" id="image-to-video">
-<div class="eyebrow">MOTION CREATION</div><h2 class="main-title">Image to Video</h2>
-<div class="card">
-<p class="muted">Turn a still image into a moving video with an image-to-video AI model.</p>
-<label class="btn upload">SELECT IMAGE<input type="file" id="videoImageFile" accept="image/*"></label>
-<p class="status" id="imageVideoStatus">Choose an image. Video generation service connection is still required.</p>
-</div>
-</section>
+<section class="section wrap" id="video-editor"><div class="eyebrow">VIDEO WORKSPACE</div><h2 class="main-title">Video Editor</h2><div class="card"><p class="muted">Select and preview a video locally in your browser.</p><label class="btn upload">SELECT VIDEO<input type="file" id="videoFile" accept="video/*"></label><video id="videoPreview" controls class="hide" style="width:100%;max-height:380px;margin-top:18px;border-radius:12px"></video><p class="status" id="videoStatus">Select a video to preview it. AI editing and export services are not connected yet.</p></div></section>
 
-<section class="section wrap" id="video-editor">
-<div class="eyebrow">VIDEO WORKSPACE</div><h2 class="main-title">AI Video Editor</h2>
-<div class="card">
-<p class="muted">A creative workspace for editing, enhancing and preparing video projects.</p>
-<label class="btn upload">SELECT VIDEO<input type="file" id="videoFile" accept="video/*"></label>
-<video id="videoPreview" controls class="hide" style="width:100%;max-height:380px;margin-top:18px;border-radius:12px"></video>
-<p class="status" id="videoStatus">Select a video to preview it in your browser. AI editing/export service can be connected next.</p>
-</div>
-</section>
+<section class="section wrap" id="background-remover"><div class="eyebrow">AI IMAGE TOOLS</div><h2 class="main-title">Background Remover</h2><div class="card"><p class="muted">Choose a photo to prepare it for background removal.</p><label class="btn upload">SELECT PHOTO<input type="file" id="bgFile" accept="image/*"></label><div class="studio-preview" style="margin-top:16px"><img id="bgPreview" alt="Selected photo" style="display:none;max-width:100%;max-height:420px;object-fit:contain"><span id="bgPlaceholder" class="placeholder">Your selected photo will appear here.</span></div><p class="status" id="bgStatus">A background-removal AI service is required to process the photo.</p></div></section>
 
-<section class="section wrap" id="background-remover">
-<div class="eyebrow">AI IMAGE TOOLS</div><h2 class="main-title">Background Remover</h2>
-<div class="card">
-<p class="muted">Upload a photo to prepare it for background removal. A dedicated AI processing endpoint is required to remove the background.</p>
-<label class="btn upload">SELECT PHOTO<input type="file" id="bgFile" accept="image/*"></label>
-<div class="studio-preview" style="margin-top:16px"><img id="bgPreview" alt="Background remover source preview"><span id="bgPlaceholder" class="placeholder">Your selected photo will appear here.</span></div>
-<p class="status" id="bgStatus">AI background removal service is not connected yet.</p>
-</div>
-</section>
+<section class="section wrap" id="about"><div class="section-head"><div><div class="eyebrow">THE IDEA BEHIND AIVEX</div><h2>More Than Editing.</h2></div><p>A space to turn imagination into visuals.</p></div><div class="about"><div class="about-art"><img src="./file_0000000034c482119206840f03667ec4.png" alt="Yafizwani"></div><div><div class="eyebrow">A NOTE FROM THE FOUNDER</div><h2 class="main-title">Hi, I'm Yafizwani.</h2><p class="muted">I built AIVEX around one simple idea: creative tools should feel easier to explore and bring together in one place. From editing photos to discovering new possibilities in video creation, AIVEX is being shaped as a home for visual creativity.</p><p class="muted">This is an evolving creative project — built step by step, with more tools and possibilities ahead.</p><a class="btn outline" href="https://instagram.com/ayooooafterhrs" target="_blank" rel="noopener noreferrer">FOLLOW THE FOUNDER ↗</a></div></div></section>
 
-<section class="section wrap" id="about">
-<div class="section-head"><div><div class="eyebrow">THE IDEA BEHIND AIVEX</div><h2>More Than Editing.</h2></div><p>A space to turn imagination into visuals.</p></div>
-<div class="about">
-<div class="about-art"><img src="./file_0000000034c482119206840f03667ec4.png" alt="Yafizwani"></div>
-<div class="about-copy">
-<div class="eyebrow">A NOTE FROM THE FOUNDER</div>
-<h2 class="main-title">Hi, I'm Yafizwani.</h2>
-<p class="muted">I built AIVEX around one simple idea: creative tools should feel easier to explore and bring together in one place. From editing photos to discovering new possibilities in video creation, AIVEX is being shaped as a home for visual creativity.</p>
-<p class="muted">This is an evolving creative project — built step by step, with more tools and possibilities ahead.</p>
-<a class="btn outline" href="https://instagram.com/ayooooafterhrs" target="_blank" rel="noopener noreferrer">FOLLOW THE FOUNDER ↗</a>
-</div>
-</div>
-</section>
-
-<section class="section wrap" id="community">
-<div class="section-head"><div><div class="eyebrow">AIVEX COMMUNITY</div><h2>Give Feedback. Share Ideas.</h2></div><p>Your feedback helps shape the studio.</p></div>
-<div class="community-grid">
-<div class="community-card">
-<h3>Give Stars</h3><p>Rate your AIVEX experience.</p>
-<div class="stars" id="starPicker" aria-label="Choose a star rating">
-<button class="star" data-star="1" aria-label="1 star">★</button><button class="star" data-star="2" aria-label="2 stars">★</button><button class="star" data-star="3" aria-label="3 stars">★</button><button class="star" data-star="4" aria-label="4 stars">★</button><button class="star" data-star="5" aria-label="5 stars">★</button>
-</div>
-<button class="btn" id="submitStars">SUBMIT RATING</button><p id="starStatus" class="status">Select a rating.</p>
-</div>
-<div class="community-card">
-<h3>Write a Review</h3><p>Tell us what you think about AIVEX.</p>
-<textarea class="field" id="reviewInput" rows="3" maxlength="500" placeholder="Write your review..."></textarea>
-<button class="btn" id="sendReview">POST REVIEW</button>
-</div>
-<div class="community-card">
-<h3>Comment</h3><p>Leave a message for the community.</p>
-<textarea class="field" id="commentInput" rows="3" maxlength="300" placeholder="Write a comment..."></textarea>
-<button class="btn" id="sendComment">POST COMMENT</button>
-</div>
-</div>
-<div class="two" style="margin-top:16px">
-<div class="card"><h3>Community Reviews</h3><div id="reviews"><p class="muted">No reviews yet.</p></div></div>
-<div class="card"><h3>Recent Comments</h3><div id="comments"><p class="muted">No comments yet.</p></div></div>
-</div>
-<p class="status">Community posts are currently saved in this browser only. Shared community and owner email notifications require a secure backend connection.</p>
+<section class="section wrap" id="community"><div class="section-head"><div><div class="eyebrow">AIVEX COMMUNITY</div><h2>Give Feedback. Share Ideas.</h2></div><p>Your feedback helps shape the studio.</p></div>
+ <div class="community-grid"><div class="community-card"><h3>Give Stars</h3><p>Rate your AIVEX experience.</p><div class="stars" id="starPicker"><button class="star" data-star="1" type="button">★</button><button class="star" data-star="2" type="button">★</button><button class="star" data-star="3" type="button">★</button><button class="star" data-star="4" type="button">★</button><button class="star" data-star="5" type="button">★</button></div><button class="btn" id="submitStars" type="button">SUBMIT RATING</button><p id="starStatus" class="status">Select a rating.</p></div>
+ <div class="community-card"><h3>Write a Review</h3><p>Tell us what you think about AIVEX.</p><textarea class="field" id="reviewInput" rows="3" maxlength="500" placeholder="Write your review..."></textarea><button class="btn" id="sendReview" type="button">POST REVIEW</button></div>
+ <div class="community-card"><h3>Comment</h3><p>Leave a message for the community.</p><textarea class="field" id="commentInput" rows="3" maxlength="300" placeholder="Write a comment..."></textarea><button class="btn" id="sendComment" type="button">POST COMMENT</button></div></div>
+ <div class="two" style="margin-top:16px"><div class="card"><h3>Community Reviews</h3><div id="reviews"><p class="muted">No reviews yet.</p></div></div><div class="card"><h3>Recent Comments</h3><div id="comments"><p class="muted">No comments yet.</p></div></div></div>
+ <p class="status">Community entries are stored separately in this browser for each signed-in account. They are not yet shared between devices or users.</p>
 </section>
 </main>
-
-<footer>
-<div class="wrap foot">
-<span>© <span id="year"></span> AIVEX — CREATIVE STUDIO</span>
-<span>Designed & built by Yafizwani · <a href="https://instagram.com/ayooooafterhrs" target="_blank" rel="noopener noreferrer">@ayooooafterhrs</a></span>
-</div>
-</footer>
-
+<footer><div class="wrap foot"><span>© <span id="year"></span> AIVEX — CREATIVE STUDIO</span><span>Designed & built by Yafizwani · <a href="https://instagram.com/ayooooafterhrs" target="_blank" rel="noopener noreferrer">@ayooooafterhrs</a></span></div></footer>
 <script>
-(()=>{
 "use strict";
-
-const API="https://aivex-api-57uc.onrender.com";
+(()=>{
 const $=id=>document.getElementById(id);
+const API="https://aivex-api-57uc.onrender.com";
 $("year").textContent=new Date().getFullYear();
+const setStatus=(id,msg)=>{const el=$(id);if(el)el.textContent=msg};
 
-function status(id,msg){
-const el=$(id);
-if(el)el.textContent=msg;
-}
-
-/* WELCOME VOICE — ONCE PER TAB / APP SESSION */
-
-const welcomeAudio=new Audio("./welcome-to-aivex.mp3");
-welcomeAudio.preload="auto";
-welcomeAudio.volume=1;
-
-const welcomeMic=$("welcomeMic");
-const VOICE_KEY="aivex_welcome_voice_played";
-let welcomePlayed=sessionStorage.getItem(VOICE_KEY)==="yes";
-let welcomePlaying=false;
-
-function clearMediaSession(){
-if(!("mediaSession" in navigator))return;
-try{
-navigator.mediaSession.metadata=null;
-navigator.mediaSession.playbackState="none";
-["play","pause","stop","seekbackward","seekforward","previoustrack","nexttrack"].forEach(action=>{
-try{navigator.mediaSession.setActionHandler(action,null);}catch(e){}
-});
-}catch(e){}
-}
-
-function stopWelcomeVoice(){
-if(!welcomeAudio.paused)welcomeAudio.pause();
-try{welcomeAudio.currentTime=0;}catch(e){}
-welcomePlaying=false;
-clearMediaSession();
-if(welcomeMic){
-welcomeMic.disabled=false;
-welcomeMic.textContent="🎙";
-}
-}
-
-async function playWelcomeVoice(force=false){
-if(welcomePlaying)return;
-if(welcomePlayed&&!force)return;
-if(document.visibilityState==="hidden")return;
-
-try{
-welcomeMic.disabled=true;
-welcomeMic.textContent="…";
-welcomeAudio.pause();
-welcomeAudio.currentTime=0;
-
-await welcomeAudio.play();
-
-welcomePlaying=true;
-welcomePlayed=true;
-sessionStorage.setItem(VOICE_KEY,"yes");
-}catch(error){
-console.warn("AIVEX welcome voice:",error);
-}finally{
-welcomeMic.disabled=false;
-if(welcomeAudio.paused)welcomeMic.textContent="🎙";
-}
-}
-
-function welcomeFallback(event){
-if(event.target instanceof Element&&event.target.closest("#welcomeMic"))return;
-if(!welcomePlayed&&document.visibilityState==="visible"){
-playWelcomeVoice();
-}
-}
-
-window.addEventListener("load",()=>{
-if(!welcomePlayed){
-setTimeout(()=>{
-if(!welcomePlayed&&document.visibilityState==="visible"){
-playWelcomeVoice();
-}
-},700);
-}
+/* Welcome audio */
+const audio=new Audio("./welcome-to-aivex.mp3");
+audio.preload="none";
+$("welcomeMic").addEventListener("click",async()=>{
+ try{audio.pause();audio.currentTime=0;await audio.play()}
+ catch(e){console.warn("Welcome audio unavailable:",e)}
 });
 
-document.addEventListener("pointerdown",welcomeFallback);
+/* Photo editor */
+let sourceImage=null,filterName="none",rotation=0,flip=false;
+const canvas=$("editorCanvas"),ctx=canvas.getContext("2d");
 
-welcomeMic.addEventListener("click",()=>{
-playWelcomeVoice(true);
-});
-
-welcomeAudio.addEventListener("play",()=>{
-welcomePlaying=true;
-});
-
-welcomeAudio.addEventListener("ended",()=>{
-welcomePlaying=false;
-welcomeMic.disabled=false;
-welcomeMic.textContent="🎙";
-clearMediaSession();
-});
-
-welcomeAudio.addEventListener("pause",()=>{
-welcomePlaying=false;
-clearMediaSession();
-});
-
-welcomeAudio.addEventListener("error",()=>{
-console.error("AIVEX welcome MP3 could not be loaded.");
-welcomeMic.disabled=false;
-welcomeMic.textContent="🎙";
-});
-
-document.addEventListener("visibilitychange",()=>{
-if(document.visibilityState==="hidden"){
-stopWelcomeVoice();
-}
-});
-
-window.addEventListener("pagehide",stopWelcomeVoice);
-window.addEventListener("beforeunload",stopWelcomeVoice);
-
-if("onfreeze" in document){
-document.addEventListener("freeze",stopWelcomeVoice);
-}
-
-/* IMAGE READER */
-
-function readImage(file,ok,bad){
-if(!file)return;
-if(!file.type.startsWith("image/")){
-bad("Please select a valid image.");
-return;
-}
-const r=new FileReader();
-r.onload=()=>ok(r.result);
-r.onerror=()=>bad("Could not read this file.");
-r.readAsDataURL(file);
-}
-
-/* PHOTO EDITOR */
-
-const editorCanvas=$("editorCanvas");
-const placeholder=$("placeholder");
-
-let originalPhoto=null;
-let chosen="none";
-let rotation=0;
-let flipped=false;
-const filterCache=new Map();
-
-const cameraLooks={
-none:{},
-cat:{warmth:10,grain:13,fade:.05,vignette:.22,contrast:1.04},
-flower:{warmth:13,saturation:1.16,softness:.08,brightness:1.04},
-ccd:{saturation:1.23,contrast:1.16,grain:8,vignette:.13,brightness:1.02},
-kodak:{warmth:17,saturation:1.13,grain:10,fade:.04,contrast:1.06},
-flash:{brightness:1.14,contrast:1.17,warmth:9,grain:7,flash:true},
-cloud:{brightness:1.08,contrast:.90,saturation:.86,fade:.12},
-bloom:{brightness:1.07,softness:.20,saturation:1.08},
-pastel:{brightness:1.09,contrast:.83,saturation:.81,fade:.16},
-night:{brightness:.78,contrast:1.18,saturation:.91,cool:15,vignette:.28,grain:5},
-memory:{warmth:23,saturation:.79,grain:15,fade:.16,vignette:.25},
-indie:{warmth:7,contrast:1.12,saturation:.91,fade:.12,grain:9,vignette:.12},
-dream:{brightness:1.08,softness:.20,saturation:1.12,warmth:7,glow:true}
+const filterCSS={
+ none:"none",
+ cat:"sepia(.18) contrast(1.08) saturate(1.08)",
+ flower:"brightness(1.06) saturate(1.2) sepia(.12)",
+ ccd:"saturate(1.3) contrast(1.15)",
+ kodak:"sepia(.22) saturate(1.2) contrast(1.05)",
+ flash:"brightness(1.14) contrast(1.16) sepia(.12)",
+ cloud:"brightness(1.08) contrast(.9) saturate(.85)",
+ bloom:"brightness(1.08) saturate(1.1)",
+ pastel:"brightness(1.1) contrast(.85) saturate(.82)",
+ night:"brightness(.78) contrast(1.2) saturate(.9) hue-rotate(12deg)",
+ memory:"sepia(.3) saturate(.8) contrast(.92)",
+ indie:"sepia(.1) contrast(1.12) saturate(.9)",
+ dream:"brightness(1.08) saturate(1.15) blur(.15px)"
 };
 
-function clamp(v){return Math.max(0,Math.min(255,v));}
-
-function seededRandom(seed){
-return function(){
-seed=(seed*1664525+1013904223)>>>0;
-return seed/4294967296;
-};
+function renderEditor(){
+ if(!sourceImage)return;
+ const sw=sourceImage.naturalWidth;
+ const sh=sourceImage.naturalHeight;
+ const sideways=rotation%180!==0;
+ canvas.width=sideways?sh:sw;
+ canvas.height=sideways?sw:sh;
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.save();
+ ctx.translate(canvas.width/2,canvas.height/2);
+ ctx.rotate(rotation*Math.PI/180);
+ ctx.scale(flip?-1:1,1);
+ ctx.filter=filterCSS[filterName]||"none";
+ ctx.drawImage(sourceImage,-sw/2,-sh/2);
+ ctx.restore();
+ ctx.filter="none";
+ canvas.style.display="block";
+ $("placeholder").style.display="none";
 }
 
-function makeFilteredCanvas(key,maxSize){
-const canvas=document.createElement("canvas");
-if(!originalPhoto)return canvas;
-
-const scale=Math.min(1,maxSize/Math.max(originalPhoto.naturalWidth,originalPhoto.naturalHeight));
-const w=Math.max(1,Math.round(originalPhoto.naturalWidth*scale));
-const h=Math.max(1,Math.round(originalPhoto.naturalHeight*scale));
-
-canvas.width=w;
-canvas.height=h;
-
-const ctx=canvas.getContext("2d",{willReadFrequently:true});
-ctx.drawImage(originalPhoto,0,0,w,h);
-
-const look=cameraLooks[key]||{};
-const image=ctx.getImageData(0,0,w,h);
-const pixels=image.data;
-const random=seededRandom(key.split("").reduce((a,c)=>a+c.charCodeAt(0),123));
-
-const brightness=look.brightness||1;
-const contrast=look.contrast||1;
-const saturation=look.saturation||1;
-const grain=look.grain||0;
-const warmth=look.warmth||0;
-const cool=look.cool||0;
-const fade=look.fade||0;
-const softness=look.softness||0;
-const vignette=look.vignette||0;
-
-for(let y=0;y<h;y++){
-for(let x=0;x<w;x++){
-const i=(y*w+x)*4;
-let r=pixels[i],g=pixels[i+1],b=pixels[i+2];
-const gray=.299*r+.587*g+.114*b;
-
-r=gray+(r-gray)*saturation;
-g=gray+(g-gray)*saturation;
-b=gray+(b-gray)*saturation;
-
-r=(r-128)*contrast+128;
-g=(g-128)*contrast+128;
-b=(b-128)*contrast+128;
-
-r*=brightness;
-g*=brightness;
-b*=brightness;
-
-r+=warmth;
-b-=warmth;
-b+=cool;
-
-if(fade){
-r=r*(1-fade)+225*fade;
-g=g*(1-fade)+218*fade;
-b=b*(1-fade)+205*fade;
+function loadEditorFile(file){
+ if(!file)return;
+ if(!file.type.startsWith("image/")){
+  alert("Please choose a valid image.");
+  return;
+ }
+ const reader=new FileReader();
+ reader.onerror=()=>alert("Could not read this image.");
+ reader.onload=()=>{
+  const img=new Image();
+  img.onload=()=>{
+   sourceImage=img;
+   filterName="none";
+   rotation=0;
+   flip=false;
+   document.querySelectorAll("[data-filter]").forEach(b=>
+    b.classList.toggle("active",b.dataset.filter==="none")
+   );
+   renderEditor();
+  };
+  img.onerror=()=>alert("This image could not be opened.");
+  img.src=reader.result;
+ };
+ reader.readAsDataURL(file);
 }
 
-if(softness){
-r=r*(1-softness)+235*softness;
-g=g*(1-softness)+235*softness;
-b=b*(1-softness)+235*softness;
-}
-
-if(vignette){
-const nx=(x-w/2)/(w/2);
-const ny=(y-h/2)/(h/2);
-const shade=Math.max(.55,1-(nx*nx+ny*ny)*vignette);
-r*=shade;
-g*=shade;
-b*=shade;
-}
-
-if(grain){
-const noise=(random()-.5)*grain;
-r+=noise;
-g+=noise;
-b+=noise;
-}
-
-pixels[i]=clamp(r);
-pixels[i+1]=clamp(g);
-pixels[i+2]=clamp(b);
-}
-}
-
-ctx.putImageData(image,0,0);
-
-if(look.flash){
-const glow=ctx.createRadialGradient(w*.5,h*.4,0,w*.5,h*.4,w*.8);
-glow.addColorStop(0,"rgba(255,245,220,.23)");
-glow.addColorStop(.5,"rgba(255,235,205,.08)");
-glow.addColorStop(1,"rgba(255,245,220,0)");
-ctx.fillStyle=glow;
-ctx.fillRect(0,0,w,h);
-}
-
-if(look.glow||look.softness){
-const copy=document.createElement("canvas");
-copy.width=w;
-copy.height=h;
-copy.getContext("2d").drawImage(canvas,0,0);
-ctx.save();
-ctx.globalAlpha=look.glow?.22:.13;
-ctx.filter="blur(9px)";
-ctx.drawImage(copy,0,0);
-ctx.restore();
-}
-
-if(key==="memory"||key==="cat"){
-ctx.fillStyle="rgba(180,120,65,.055)";
-ctx.fillRect(0,0,w,h);
-}
-
-if(key==="ccd"){
-ctx.fillStyle="rgba(15,25,35,.025)";
-for(let y=0;y<h;y+=3)ctx.fillRect(0,y,w,1);
-}
-
-return canvas;
-}
-
-function getFiltered(key){
-if(!filterCache.has(key)){
-filterCache.set(key,makeFilteredCanvas(key,1800));
-}
-return filterCache.get(key);
-}
-
-function renderMain(){
-if(!originalPhoto)return;
-
-const temp=getFiltered(chosen);
-const w=temp.width;
-const h=temp.height;
-const side=rotation%180!==0;
-
-editorCanvas.width=side?h:w;
-editorCanvas.height=side?w:h;
-
-const ctx=editorCanvas.getContext("2d");
-ctx.clearRect(0,0,editorCanvas.width,editorCanvas.height);
-ctx.save();
-ctx.translate(editorCanvas.width/2,editorCanvas.height/2);
-ctx.rotate(rotation*Math.PI/180);
-ctx.scale(flipped?-1:1,1);
-ctx.drawImage(temp,-w/2,-h/2);
-ctx.restore();
-
-editorCanvas.style.display="block";
-placeholder.style.display="none";
-}
-
-function updateFilterCards(){
-document.querySelectorAll("#filters [data-filter]").forEach(button=>{
-button.classList.toggle("active",button.dataset.filter===chosen);
+$("file").addEventListener("change",e=>{
+ loadEditorFile(e.target.files[0]);
+ e.target.value="";
 });
-}
-
-function makeThumbnails(){
-if(!originalPhoto)return;
-const buttons=[...document.querySelectorAll("#filters [data-filter]")];
-
-buttons.forEach(button=>{
-requestAnimationFrame(()=>{
-const key=button.dataset.filter;
-const thumb=button.querySelector("canvas");
-try{
-const small=makeFilteredCanvas(key,160);
-thumb.width=small.width;
-thumb.height=small.height;
-thumb.getContext("2d").drawImage(small,0,0);
-}catch(error){
-console.warn("Filter thumbnail error:",key,error);
-}
+$("file2").addEventListener("change",e=>{
+ loadEditorFile(e.target.files[0]);
+ e.target.value="";
 });
-});
-}
 
-function reset(){
-chosen="none";
-rotation=0;
-flipped=false;
-renderMain();
-updateFilterCards();
-}
-
-function loadEditor(file){
-readImage(file,data=>{
-const photo=new Image();
-photo.onload=()=>{
-originalPhoto=photo;
-filterCache.clear();
-reset();
-makeThumbnails();
-};
-photo.onerror=()=>alert("Could not open this image.");
-photo.src=data;
-},alert);
-}
-
-$("file").onchange=e=>{
-loadEditor(e.target.files[0]);
-e.target.value="";
-};
-
-$("file2").onchange=e=>{
-loadEditor(e.target.files[0]);
-e.target.value="";
-};
-
-document.querySelectorAll("#filters [data-filter]").forEach(button=>{
-button.onclick=()=>{
-if(!originalPhoto){
-alert("Upload a photo first.");
-return;
-}
-chosen=button.dataset.filter;
-renderMain();
-updateFilterCards();
-};
+document.querySelectorAll("[data-filter]").forEach(b=>{
+ if(b.dataset.filter){
+  b.addEventListener("click",()=>{
+   if(!sourceImage){
+    alert("Upload a photo first.");
+    return;
+   }
+   filterName=b.dataset.filter;
+   document.querySelectorAll("[data-filter]").forEach(x=>
+    x.classList.toggle("active",x===b)
+   );
+   renderEditor();
+  });
+ }
 });
 
 $("rotate").onclick=()=>{
-if(!originalPhoto){alert("Upload a photo first.");return;}
-rotation=(rotation+90)%360;
-renderMain();
+ if(!sourceImage)return alert("Upload a photo first.");
+ rotation=(rotation+90)%360;
+ renderEditor();
 };
 
 $("flip").onclick=()=>{
-if(!originalPhoto){alert("Upload a photo first.");return;}
-flipped=!flipped;
-renderMain();
+ if(!sourceImage)return alert("Upload a photo first.");
+ flip=!flip;
+ renderEditor();
 };
 
 $("reset").onclick=()=>{
-if(!originalPhoto){alert("Upload a photo first.");return;}
-reset();
+ if(!sourceImage)return alert("Upload a photo first.");
+ filterName="none";
+ rotation=0;
+ flip=false;
+ document.querySelectorAll("[data-filter]").forEach(b=>
+  b.classList.toggle("active",b.dataset.filter==="none")
+ );
+ renderEditor();
 };
-
-/* PHOTO DOWNLOAD */
-
-function downloadCanvas(canvas,filename){
-const link=document.createElement("a");
-link.download=filename;
-
-function triggerDownload(url){
-link.href=url;
-document.body.appendChild(link);
-link.click();
-link.remove();
-if(url.startsWith("blob:")){
-setTimeout(()=>URL.revokeObjectURL(url),5000);
-}
-}
-
-try{
-if(canvas.toBlob){
-canvas.toBlob(blob=>{
-if(blob){
-triggerDownload(URL.createObjectURL(blob));
-}else{
-try{
-triggerDownload(canvas.toDataURL("image/png"));
-}catch(error){
-console.error(error);
-alert("Could not export this photo. Try a smaller image.");
-}
-}
-},"image/png");
-}else{
-triggerDownload(canvas.toDataURL("image/png"));
-}
-}catch(error){
-console.error("AIVEX download error:",error);
-try{
-triggerDownload(canvas.toDataURL("image/png"));
-}catch(fallbackError){
-console.error(fallbackError);
-alert("Download failed. Please try another photo.");
-}
-}
-}
 
 $("download").onclick=()=>{
-if(!originalPhoto){
-alert("Upload a photo first.");
-return;
-}
-
-const button=$("download");
-button.disabled=true;
-button.textContent="PREPARING...";
-
-try{
-renderMain();
-downloadCanvas(editorCanvas,"AIVEX-"+chosen+"-edited.png");
-setTimeout(()=>{
-button.disabled=false;
-button.textContent="DOWNLOAD PHOTO";
-},1200);
-}catch(error){
-console.error("AIVEX download error:",error);
-button.disabled=false;
-button.textContent="DOWNLOAD PHOTO";
-alert("Download failed. Please try another photo.");
-}
+ if(!sourceImage)return alert("Upload a photo first.");
+ renderEditor();
+ canvas.toBlob(blob=>{
+  if(!blob)return alert("Could not export this image.");
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="AIVEX-edited-photo.png";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+ },"image/png");
 };
 
-/* AI IMAGE ENHANCER */
-
-let originalImage="";
-let processedImage="";
+/* AI image processing */
+let originalImage="",processedImage="";
 const enhancerPreview=$("enhancerPreview");
 
-$("enhancerFile").onchange=e=>{
-readImage(e.target.files[0],d=>{
-enhancerPreview.onload=()=>{
-originalImage=d;
-processedImage="";
-enhancerPreview.style.display="block";
-$("enhancerPlaceholder").style.display="none";
-status("aivexPhotoStatus","Photo uploaded. Ready to process.");
-enhancerPreview.onload=null;
-};
-enhancerPreview.src=d;
-status("aivexPhotoStatus","Loading photo...");
-},m=>status("aivexPhotoStatus",m));
-};
+$("enhancerFile").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ if(!file.type.startsWith("image/")){
+  setStatus("aivexPhotoStatus","Please choose a valid image.");
+  return;
+ }
+ const reader=new FileReader();
+ reader.onload=()=>{
+  originalImage=reader.result;
+  processedImage="";
+  enhancerPreview.src=originalImage;
+  enhancerPreview.style.display="block";
+  $("enhancerPlaceholder").style.display="none";
+  setStatus("aivexPhotoStatus","Photo uploaded. Ready to process.");
+ };
+ reader.onerror=()=>setStatus("aivexPhotoStatus","Could not read this photo.");
+ reader.readAsDataURL(file);
+ e.target.value="";
+});
 
 async function postImage(path,payload){
-const r=await fetch(API+path,{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify(payload)
-});
-let j;
-try{j=await r.json();}
-catch{throw Error("The server returned an invalid response.");}
-if(!r.ok||!j.success||!j.image){
-throw Error(j.message||"Image processing failed.");
-}
-return j.image;
+ const response=await fetch(API+path,{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify(payload)
+ });
+ let result;
+ try{result=await response.json()}
+ catch{throw new Error("The server returned an invalid response.")}
+ if(!response.ok||!result.success||!result.image){
+  throw new Error(result.message||"Image processing failed.");
+ }
+ return result.image;
 }
 
 $("enhanceImage").onclick=async()=>{
-if(!originalImage){status("aivexPhotoStatus","Upload a photo first.");return;}
-const b=$("enhanceImage");
-b.disabled=true;
-b.textContent="PROCESSING...";
-status("aivexPhotoStatus","Enhancing your photo...");
-try{
-processedImage=await postImage("/api/resize-photo",{image:originalImage,width:1200,height:1200});
-enhancerPreview.src=processedImage;
-status("aivexPhotoStatus","Enhancement complete. Download your photo.");
-}catch(e){
-console.error(e);
-status("aivexPhotoStatus","Enhancement failed: "+e.message);
-}finally{
-b.disabled=false;
-b.textContent="HD ENHANCE";
-}
+ if(!originalImage){
+  return setStatus("aivexPhotoStatus","Upload a photo first.");
+ }
+ const b=$("enhanceImage");
+ b.disabled=true;
+ b.textContent="PROCESSING...";
+ setStatus("aivexPhotoStatus","Enhancing your photo...");
+ try{
+  processedImage=await postImage("/api/resize-photo",{
+   image:originalImage,width:1200,height:1200
+  });
+  enhancerPreview.src=processedImage;
+  setStatus("aivexPhotoStatus","Enhancement complete. Download your photo.");
+ }catch(e){
+  console.error(e);
+  setStatus("aivexPhotoStatus","Enhancement failed: "+e.message);
+ }finally{
+  b.disabled=false;
+  b.textContent="HD ENHANCE";
+ }
 };
 
 $("applyPrompt").onclick=async()=>{
-const p=$("aivexPhotoPrompt").value.trim();
-const b=$("applyPrompt");
-if(!originalImage){status("aivexPhotoStatus","Upload a photo first.");return;}
-if(!p){status("aivexPhotoStatus","Describe the edit you want.");return;}
-b.disabled=true;
-b.textContent="AI EDITING...";
-status("aivexPhotoStatus","AI is processing your edit...");
-try{
-processedImage=await postImage("/api/edit-photo",{image:originalImage,prompt:p});
-enhancerPreview.src=processedImage;
-status("aivexPhotoStatus","AI editing complete.");
-}catch(e){
-console.error(e);
-status("aivexPhotoStatus","AI editing failed: "+e.message);
-}finally{
-b.disabled=false;
-b.textContent="APPLY AI PROMPT";
-}
+ const prompt=$("aivexPhotoPrompt").value.trim();
+ if(!originalImage)return setStatus("aivexPhotoStatus","Upload a photo first.");
+ if(!prompt)return setStatus("aivexPhotoStatus","Describe the edit you want.");
+
+ const b=$("applyPrompt");
+ b.disabled=true;
+ b.textContent="AI EDITING...";
+ setStatus("aivexPhotoStatus","Processing your edit...");
+ try{
+  processedImage=await postImage("/api/edit-photo",{
+   image:originalImage,prompt
+  });
+  enhancerPreview.src=processedImage;
+  setStatus("aivexPhotoStatus","AI editing complete.");
+ }catch(e){
+  console.error(e);
+  setStatus("aivexPhotoStatus","AI editing failed: "+e.message);
+ }finally{
+  b.disabled=false;
+  b.textContent="APPLY AI PROMPT";
+ }
 };
 
 $("showBefore").onclick=()=>{
-if(!originalImage){status("aivexPhotoStatus","Upload a photo first.");return;}
-enhancerPreview.src=originalImage;
-status("aivexPhotoStatus","Showing original photo.");
+ if(!originalImage)return setStatus("aivexPhotoStatus","Upload a photo first.");
+ enhancerPreview.src=originalImage;
+ setStatus("aivexPhotoStatus","Showing original photo.");
 };
 
 $("showAfter").onclick=()=>{
-if(!originalImage){status("aivexPhotoStatus","Upload a photo first.");return;}
-enhancerPreview.src=processedImage||originalImage;
-status("aivexPhotoStatus",processedImage?"Showing processed photo.":"No processed version yet.");
+ if(!originalImage)return setStatus("aivexPhotoStatus","Upload a photo first.");
+ enhancerPreview.src=processedImage||originalImage;
+ setStatus("aivexPhotoStatus",processedImage?
+  "Showing processed photo.":"No processed version yet.");
 };
 
 $("downloadEnhanced").onclick=()=>{
-const d=processedImage||originalImage;
-if(!d){status("aivexPhotoStatus","Upload a photo first.");return;}
-const a=document.createElement("a");
-a.href=d;
-a.download=processedImage?"aivex-enhanced-photo.jpg":"aivex-original-photo.jpg";
-document.body.appendChild(a);
-a.click();
-a.remove();
+ const data=processedImage||originalImage;
+ if(!data)return setStatus("aivexPhotoStatus","Upload a photo first.");
+ const a=document.createElement("a");
+ a.href=data;
+ a.download=processedImage?
+  "aivex-enhanced-photo.png":"aivex-original-photo.png";
+ a.click();
 };
 
 document.querySelectorAll("[data-info-tool]").forEach(b=>{
-b.onclick=()=>{
-status("aivexPhotoStatus",b.dataset.infoTool+" needs its own AI processing service connection.");
-};
+ b.onclick=()=>setStatus(
+  "aivexPhotoStatus",
+  b.dataset.infoTool+" is not connected yet. A compatible AI processing endpoint is required."
+ );
 });
-
-/* TEXT TO IMAGE */
 
 $("textPromptButton").onclick=()=>{
-status("textStatus",$("textPrompt").value.trim()
-?"Prompt saved in this workspace. Connect an image-generation API to create the image."
-:"Enter an image description first.");
+ const p=$("textPrompt").value.trim();
+ setStatus("textStatus",p?
+  "Prompt entered. Connect an image-generation API to generate an image.":
+  "Enter an image description first.");
 };
-
-/* IMAGE TO VIDEO */
 
 $("videoImageFile").onchange=e=>{
-const f=e.target.files[0];
-status("imageVideoStatus",f
-?"Image selected: "+f.name+". Connect an image-to-video API to generate a video."
-:"Choose an image.");
+ const f=e.target.files[0];
+ setStatus("imageVideoStatus",f?
+  "Image selected: "+f.name+". An image-to-video API is required to render a video.":
+  "Choose an image.");
 };
 
-/* VIDEO EDITOR */
-
-let currentVideoURL="";
+let videoURL="";
 $("videoFile").onchange=e=>{
-const f=e.target.files[0];
-if(!f)return;
-const v=$("videoPreview");
-if(currentVideoURL)URL.revokeObjectURL(currentVideoURL);
-currentVideoURL=URL.createObjectURL(f);
-v.src=currentVideoURL;
-v.classList.remove("hide");
-status("videoStatus","Video loaded for browser preview. AI editing/export service is not connected yet.");
+ const f=e.target.files[0];
+ if(!f)return;
+ if(videoURL)URL.revokeObjectURL(videoURL);
+ videoURL=URL.createObjectURL(f);
+ $("videoPreview").src=videoURL;
+ $("videoPreview").classList.remove("hide");
+ setStatus("videoStatus","Video loaded for local preview. AI editing/export is not connected.");
 };
-
-/* BACKGROUND REMOVER */
 
 $("bgFile").onchange=e=>{
-readImage(e.target.files[0],d=>{
-const im=$("bgPreview");
-im.onload=()=>{
-im.style.display="block";
-$("bgPlaceholder").style.display="none";
+ const f=e.target.files[0];
+ if(!f)return;
+ if(!f.type.startsWith("image/")){
+  return setStatus("bgStatus","Please choose a valid image.");
+ }
+ const reader=new FileReader();
+ reader.onload=()=>{
+  $("bgPreview").src=reader.result;
+  $("bgPreview").style.display="block";
+  $("bgPlaceholder").style.display="none";
+  setStatus("bgStatus","Photo selected. Background removal API is not connected yet.");
+ };
+ reader.readAsDataURL(f);
 };
-im.src=d;
-status("bgStatus","Photo selected. Connect a background-removal AI service to process it.");
-},m=>status("bgStatus",m));
-};
 
-/* BACKEND CONNECTION CHECK */
-
-async function checkBackend(){
-try{
-const r=await fetch(API);
-if(!r.ok)throw Error("Backend unavailable");
-console.log("AIVEX backend:",await r.json());
-}catch(e){
-console.warn("AIVEX backend check:",e.message);
-}
-}
-checkBackend();
-
-/* COMMUNITY - SEPARATE LOCAL DATA PER GOOGLE USER */
-
+/* Community storage */
 let communityUid="guest";
-let KEY="aivex_community_v2_guest";
-let data={reviews:[],comments:[],rating:0};
-let chosenStars=0;
+let communityKey="aivex_community_v3_guest";
+let community={reviews:[],comments:[],rating:0};
+let stars=0;
 
-const starButtons=[...document.querySelectorAll("[data-star]")];
-
-function paintStars(){
-starButtons.forEach(b=>{
-b.classList.toggle("selected",Number(b.dataset.star)<=chosenStars);
-});
+function saveCommunity(){
+ try{
+  localStorage.setItem(communityKey,JSON.stringify(community));
+ }catch(e){console.warn("Community storage:",e)}
 }
 
-starButtons.forEach(b=>{
-b.onclick=()=>{
-chosenStars=Number(b.dataset.star);
-paintStars();
-};
-});
+function renderCommunity(){
+ const reviews=$("reviews");
+ const comments=$("comments");
+ reviews.replaceChildren();
+ comments.replaceChildren();
 
-function save(){
-try{
-localStorage.setItem(KEY,JSON.stringify(data));
-}catch(e){
-console.warn("Community save error:",e);
-}
-}
+ if(!community.reviews.length){
+  reviews.textContent="No reviews yet.";
+ }
 
-function render(){
-const rev=$("reviews");
-const com=$("comments");
-rev.replaceChildren();
-com.replaceChildren();
+ community.reviews.slice().reverse().forEach(item=>{
+  const d=document.createElement("div");
+  d.className="review";
+  const strong=document.createElement("strong");
+  strong.textContent="★".repeat(item.stars||0)+" ";
+  d.append(strong,document.createTextNode(item.text));
+  reviews.append(d);
+ });
 
-if(!data.reviews.length)rev.textContent="No reviews yet.";
+ if(!community.comments.length){
+  comments.textContent="No comments yet.";
+ }
 
-data.reviews.slice().reverse().forEach(x=>{
-const d=document.createElement("div");
-d.className="review";
-const s=document.createElement("strong");
-s.textContent="★".repeat(x.stars||0)+" ";
-d.append(s,document.createTextNode(x.text));
-rev.append(d);
-});
-
-if(!data.comments.length)com.textContent="No comments yet.";
-
-data.comments.slice().reverse().forEach(x=>{
-const d=document.createElement("div");
-d.className="comment";
-const s=document.createElement("strong");
-s.textContent=(x.name||"Visitor")+": ";
-d.append(s,document.createTextNode(x.text));
-com.append(d);
-});
+ community.comments.slice().reverse().forEach(item=>{
+  const d=document.createElement("div");
+  d.className="comment";
+  const strong=document.createElement("strong");
+  strong.textContent=(item.name||"Member")+": ";
+  d.append(strong,document.createTextNode(item.text));
+  comments.append(d);
+ });
 }
 
 function loadCommunity(uid){
-communityUid=uid||"guest";
-KEY="aivex_community_v2_"+communityUid;
-data={reviews:[],comments:[],rating:0};
-chosenStars=0;
-paintStars();
-
-try{
-data={...data,...JSON.parse(localStorage.getItem(KEY)||"{}")};
-}catch(e){
-console.warn("Community data could not be loaded.",e);
+ communityUid=uid||"guest";
+ communityKey="aivex_community_v3_"+communityUid;
+ community={reviews:[],comments:[],rating:0};
+ stars=0;
+ document.querySelectorAll("[data-star]").forEach(b=>
+  b.classList.remove("selected")
+ );
+ try{
+  const saved=JSON.parse(localStorage.getItem(communityKey)||"{}");
+  community={...community,...saved};
+ }catch(e){console.warn(e)}
+ renderCommunity();
 }
-render();
-}
 
-window.addEventListener("aivex:user-changed",e=>{
-loadCommunity(e.detail&&e.detail.uid?e.detail.uid:"guest");
+document.querySelectorAll("[data-star]").forEach(b=>{
+ b.onclick=()=>{
+  stars=Number(b.dataset.star);
+  document.querySelectorAll("[data-star]").forEach(x=>
+   x.classList.toggle("selected",Number(x.dataset.star)<=stars)
+  );
+ };
 });
 
 $("submitStars").onclick=()=>{
-if(!chosenStars){
-status("starStatus","Choose a star rating first.");
-return;
-}
-data.rating=chosenStars;
-save();
-status("starStatus","Thanks! Your "+chosenStars+"-star rating was saved in this browser.");
+ if(!stars)return setStatus("starStatus","Choose a rating first.");
+ community.rating=stars;
+ saveCommunity();
+ setStatus("starStatus","Your "+stars+"-star rating was saved in this browser.");
 };
 
 $("sendReview").onclick=()=>{
-const t=$("reviewInput").value.trim();
-if(!t)return;
-data.reviews.push({text:t,stars:chosenStars||5});
-$("reviewInput").value="";
-save();
-render();
+ const t=$("reviewInput").value.trim();
+ if(!t)return;
+ community.reviews.push({text:t,stars:stars||5});
+ $("reviewInput").value="";
+ saveCommunity();
+ renderCommunity();
 };
 
 $("sendComment").onclick=()=>{
-const t=$("commentInput").value.trim();
-if(!t)return;
-data.comments.push({text:t,name:"Visitor"});
-$("commentInput").value="";
-save();
-render();
+ const t=$("commentInput").value.trim();
+ if(!t)return;
+ community.comments.push({text:t,name:"Member"});
+ $("commentInput").value="";
+ saveCommunity();
+ renderCommunity();
 };
 
+window.addEventListener("aivex:user-changed",e=>
+ loadCommunity(e.detail?.uid||"guest")
+);
 loadCommunity("guest");
-
 })();
 </script>
 
-<!-- FIREBASE GOOGLE AUTHENTICATION + FIRESTORE PROFILE -->
-
+<!-- FIREBASE EMAIL/PASSWORD AUTHENTICATION -->
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
-getAuth,
-GoogleAuthProvider,
-signInWithPopup,
-signInWithRedirect,
-getRedirectResult,
-signOut,
-onAuthStateChanged,
-setPersistence,
-browserLocalPersistence
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ sendPasswordResetEmail,
+ updateProfile,
+ signOut,
+ onAuthStateChanged,
+ setPersistence,
+ browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
-getFirestore,
-doc,
-setDoc,
-serverTimestamp
+ getFirestore,
+ doc,
+ setDoc,
+ serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig={
-apiKey:"AIzaSyANiRXtzzoL9wyAlw9sLXe66TQOz8CWyCw",
-authDomain:"aivex-1f702.firebaseapp.com",
-projectId:"aivex-1f702",
-storageBucket:"aivex-1f702.firebasestorage.app",
-messagingSenderId:"405116713276",
-appId:"1:405116713276:web:a40fc4815d9ec2c6684639",
-measurementId:"G-CR9SRHBRX7"
+ apiKey:"AIzaSyANiRXtzzoL9wyAlw9sLXe66TQOz8CWyCw",
+ authDomain:"aivex-1f702.firebaseapp.com",
+ projectId:"aivex-1f702",
+ storageBucket:"aivex-1f702.firebasestorage.app",
+ messagingSenderId:"405116713276",
+ appId:"1:405116713276:web:a40fc4815d9ec2c6684639",
+ measurementId:"G-CR9SRHBRX7"
 };
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-const provider=new GoogleAuthProvider();
 
 const $=id=>document.getElementById(id);
-
 const gate=$("welcomeGate");
 const settings=$("settingsBtn");
 const accountModal=$("accountModal");
-const googleButton=$("googleLogin");
+const loginPanel=$("loginPanel");
+const createPanel=$("createPanel");
 const welcomeMessage=$("welcomeMessage");
 const accountMessage=$("accountMessage");
 
-function showWelcome(){
-gate.style.display="flex";
-settings.classList.add("hide");
-accountModal.style.display="none";
+function message(text){
+ welcomeMessage.textContent=text;
 }
 
-function showApp(user){
-gate.style.display="none";
-settings.classList.remove("hide");
-
-$("accountName").textContent=user.displayName||"AIVEX Creator";
-$("accountEmail").textContent=user.email||"Google account";
-
-const avatar=$("accountAvatar");
-
-if(user.photoURL){
-avatar.src=user.photoURL;
-avatar.classList.remove("hide");
-}else{
-avatar.removeAttribute("src");
-avatar.classList.add("hide");
-}
+function friendly(error){
+ const map={
+ "auth/invalid-email":"Please enter a valid email address.",
+ "auth/user-not-found":"No account found with this email.",
+ "auth/wrong-password":"Incorrect email or password.",
+ "auth/invalid-credential":"Incorrect email or password.",
+ "auth/email-already-in-use":"This email is already registered. Please log in.",
+ "auth/weak-password":"Please choose a stronger password.",
+ "auth/too-many-requests":"Too many attempts. Please try again later.",
+ "auth/network-request-failed":"Network error. Check your internet connection.",
+ "auth/operation-not-allowed":"Email/Password sign-in is not enabled in Firebase.",
+ "auth/requires-recent-login":"Please log in again before repeating this action."
+ };
+ return map[error.code]||"Something went wrong. Please try again.";
 }
 
-/* GOOGLE SIGN IN */
-
-googleButton.addEventListener("click",async()=>{
-googleButton.disabled=true;
-welcomeMessage.textContent="Connecting to Google...";
-
-try{
-await setPersistence(auth,browserLocalPersistence);
-await signInWithPopup(auth,provider);
-}catch(error){
-console.error("Google sign-in:",error);
-
-if(error.code==="auth/popup-blocked"){
-try{
-welcomeMessage.textContent="Opening Google sign-in...";
-await signInWithRedirect(auth,provider);
-return;
-}catch(redirectError){
-console.error("Google redirect:",redirectError);
-welcomeMessage.textContent=redirectError.message||"Google sign-in failed.";
+function showLogin(){
+ createPanel.classList.add("hide");
+ loginPanel.classList.remove("hide");
+ message("");
 }
-}else if(error.code==="auth/popup-closed-by-user"){
-welcomeMessage.textContent="Google sign-in was closed. Tap Continue with Google to try again.";
-}else if(error.code==="auth/cancelled-popup-request"){
-welcomeMessage.textContent="A Google sign-in request is already open.";
-}else{
-welcomeMessage.textContent=error.message||"Google sign-in failed. Please try again.";
+
+function showCreate(){
+ loginPanel.classList.add("hide");
+ createPanel.classList.remove("hide");
+ message("");
 }
-}finally{
-googleButton.disabled=false;
+
+$("showCreate").addEventListener("click",showCreate);
+$("showLogin").addEventListener("click",showLogin);
+
+async function saveProfile(user){
+ await setDoc(doc(db,"users",user.uid,"profile","main"),{
+  uid:user.uid,
+  displayName:user.displayName||"",
+  email:user.email||"",
+  photoURL:user.photoURL||"",
+  provider:user.providerData?.[0]?.providerId||"password",
+  updatedAt:serverTimestamp()
+ },{merge:true});
 }
+
+$("createForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const name=$("createName").value.trim();
+ const email=$("createEmail").value.trim();
+ const password=$("createPassword").value;
+ const confirm=$("confirmPassword").value;
+ const button=$("createButton");
+
+ if(!name)return message("Please enter your name.");
+ if(password.length<6)return message("Password must contain at least 6 characters.");
+ if(password!==confirm)return message("Passwords do not match.");
+
+ button.disabled=true;
+ button.textContent="CREATING ACCOUNT...";
+ message("Creating your AIVEX account...");
+
+ try{
+  await setPersistence(auth,browserLocalPersistence);
+  const result=await createUserWithEmailAndPassword(auth,email,password);
+  await updateProfile(result.user,{displayName:name});
+  await saveProfile(result.user);
+  $("createForm").reset();
+  message("Account created successfully.");
+ }catch(error){
+  console.error("AIVEX registration:",error);
+  message(friendly(error));
+ }finally{
+  button.disabled=false;
+  button.textContent="CREATE ACCOUNT";
+ }
 });
 
-/* ACCOUNT SETTINGS */
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const email=$("loginEmail").value.trim();
+ const password=$("loginPassword").value;
+ const button=$("loginButton");
+
+ button.disabled=true;
+ button.textContent="SIGNING IN...";
+ message("Signing in to AIVEX...");
+
+ try{
+  await setPersistence(auth,browserLocalPersistence);
+  await signInWithEmailAndPassword(auth,email,password);
+  message("Login successful.");
+ }catch(error){
+  console.error("AIVEX login:",error);
+  message(friendly(error));
+ }finally{
+  button.disabled=false;
+  button.textContent="LOG IN";
+ }
+});
+
+$("forgotPassword").addEventListener("click",async()=>{
+ const email=$("loginEmail").value.trim();
+
+ if(!email){
+  message("Enter your email address first.");
+  $("loginEmail").focus();
+  return;
+ }
+
+ try{
+  await sendPasswordResetEmail(auth,email);
+  message("Password reset email sent. Check your inbox.");
+ }catch(error){
+  console.error("Password reset:",error);
+  message(friendly(error));
+ }
+});
+
+function showApp(user){
+ gate.style.display="none";
+ settings.classList.remove("hide");
+
+ $("accountName").textContent=user.displayName||"AIVEX Creator";
+ $("accountEmail").textContent=user.email||"";
+
+ const avatar=$("accountAvatar");
+
+ if(user.photoURL){
+  avatar.src=user.photoURL;
+  avatar.classList.remove("hide");
+ }else{
+  avatar.removeAttribute("src");
+  avatar.classList.add("hide");
+ }
+}
+
+function showWelcome(){
+ gate.style.display="flex";
+ settings.classList.add("hide");
+ accountModal.style.display="none";
+ showLogin();
+}
 
 settings.addEventListener("click",()=>{
-accountModal.style.display="flex";
+ accountModal.style.display="flex";
 });
 
 $("closeAccount").addEventListener("click",()=>{
-accountModal.style.display="none";
+ accountModal.style.display="none";
 });
 
 accountModal.addEventListener("click",e=>{
-if(e.target===accountModal){
-accountModal.style.display="none";
-}
+ if(e.target===accountModal){
+  accountModal.style.display="none";
+ }
 });
-
-/* SAVE USER PROFILE IN FIRESTORE */
-
-async function saveUserProfile(user){
-await setDoc(
-doc(db,"users",user.uid,"profile","main"),
-{
-uid:user.uid,
-displayName:user.displayName||"",
-email:user.email||"",
-photoURL:user.photoURL||"",
-provider:"google",
-updatedAt:serverTimestamp()
-},
-{merge:true}
-);
-}
-
-/* LOG OUT */
 
 $("logoutBtn").addEventListener("click",async()=>{
-const button=$("logoutBtn");
-button.disabled=true;
-accountMessage.textContent="Signing out...";
+ const b=$("logoutBtn");
+ b.disabled=true;
+ accountMessage.textContent="Signing out...";
 
-try{
-await signOut(auth);
-location.reload();
-}catch(error){
-console.error("AIVEX logout:",error);
-accountMessage.textContent=error.message||"Could not sign out.";
-button.disabled=false;
-}
+ try{
+  await signOut(auth);
+  accountMessage.textContent="Signed out.";
+ }catch(error){
+  console.error("AIVEX logout:",error);
+  accountMessage.textContent=friendly(error);
+ }finally{
+  b.disabled=false;
+ }
 });
-
-/* RESTORE GOOGLE SESSION AND WAIT FOR PERSISTENCE */
-
-async function startAuthentication(){
-try{
-await setPersistence(auth,browserLocalPersistence);
-}catch(error){
-console.error("Firebase persistence setup:",error);
-welcomeMessage.textContent="Session setup issue: "+(error.message||"Please sign in again.");
-}
-
-try{
-await getRedirectResult(auth);
-}catch(error){
-console.error("Google redirect result:",error);
-welcomeMessage.textContent=error.message||"Google sign-in could not be completed.";
-}
 
 onAuthStateChanged(auth,async user=>{
-if(!user){
-showWelcome();
+ if(!user){
+  showWelcome();
+  window.dispatchEvent(
+   new CustomEvent("aivex:user-changed",{detail:{uid:null}})
+  );
+  return;
+ }
 
-window.dispatchEvent(
-new CustomEvent("aivex:user-changed",{
-detail:{uid:null}
-})
-);
-return;
-}
+ showApp(user);
 
-showApp(user);
+ window.dispatchEvent(
+  new CustomEvent("aivex:user-changed",{detail:{uid:user.uid}})
+ );
 
-window.dispatchEvent(
-new CustomEvent("aivex:user-changed",{
-detail:{uid:user.uid}
-})
-);
-
-try{
-await saveUserProfile(user);
-console.log("AIVEX profile saved:",user.uid);
-}catch(error){
-console.error("Firestore profile save failed:",error);
-accountMessage.textContent="Profile sync failed: "+(error.message||"Unknown error");
-}
+ try{
+  await saveProfile(user);
+  console.log("AIVEX profile synced:",user.uid);
+ }catch(error){
+  console.error("Firestore profile sync:",error);
+  accountMessage.textContent="Profile sync failed. Check Firestore rules and connection.";
+ }
 });
-}
-
-startAuthentication();
-
 </script>
-
-<!-- SINGLE PWA SERVICE WORKER REGISTRATION -->
 
 <script>
 if("serviceWorker" in navigator){
-window.addEventListener("load",()=>{
-navigator.serviceWorker.register("./service-worker.js")
-.then(registration=>{
-console.log("AIVEX Service Worker registered:",registration.scope);
-})
-.catch(error=>{
-console.error("AIVEX Service Worker registration failed:",error);
-});
-});
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./service-worker.js")
+   .then(r=>console.log("AIVEX service worker:",r.scope))
+   .catch(e=>console.warn("Service worker registration:",e));
+ });
 }
 </script>
-
 </body>
 </html>
