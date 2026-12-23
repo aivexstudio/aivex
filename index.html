@@ -19,6 +19,18 @@
 .card{background:linear-gradient(145deg,#111b1b,#0d1515);border:1px solid var(--line);border-radius:18px;padding:24px}.editor-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}.preview,.studio-preview{min-height:290px;background:#091010;border:1px dashed #39504c;border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:15px}.preview canvas{display:none;max-width:100%;max-height:480px;width:auto;height:auto;object-fit:contain;border-radius:8px}.placeholder{text-align:center;color:var(--muted);font-size:13px}.upload{display:inline-flex;align-items:center;justify-content:center;margin-top:12px}.upload input{display:none}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.row .upload{margin-top:0}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.control{background:#0b1313;border:1px solid var(--line);border-radius:11px;padding:13px}.control label{display:flex;justify-content:space-between;font-size:11px;color:#c1d0cc;margin-bottom:8px}.control input[type=range]{width:100%;accent-color:var(--teal)}.filter-grid,.button-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mini{background:#152121;color:#d9e8e3;border:1px solid #31413e;border-radius:8px;padding:10px 6px;font-size:11px}.mini.active,.mini:hover{background:var(--teal);color:#07110f;border-color:var(--teal)}.field,.control select{width:100%;background:#0a1212;border:1px solid #344543;border-radius:9px;padding:11px;color:var(--white)}.field{margin:8px 0;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.muted{color:var(--muted)}.about{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.about-art{min-height:260px;border-radius:18px;border:1px solid #28524a;background:radial-gradient(circle at 50% 40%,#267d6c66,transparent 45%),linear-gradient(145deg,#132321,#0b1212);display:flex;align-items:center;justify-content:center;overflow:hidden}.about-art img{width:100%;height:260px;object-fit:cover;border-radius:inherit}.community-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.community-card{background:#111b1b;border:1px solid var(--line);border-radius:14px;padding:20px}.community-card h3{font-size:15px;margin:0 0 6px}.community-card p{font-size:12px;color:var(--muted)}.stars{display:flex;gap:6px;margin:12px 0}.star{font-size:25px;border:0;background:transparent;color:#60736e;padding:0}.star.selected{color:#ffd76a}.review,.comment{padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;overflow-wrap:anywhere}.review strong,.comment strong{color:var(--teal)}.status{margin-top:15px;padding:12px 14px;background:#0b1514;border:1px solid var(--line);border-radius:9px;color:#b4c4bf;font-size:12px;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:11px}footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.modal{position:fixed;inset:0;z-index:10000;background:#000c;display:none;align-items:center;justify-content:center;padding:18px}.modal-box{width:min(440px,100%);max-height:90vh;overflow:auto;background:#101b1a;border:1px solid #35504a;border-radius:18px;padding:27px;position:relative}.modal-box h2{color:var(--teal);margin:8px 0}.close{position:absolute;right:13px;top:8px;background:none;border:0;color:white;font-size:27px}.hide{display:none!important}
 #welcomeGate{position:fixed;inset:0;z-index:9999;background:#080d0d;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}.welcome-card{width:min(420px,100%);padding:32px 25px;text-align:center;background:linear-gradient(145deg,#14201f,#0d1515);border:1px solid #35504a;border-radius:20px;box-shadow:0 20px 80px #0008}.welcome-card .logo{font-size:34px;margin-bottom:22px}.welcome-card h1{font-size:27px;margin:8px 0;color:var(--white)}.welcome-card p{font-size:13px;color:var(--muted)}.auth-input{display:block;width:100%;margin:12px 0;padding:14px;border:1px solid #344543;border-radius:9px;background:#0a1212;color:var(--white);outline:none}.auth-input:focus{border-color:var(--teal)}.auth-submit{width:100%;margin-top:12px;padding:14px}.auth-link{border:0;background:transparent;color:var(--teal);font-size:12px;padding:5px}.auth-message{font-size:12px;color:var(--teal);min-height:22px;overflow-wrap:anywhere}.account-avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--teal);margin:15px auto;display:block}.account-detail{padding:10px;margin:9px 0;background:#0b1514;border:1px solid var(--line);border-radius:9px;font-size:13px;overflow-wrap:anywhere}#logoutBtn{width:100%;margin-top:18px}
+
+/* Password visibility controls */
+.auth-password-wrap{position:relative;width:100%;margin:12px 0}
+.auth-password-wrap .auth-input{margin:0;padding-right:52px}
+.password-toggle{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:#9aadaa;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:17px}
+.password-toggle:hover{color:var(--teal);background:#172323}
+.auth-input:focus{border-color:var(--teal);box-shadow:0 0 0 2px #55e0c122}
+.auth-submit{min-height:48px}
+.auth-message.error{color:var(--danger)}
+.auth-message.success{color:var(--teal)}
+.auth-message.loading{color:#c1d0cc}
+
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.editor-layout,.about{grid-template-columns:1fr}.navlinks{gap:13px}}
 @media(max-width:600px){.topbar{height:auto;min-height:68px}.nav{flex-wrap:wrap;padding:12px 0}.logo{font-size:21px}.navlinks{order:3;width:100%;justify-content:center;font-size:9px;gap:18px}.auth-actions button{padding:8px 10px;font-size:10px}.auth-actions .voice-btn{width:34px;height:34px;padding:0;font-size:16px}.hero{padding:72px 0 60px}.hero h1{letter-spacing:-2px}.hero:after{right:-220px}.section{padding:54px 0}.section-head{align-items:start;flex-direction:column}.grid{gap:10px}.tool{padding:17px;min-height:145px}.controls,.two,.community-grid{grid-template-columns:1fr}.card{padding:15px}.preview{min-height:220px}.filter-grid,.button-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
@@ -33,7 +45,10 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
    <h1>Welcome back.</h1><p>Sign in to continue to your creative workspace.</p>
    <form id="loginForm">
     <input class="auth-input" id="loginEmail" type="email" placeholder="Email address" autocomplete="email" required>
-    <input class="auth-input" id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" required>
+    <div class="auth-password-wrap">
+     <input class="auth-input" id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" required>
+     <button class="password-toggle" type="button" data-password-toggle="loginPassword" aria-label="Show password">◉</button>
+    </div>
     <button class="btn auth-submit" id="loginButton" type="submit">LOG IN</button>
    </form>
    <button class="auth-link" id="forgotPassword" type="button">Forgot password?</button>
@@ -44,8 +59,14 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
    <form id="createForm">
     <input class="auth-input" id="createName" type="text" placeholder="Full name" autocomplete="name" maxlength="60" required>
     <input class="auth-input" id="createEmail" type="email" placeholder="Email address" autocomplete="email" required>
-    <input class="auth-input" id="createPassword" type="password" placeholder="Create password (at least 6 characters)" autocomplete="new-password" minlength="6" required>
-    <input class="auth-input" id="confirmPassword" type="password" placeholder="Confirm password" autocomplete="new-password" minlength="6" required>
+    <div class="auth-password-wrap">
+     <input class="auth-input" id="createPassword" type="password" placeholder="Create password (at least 6 characters)" autocomplete="new-password" minlength="6" required>
+     <button class="password-toggle" type="button" data-password-toggle="createPassword" aria-label="Show password">◉</button>
+    </div>
+    <div class="auth-password-wrap">
+     <input class="auth-input" id="confirmPassword" type="password" placeholder="Confirm password" autocomplete="new-password" minlength="6" required>
+     <button class="password-toggle" type="button" data-password-toggle="confirmPassword" aria-label="Show password">◉</button>
+    </div>
     <button class="btn auth-submit" id="createButton" type="submit">CREATE ACCOUNT</button>
    </form>
    <p>Already have an account? <button class="auth-link" id="showLogin" type="button">Log in</button></p>
@@ -131,12 +152,26 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
 </section>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> AIVEX — CREATIVE STUDIO</span><span>Designed & built by Yafizwani · <a href="https://instagram.com/ayooooafterhrs" target="_blank" rel="noopener noreferrer">@ayooooafterhrs</a></span></div></footer>
+
 <script>
 "use strict";
 (()=>{
 const $=id=>document.getElementById(id);
 const API="https://aivex-api-57uc.onrender.com";
 $("year").textContent=new Date().getFullYear();
+
+/* Password visibility controls */
+document.querySelectorAll("[data-password-toggle]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const input=$(button.dataset.passwordToggle);
+  if(!input)return;
+  const showing=input.type==="password";
+  input.type=showing?"text":"password";
+  button.textContent=showing?"◎":"◉";
+  button.setAttribute("aria-label",showing?"Hide password":"Show password");
+ });
+});
+
 const setStatus=(id,msg)=>{const el=$(id);if(el)el.textContent=msg};
 
 /* Welcome audio */
@@ -533,7 +568,6 @@ window.addEventListener("aivex:user-changed",e=>
 loadCommunity("guest");
 })();
 </script>
-
 <!-- FIREBASE EMAIL/PASSWORD AUTHENTICATION -->
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
@@ -580,22 +614,23 @@ const createPanel=$("createPanel");
 const welcomeMessage=$("welcomeMessage");
 const accountMessage=$("accountMessage");
 
-function message(text){
+function message(text,type=""){
  welcomeMessage.textContent=text;
+ welcomeMessage.className="auth-message"+(type?" "+type:"");
 }
 
 function friendly(error){
  const map={
- "auth/invalid-email":"Please enter a valid email address.",
- "auth/user-not-found":"No account found with this email.",
- "auth/wrong-password":"Incorrect email or password.",
- "auth/invalid-credential":"Incorrect email or password.",
- "auth/email-already-in-use":"This email is already registered. Please log in.",
- "auth/weak-password":"Please choose a stronger password.",
- "auth/too-many-requests":"Too many attempts. Please try again later.",
- "auth/network-request-failed":"Network error. Check your internet connection.",
- "auth/operation-not-allowed":"Email/Password sign-in is not enabled in Firebase.",
- "auth/requires-recent-login":"Please log in again before repeating this action."
+  "auth/invalid-email":"Please enter a valid email address.",
+  "auth/user-not-found":"Unable to sign in with these details. Check your email and password.",
+  "auth/wrong-password":"Unable to sign in with these details. Check your email and password.",
+  "auth/invalid-credential":"Incorrect email or password.",
+  "auth/email-already-in-use":"This email is already registered. Please log in.",
+  "auth/weak-password":"Please choose a stronger password.",
+  "auth/too-many-requests":"Too many attempts. Please try again later.",
+  "auth/network-request-failed":"Network error. Check your internet connection.",
+  "auth/operation-not-allowed":"Email/Password sign-in is not enabled in Firebase.",
+  "auth/requires-recent-login":"Please log in again before repeating this action."
  };
  return map[error.code]||"Something went wrong. Please try again.";
 }
@@ -626,6 +661,7 @@ async function saveProfile(user){
  },{merge:true});
 }
 
+/* CREATE ACCOUNT */
 $("createForm").addEventListener("submit",async e=>{
  e.preventDefault();
 
@@ -635,30 +671,62 @@ $("createForm").addEventListener("submit",async e=>{
  const confirm=$("confirmPassword").value;
  const button=$("createButton");
 
- if(!name)return message("Please enter your name.");
- if(password.length<6)return message("Password must contain at least 6 characters.");
- if(password!==confirm)return message("Passwords do not match.");
+ if(!name)return message("Please enter your name.","error");
+ if(password.length<6)return message("Password must contain at least 6 characters.","error");
+ if(password!==confirm)return message("Passwords do not match.","error");
 
  button.disabled=true;
  button.textContent="CREATING ACCOUNT...";
- message("Creating your AIVEX account...");
+ message("Creating your AIVEX account...","loading");
+
+ let createdUser=null;
 
  try{
   await setPersistence(auth,browserLocalPersistence);
-  const result=await createUserWithEmailAndPassword(auth,email,password);
-  await updateProfile(result.user,{displayName:name});
-  await saveProfile(result.user);
+
+  const result=await createUserWithEmailAndPassword(
+   auth,email,password
+  );
+
+  createdUser=result.user;
+
+  await updateProfile(createdUser,{
+   displayName:name
+  });
+
+  try{
+   await saveProfile(createdUser);
+  }catch(profileError){
+   console.error("AIVEX profile save:",profileError);
+   message(
+    "Your account was created, but profile sync failed. Check your connection.",
+    "error"
+   );
+   return;
+  }
+
   $("createForm").reset();
-  message("Account created successfully.");
+  message("Account created successfully.","success");
+
  }catch(error){
   console.error("AIVEX registration:",error);
-  message(friendly(error));
+
+  if(createdUser){
+   message(
+    "Your account exists, but some profile details could not be saved. Please log in.",
+    "error"
+   );
+  }else{
+   message(friendly(error),"error");
+  }
+
  }finally{
   button.disabled=false;
   button.textContent="CREATE ACCOUNT";
  }
 });
 
+/* LOG IN */
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
 
@@ -668,39 +736,62 @@ $("loginForm").addEventListener("submit",async e=>{
 
  button.disabled=true;
  button.textContent="SIGNING IN...";
- message("Signing in to AIVEX...");
+ message("Signing in to AIVEX...","loading");
 
  try{
   await setPersistence(auth,browserLocalPersistence);
-  await signInWithEmailAndPassword(auth,email,password);
-  message("Login successful.");
+
+  await signInWithEmailAndPassword(
+   auth,email,password
+  );
+
+  message("Login successful.","success");
+
  }catch(error){
   console.error("AIVEX login:",error);
-  message(friendly(error));
+  message(friendly(error),"error");
+
  }finally{
   button.disabled=false;
   button.textContent="LOG IN";
  }
 });
 
+/* FORGOT PASSWORD */
 $("forgotPassword").addEventListener("click",async()=>{
  const email=$("loginEmail").value.trim();
+ const button=$("forgotPassword");
 
  if(!email){
-  message("Enter your email address first.");
+  message("Enter your email address first.","error");
   $("loginEmail").focus();
   return;
  }
 
+ button.disabled=true;
+ button.textContent="SENDING...";
+
+ message("Sending password reset email...","loading");
+
  try{
   await sendPasswordResetEmail(auth,email);
-  message("Password reset email sent. Check your inbox.");
+
+  message(
+   "If an account is registered with this address, a password reset email will be sent. Check your inbox and spam folder.",
+   "success"
+  );
+
  }catch(error){
   console.error("Password reset:",error);
-  message(friendly(error));
+  message(friendly(error),"error");
+
+ }finally{
+  button.disabled=false;
+  button.textContent="Forgot password?";
  }
 });
 
+/* SHOW SIGNED-IN APP */
 function showApp(user){
  gate.style.display="none";
  settings.classList.remove("hide");
@@ -719,6 +810,7 @@ function showApp(user){
  }
 }
 
+/* SHOW LOGIN SCREEN */
 function showWelcome(){
  gate.style.display="flex";
  settings.classList.add("hide");
@@ -726,6 +818,7 @@ function showWelcome(){
  showLogin();
 }
 
+/* ACCOUNT SETTINGS */
 settings.addEventListener("click",()=>{
  accountModal.style.display="flex";
 });
@@ -740,43 +833,58 @@ accountModal.addEventListener("click",e=>{
  }
 });
 
+/* LOG OUT */
 $("logoutBtn").addEventListener("click",async()=>{
- const b=$("logoutBtn");
- b.disabled=true;
+ const button=$("logoutBtn");
+
+ button.disabled=true;
+ button.textContent="SIGNING OUT...";
  accountMessage.textContent="Signing out...";
 
  try{
   await signOut(auth);
-  accountMessage.textContent="Signed out.";
+  accountMessage.textContent="Signed out successfully.";
+
  }catch(error){
   console.error("AIVEX logout:",error);
   accountMessage.textContent=friendly(error);
+
  }finally{
-  b.disabled=false;
+  button.disabled=false;
+  button.textContent="LOG OUT";
  }
 });
 
+/* AUTH SESSION CHECK */
 onAuthStateChanged(auth,async user=>{
  if(!user){
   showWelcome();
+
   window.dispatchEvent(
-   new CustomEvent("aivex:user-changed",{detail:{uid:null}})
+   new CustomEvent("aivex:user-changed",{
+    detail:{uid:null}
+   })
   );
+
   return;
  }
 
  showApp(user);
 
  window.dispatchEvent(
-  new CustomEvent("aivex:user-changed",{detail:{uid:user.uid}})
+  new CustomEvent("aivex:user-changed",{
+   detail:{uid:user.uid}
+  })
  );
 
  try{
   await saveProfile(user);
   console.log("AIVEX profile synced:",user.uid);
+
  }catch(error){
   console.error("Firestore profile sync:",error);
-  accountMessage.textContent="Profile sync failed. Check Firestore rules and connection.";
+  accountMessage.textContent=
+   "Profile sync failed. Check Firestore rules and connection.";
  }
 });
 </script>
@@ -790,5 +898,6 @@ if("serviceWorker" in navigator){
  });
 }
 </script>
+
 </body>
 </html>
