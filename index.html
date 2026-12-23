@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,7 +57,7 @@ a{color:inherit;text-decoration:none}
 .editor-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
 .editor-left,.editor-right{min-width:0}
 .preview{min-height:290px;background:#091010;border:1px dashed #39504c;border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:15px}
-.preview img{display:none;max-width:100%;max-height:480px;object-fit:contain}
+.preview canvas{display:none;max-width:100%;max-height:480px;width:auto;height:auto;object-fit:contain;border-radius:8px}
 .placeholder{text-align:center;color:var(--muted);font-size:13px}
 .upload{display:inline-block;margin-top:12px}
 .upload input{display:none}
@@ -103,6 +104,13 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .auth-message{font-size:12px;color:var(--teal);min-height:20px}
 .hide{display:none!important}
 
+/* AIVEX CAMERA FILTER GALLERY */
+.filter-grid.camera-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.filter-card{min-width:0;padding:6px;background:#101b1b;border:1px solid #293c39;border-radius:11px;color:var(--white);text-align:left;overflow:hidden;transition:.2s}
+.filter-card:hover,.filter-card.active{border-color:var(--teal);background:#16302c}
+.filter-card canvas{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:7px;background:#0a1212}
+.filter-card span{display:block;padding:7px 2px 3px;font-size:10px;font-weight:800;text-align:center}
+.filter-hint{font-size:11px;color:var(--muted);margin:8px 0 0}
 @media(max-width:850px){
 .grid{grid-template-columns:repeat(2,1fr)}
 .editor-layout,.about{grid-template-columns:1fr}
@@ -127,6 +135,7 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .card{padding:15px}
 .preview{min-height:220px}
 .filter-grid,.button-grid{grid-template-columns:repeat(2,1fr)}
+.filter-grid.camera-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -155,7 +164,6 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div class="logo">AI<span>VEX</span></div>
 <h2 id="authTitle">Welcome to AIVEX</h2>
 <p class="muted" id="authSubtitle">Login to your creative space.</p>
-
 <div id="authForm">
 <div class="tabs">
 <button class="btn" id="loginTab">LOGIN</button>
@@ -166,7 +174,6 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <button class="btn" id="authSubmit" style="width:100%;margin-top:10px">LOGIN</button>
 <button class="btn dark" id="googleLogin" style="width:100%;margin-top:9px">Continue with Google</button>
 </div>
-
 <div id="connectedPanel" class="hide">
 <p>You are connected to AIVEX.</p>
 <p id="connectedEmail" class="muted"></p>
@@ -183,12 +190,10 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div class="eyebrow">THE CREATIVE SPACE · PHOTO & VIDEO</div>
 <h1>Create.<br>Imagine.<br><span>Elevate.</span></h1>
 <p>AIVEX is a creative studio built for visual ideas. Edit photos, explore effects, enhance images and discover new ways to create with photo and video tools — all in one place.</p>
-
 <div class="hero-buttons">
 <a class="btn" href="#tools">EXPLORE TOOLS ↗</a>
 <a class="btn outline" href="#about">DISCOVER AIVEX</a>
 </div>
-
 <div class="founder">
 <img src="./file_0000000034c482119206840f03667ec4.png" alt="Yafizwani" class="founder-photo">
 <small>FOUNDER & WEBSITE OWNER</small>
@@ -200,14 +205,7 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </section>
 
 <section class="section wrap" id="tools">
-<div class="section-head">
-<div>
-<div class="eyebrow">EXPLORE AIVEX</div>
-<h2>Creative Tools</h2>
-</div>
-<p>Everything starts with an idea.</p>
-</div>
-
+<div class="section-head"><div><div class="eyebrow">EXPLORE AIVEX</div><h2>Creative Tools</h2></div><p>Everything starts with an idea.</p></div>
 <div class="grid">
 <a class="tool" href="#editor"><span class="ico">✦</span><b>Free Photo Editor</b><small>Adjust, transform and export your photos.</small></a>
 <a class="tool" href="#image-enhancer"><span class="ico">⬡</span><b>AI Image Enhancer</b><small>Improve image size and clarity.</small></a>
@@ -222,10 +220,7 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section class="section wrap" id="editor">
 <div class="section-head">
-<div>
-<div class="eyebrow">YOUR WORKSPACE</div>
-<h2>Free Photo Editor</h2>
-</div>
+<div><div class="eyebrow">YOUR WORKSPACE</div><h2>Free Photo Editor</h2></div>
 <p>Upload · Customize · Download</p>
 </div>
 
@@ -235,11 +230,10 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div class="editor-left">
 <div class="preview">
 <div id="placeholder" class="placeholder">
-✧<br><br>
-Your photo preview appears here.<br>
+✧<br><br>Your photo preview appears here.<br>
 <label class="btn upload">UPLOAD PHOTO<input type="file" id="file" accept="image/*"></label>
 </div>
-<img id="preview" alt="Edited photo preview">
+<canvas id="editorCanvas"></canvas>
 </div>
 
 <div class="row">
@@ -248,64 +242,35 @@ Your photo preview appears here.<br>
 </div>
 
 <h3 style="margin-top:24px">01 — FILTERS</h3>
+<p class="filter-hint">Choose a camera look. Every preview uses your uploaded photo.</p>
 
-<div class="filter-grid" id="filters">
-<button class="mini active" data-filter="none">Original</button>
-<button class="mini" data-filter="cat">Cat Film</button>
-<button class="mini" data-filter="flower">Flower Ride</button>
-<button class="mini" data-filter="ccd">CCD Camera</button>
-<button class="mini" data-filter="kodak">Kodak 200</button>
-<button class="mini" data-filter="flash">Flash Diary</button>
-<button class="mini" data-filter="cloud">Cloudy Day</button>
-<button class="mini" data-filter="bloom">Soft Bloom</button>
-<button class="mini" data-filter="pastel">Pastel Dream</button>
-<button class="mini" data-filter="night">Night Walk</button>
-<button class="mini" data-filter="memory">Old Memories</button>
-<button class="mini" data-filter="indie">Indie Film</button>
-<button class="mini" data-filter="dream">Dream Glow</button>
+<div class="filter-grid camera-grid" id="filters">
+<button class="filter-card active" data-filter="none"><canvas width="160" height="160"></canvas><span>Original</span></button>
+<button class="filter-card" data-filter="cat"><canvas width="160" height="160"></canvas><span>Cat Film</span></button>
+<button class="filter-card" data-filter="flower"><canvas width="160" height="160"></canvas><span>Flower Ride</span></button>
+<button class="filter-card" data-filter="ccd"><canvas width="160" height="160"></canvas><span>CCD Camera</span></button>
+<button class="filter-card" data-filter="kodak"><canvas width="160" height="160"></canvas><span>Kodak 200</span></button>
+<button class="filter-card" data-filter="flash"><canvas width="160" height="160"></canvas><span>Flash Diary</span></button>
+<button class="filter-card" data-filter="cloud"><canvas width="160" height="160"></canvas><span>Cloudy Day</span></button>
+<button class="filter-card" data-filter="bloom"><canvas width="160" height="160"></canvas><span>Soft Bloom</span></button>
+<button class="filter-card" data-filter="pastel"><canvas width="160" height="160"></canvas><span>Pastel Dream</span></button>
+<button class="filter-card" data-filter="night"><canvas width="160" height="160"></canvas><span>Night Walk</span></button>
+<button class="filter-card" data-filter="memory"><canvas width="160" height="160"></canvas><span>Old Memories</span></button>
+<button class="filter-card" data-filter="indie"><canvas width="160" height="160"></canvas><span>Indie Film</span></button>
+<button class="filter-card" data-filter="dream"><canvas width="160" height="160"></canvas><span>Dream Glow</span></button>
 </div>
 </div>
 
 <div class="editor-right">
 <h3 style="margin-top:0">02 — ADJUSTMENTS</h3>
-
 <div class="controls">
-<div class="control">
-<label>Brightness <span id="brightnessVal">100%</span></label>
-<input id="brightness" type="range" min="0" max="200" value="100">
+<div class="control"><label>Brightness <span id="brightnessVal">100%</span></label><input id="brightness" type="range" min="0" max="200" value="100"></div>
+<div class="control"><label>Contrast <span id="contrastVal">100%</span></label><input id="contrast" type="range" min="0" max="200" value="100"></div>
+<div class="control"><label>Saturation <span id="saturationVal">100%</span></label><input id="saturation" type="range" min="0" max="200" value="100"></div>
+<div class="control"><label>Blur <span id="blurVal">0px</span></label><input id="blur" type="range" min="0" max="10" value="0"></div>
+<div class="control"><label>Sepia <span id="sepiaVal">0%</span></label><input id="sepia" type="range" min="0" max="100" value="0"></div>
+<div class="control"><label>Preview ratio</label><select id="ratio"><option value="original">Original</option><option value="1">Square 1:1</option><option value="1.777">Landscape 16:9</option><option value=".8">Portrait 4:5</option></select></div>
 </div>
-
-<div class="control">
-<label>Contrast <span id="contrastVal">100%</span></label>
-<input id="contrast" type="range" min="0" max="200" value="100">
-</div>
-
-<div class="control">
-<label>Saturation <span id="saturationVal">100%</span></label>
-<input id="saturation" type="range" min="0" max="200" value="100">
-</div>
-
-<div class="control">
-<label>Blur <span id="blurVal">0px</span></label>
-<input id="blur" type="range" min="0" max="10" value="0">
-</div>
-
-<div class="control">
-<label>Sepia <span id="sepiaVal">0%</span></label>
-<input id="sepia" type="range" min="0" max="100" value="0">
-</div>
-
-<div class="control">
-<label>Preview ratio</label>
-<select id="ratio">
-<option value="original">Original</option>
-<option value="1">Square 1:1</option>
-<option value="1.777">Landscape 16:9</option>
-<option value=".8">Portrait 4:5</option>
-</select>
-</div>
-</div>
-
 <div class="row">
 <button class="btn dark" id="rotate">↻ ROTATE</button>
 <button class="btn dark" id="flip">⇋ FLIP</button>
@@ -318,22 +283,13 @@ Your photo preview appears here.<br>
 </section>
 
 <section class="section wrap" id="photo-effects">
-<div class="section-head">
-<div>
-<div class="eyebrow">CREATIVE STUDIO</div>
-<h2>Photo Effects</h2>
-</div>
-<p>Give your photo a different mood.</p>
-</div>
-
+<div class="section-head"><div><div class="eyebrow">CREATIVE STUDIO</div><h2>Photo Effects</h2></div><p>Give your photo a different mood.</p></div>
 <div class="card">
 <label class="btn upload">UPLOAD PHOTO<input type="file" id="effectFile" accept="image/*"></label>
-
 <div class="preview" style="margin-top:18px">
 <p id="effectPlaceholder" class="placeholder">Your effects preview will appear here.</p>
 <img id="effectPreview" alt="Photo effects preview">
 </div>
-
 <div class="filter-grid" style="margin-top:15px">
 <button class="mini" data-photo-effect="none">Original</button>
 <button class="mini" data-photo-effect="grayscale(100%)">B&W</button>
@@ -342,34 +298,17 @@ Your photo preview appears here.<br>
 <button class="mini" data-photo-effect="saturate(180%)">Vivid</button>
 <button class="mini" data-photo-effect="brightness(115%)">Bright</button>
 </div>
-
 <button class="btn" id="effectDownload" style="margin-top:15px">DOWNLOAD PHOTO</button>
 </div>
 </section>
 
 <section class="section wrap" id="image-enhancer">
-<div class="section-head">
-<div>
-<div class="eyebrow">AIVEX AI STUDIO</div>
-<h2>AI Image Enhancer</h2>
-</div>
-<p>Enhance and process your image.</p>
-</div>
-
+<div class="section-head"><div><div class="eyebrow">AIVEX AI STUDIO</div><h2>AI Image Enhancer</h2></div><p>Enhance and process your image.</p></div>
 <div class="card">
 <label class="btn upload">UPLOAD YOUR PHOTO<input type="file" id="enhancerFile" accept="image/*"></label>
-
 <div class="two" style="margin-top:20px">
-<div>
-<h3>Photo Preview</h3>
-<div class="studio-preview">
-<p id="enhancerPlaceholder" class="placeholder">Your photo will appear here.</p>
-<img id="enhancerPreview" alt="Enhanced photo preview">
-</div>
-</div>
-
-<div>
-<h3>AI Image Tools</h3>
+<div><h3>Photo Preview</h3><div class="studio-preview"><p id="enhancerPlaceholder" class="placeholder">Your photo will appear here.</p><img id="enhancerPreview" alt="Enhanced photo preview"></div></div>
+<div><h3>AI Image Tools</h3>
 <div class="button-grid">
 <button class="mini" id="enhanceImage">HD ENHANCE</button>
 <button class="mini" data-info-tool="Background Remover">REMOVE BACKGROUND</button>
@@ -377,26 +316,22 @@ Your photo preview appears here.<br>
 <button class="mini" data-info-tool="Object Remover">OBJECT REMOVER</button>
 <button class="mini" data-info-tool="Person Remover">PERSON REMOVER</button>
 </div>
-
 <h3 style="margin-top:22px">AI Prompt Editor</h3>
 <textarea class="field" id="aivexPhotoPrompt" rows="4" placeholder="Describe how you want to edit your photo..."></textarea>
 <button class="btn" id="applyPrompt">APPLY AI PROMPT</button>
 </div>
 </div>
-
 <div class="row">
 <button class="btn dark" id="showBefore">BEFORE</button>
 <button class="btn dark" id="showAfter">AFTER</button>
 <button class="btn outline" id="downloadEnhanced">DOWNLOAD PHOTO</button>
 </div>
-
 <p class="status" id="aivexPhotoStatus" aria-live="polite">Upload a photo to begin editing.</p>
 </div>
 </section>
 
 <section class="section wrap" id="text-to-image">
-<div class="eyebrow">AI CREATION</div>
-<h2 class="main-title">Text to Image</h2>
+<div class="eyebrow">AI CREATION</div><h2 class="main-title">Text to Image</h2>
 <div class="card">
 <p class="muted">Describe a visual idea and prepare your prompt for image generation.</p>
 <textarea class="field" id="textPrompt" rows="4" placeholder="A cinematic mountain landscape at sunset..."></textarea>
@@ -406,8 +341,7 @@ Your photo preview appears here.<br>
 </section>
 
 <section class="section wrap" id="image-to-video">
-<div class="eyebrow">MOTION CREATION</div>
-<h2 class="main-title">Image to Video</h2>
+<div class="eyebrow">MOTION CREATION</div><h2 class="main-title">Image to Video</h2>
 <div class="card">
 <p class="muted">Turn a still image into a moving video with an image-to-video AI model.</p>
 <label class="btn upload">SELECT IMAGE<input type="file" id="videoImageFile" accept="image/*"></label>
@@ -416,8 +350,7 @@ Your photo preview appears here.<br>
 </section>
 
 <section class="section wrap" id="video-editor">
-<div class="eyebrow">VIDEO WORKSPACE</div>
-<h2 class="main-title">AI Video Editor</h2>
+<div class="eyebrow">VIDEO WORKSPACE</div><h2 class="main-title">AI Video Editor</h2>
 <div class="card">
 <p class="muted">A creative workspace for editing, enhancing and preparing video projects.</p>
 <label class="btn upload">SELECT VIDEO<input type="file" id="videoFile" accept="video/*"></label>
@@ -427,35 +360,19 @@ Your photo preview appears here.<br>
 </section>
 
 <section class="section wrap" id="background-remover">
-<div class="eyebrow">AI IMAGE TOOLS</div>
-<h2 class="main-title">Background Remover</h2>
+<div class="eyebrow">AI IMAGE TOOLS</div><h2 class="main-title">Background Remover</h2>
 <div class="card">
 <p class="muted">Upload a photo to prepare it for background removal. A dedicated AI processing endpoint is required to remove the background.</p>
 <label class="btn upload">SELECT PHOTO<input type="file" id="bgFile" accept="image/*"></label>
-
-<div class="studio-preview" style="margin-top:16px">
-<img id="bgPreview" alt="Background remover source preview">
-<span id="bgPlaceholder" class="placeholder">Your selected photo will appear here.</span>
-</div>
-
+<div class="studio-preview" style="margin-top:16px"><img id="bgPreview" alt="Background remover source preview"><span id="bgPlaceholder" class="placeholder">Your selected photo will appear here.</span></div>
 <p class="status" id="bgStatus">AI background removal service is not connected yet.</p>
 </div>
 </section>
 
 <section class="section wrap" id="about">
-<div class="section-head">
-<div>
-<div class="eyebrow">THE IDEA BEHIND AIVEX</div>
-<h2>More Than Editing.</h2>
-</div>
-<p>A space to turn imagination into visuals.</p>
-</div>
-
+<div class="section-head"><div><div class="eyebrow">THE IDEA BEHIND AIVEX</div><h2>More Than Editing.</h2></div><p>A space to turn imagination into visuals.</p></div>
 <div class="about">
-<div class="about-art">
-<img src="file_0000000034c482119206840f03667ec4.png" alt="Yafizwani">
-</div>
-
+<div class="about-art"><img src="./file_0000000034c482119206840f03667ec4.png" alt="Yafizwani"></div>
 <div class="about-copy">
 <div class="eyebrow">A NOTE FROM THE FOUNDER</div>
 <h2 class="main-title">Hi, I'm Yafizwani.</h2>
@@ -467,13 +384,7 @@ Your photo preview appears here.<br>
 </section>
 
 <section class="section wrap">
-<div class="section-head">
-<div>
-<div class="eyebrow">WHY AIVEX</div>
-<h2>Made for Visual Ideas</h2>
-</div>
-</div>
-
+<div class="section-head"><div><div class="eyebrow">WHY AIVEX</div><h2>Made for Visual Ideas</h2></div></div>
 <div class="feature-list">
 <div class="feature"><div class="ico">✦</div><h3>One Creative Space</h3><p>Photo and video ideas brought together in one studio.</p></div>
 <div class="feature"><div class="ico">◈</div><h3>Explore & Experiment</h3><p>Try different edits, styles and visual directions.</p></div>
@@ -482,55 +393,30 @@ Your photo preview appears here.<br>
 </section>
 
 <section class="section wrap" id="community">
-<div class="section-head">
-<div>
-<div class="eyebrow">AIVEX COMMUNITY</div>
-<h2>Give Feedback. Share Ideas.</h2>
-</div>
-<p>Your feedback helps shape the studio.</p>
-</div>
-
+<div class="section-head"><div><div class="eyebrow">AIVEX COMMUNITY</div><h2>Give Feedback. Share Ideas.</h2></div><p>Your feedback helps shape the studio.</p></div>
 <div class="community-grid">
 <div class="community-card">
-<h3>Give Stars</h3>
-<p>Rate your AIVEX experience.</p>
+<h3>Give Stars</h3><p>Rate your AIVEX experience.</p>
 <div class="stars" id="starPicker" aria-label="Choose a star rating">
-<button class="star" data-star="1" aria-label="1 star">★</button>
-<button class="star" data-star="2" aria-label="2 stars">★</button>
-<button class="star" data-star="3" aria-label="3 stars">★</button>
-<button class="star" data-star="4" aria-label="4 stars">★</button>
-<button class="star" data-star="5" aria-label="5 stars">★</button>
+<button class="star" data-star="1" aria-label="1 star">★</button><button class="star" data-star="2" aria-label="2 stars">★</button><button class="star" data-star="3" aria-label="3 stars">★</button><button class="star" data-star="4" aria-label="4 stars">★</button><button class="star" data-star="5" aria-label="5 stars">★</button>
 </div>
-<button class="btn" id="submitStars">SUBMIT RATING</button>
-<p id="starStatus" class="status">Select a rating.</p>
+<button class="btn" id="submitStars">SUBMIT RATING</button><p id="starStatus" class="status">Select a rating.</p>
 </div>
-
 <div class="community-card">
-<h3>Write a Review</h3>
-<p>Tell us what you think about AIVEX.</p>
+<h3>Write a Review</h3><p>Tell us what you think about AIVEX.</p>
 <textarea class="field" id="reviewInput" rows="3" maxlength="500" placeholder="Write your review..."></textarea>
 <button class="btn" id="sendReview">POST REVIEW</button>
 </div>
-
 <div class="community-card">
-<h3>Comment</h3>
-<p>Leave a message for the community.</p>
+<h3>Comment</h3><p>Leave a message for the community.</p>
 <textarea class="field" id="commentInput" rows="3" maxlength="300" placeholder="Write a comment..."></textarea>
 <button class="btn" id="sendComment">POST COMMENT</button>
 </div>
 </div>
-
 <div class="two" style="margin-top:16px">
-<div class="card">
-<h3>Community Reviews</h3>
-<div id="reviews"><p class="muted">No reviews yet.</p></div>
+<div class="card"><h3>Community Reviews</h3><div id="reviews"><p class="muted">No reviews yet.</p></div></div>
+<div class="card"><h3>Recent Comments</h3><div id="comments"><p class="muted">No comments yet.</p></div></div>
 </div>
-<div class="card">
-<h3>Recent Comments</h3>
-<div id="comments"><p class="muted">No comments yet.</p></div>
-</div>
-</div>
-
 <p class="status">Community posts are currently saved in this browser only. Shared community and owner email notifications require a secure backend connection.</p>
 </section>
 
@@ -549,7 +435,6 @@ Your photo preview appears here.<br>
 
 const API="https://aivex-api-57uc.onrender.com";
 const $=id=>document.getElementById(id);
-
 $("year").textContent=new Date().getFullYear();
 
 function status(id,msg){
@@ -569,27 +454,13 @@ r.onerror=()=>bad("Could not read this file.");
 r.readAsDataURL(file);
 }
 
-/* PHOTO EDITOR */
+/* AIVEX CAMERA PHOTO EDITOR */
 
-const img=$("preview");
+const editorCanvas=$("editorCanvas");
+const editorCtx=editorCanvas.getContext("2d");
 const placeholder=$("placeholder");
 
-const presets={
-none:"",
-cat:"brightness(103%) contrast(96%) saturate(92%) sepia(5%)",
-flower:"brightness(108%) contrast(94%) saturate(112%) sepia(8%)",
-ccd:"contrast(108%) saturate(112%) brightness(102%)",
-kodak:"sepia(12%) saturate(115%) contrast(104%) brightness(102%)",
-flash:"brightness(110%) contrast(112%) saturate(105%)",
-cloud:"brightness(106%) contrast(90%) saturate(85%)",
-bloom:"brightness(110%) contrast(92%) saturate(108%)",
-pastel:"brightness(108%) contrast(88%) saturate(82%)",
-night:"brightness(92%) contrast(112%) saturate(90%)",
-memory:"sepia(16%) contrast(96%) saturate(92%)",
-indie:"sepia(9%) contrast(105%) saturate(108%)",
-dream:"brightness(106%) contrast(91%) saturate(105%)"
-};
-
+let originalPhoto=null;
 let chosen="none";
 let rotation=0;
 let flipped=false;
@@ -602,15 +473,237 @@ blur:0,
 sepia:0
 };
 
-function filter(){
-return `${presets[chosen]||""} brightness(${vals.brightness}%) contrast(${vals.contrast}%) saturate(${vals.saturation}%) blur(${vals.blur}px) sepia(${vals.sepia}%)`;
+const cameraLooks={
+none:{},
+cat:{warmth:10,grain:13,fade:.05,vignette:.22,contrast:1.04},
+flower:{warmth:13,saturation:1.16,softness:.08,brightness:1.04},
+ccd:{saturation:1.23,contrast:1.16,grain:8,vignette:.13,brightness:1.02},
+kodak:{warmth:17,saturation:1.13,grain:10,fade:.04,contrast:1.06},
+flash:{brightness:1.14,contrast:1.17,warmth:9,grain:7,flash:true},
+cloud:{brightness:1.08,contrast:.90,saturation:.86,fade:.12},
+bloom:{brightness:1.07,softness:.20,saturation:1.08},
+pastel:{brightness:1.09,contrast:.83,saturation:.81,fade:.16},
+night:{brightness:.78,contrast:1.18,saturation:.91,cool:15,vignette:.28,grain:5},
+memory:{warmth:23,saturation:.79,grain:15,fade:.16,vignette:.25},
+indie:{warmth:7,contrast:1.12,saturation:.91,fade:.12,grain:9,vignette:.12},
+dream:{brightness:1.08,softness:.20,saturation:1.12,warmth:7,glow:true}
+};
+
+function clamp(v){
+return Math.max(0,Math.min(255,v));
 }
 
-function update(){
-if(!img.naturalWidth)return;
+function seededRandom(seed){
+return function(){
+seed=(seed*1664525+1013904223)>>>0;
+return seed/4294967296;
+};
+}
 
-img.style.filter=filter();
-img.style.transform=`rotate(${rotation}deg) scaleX(${flipped?-1:1})`;
+function drawBase(ctx,w,h,cover){
+const iw=originalPhoto.naturalWidth;
+const ih=originalPhoto.naturalHeight;
+const scale=cover?Math.max(w/iw,h/ih):Math.min(w/iw,h/ih);
+const dw=iw*scale;
+const dh=ih*scale;
+ctx.drawImage(originalPhoto,(w-dw)/2,(h-dh)/2,dw,dh);
+}
+
+function applyCameraEffect(canvas,key,thumbnail=false,includeAdjustments=true){
+if(!originalPhoto)return;
+
+const w=thumbnail?160:originalPhoto.naturalWidth;
+const h=thumbnail?160:originalPhoto.naturalHeight;
+canvas.width=w;
+canvas.height=h;
+
+const ctx=canvas.getContext("2d");
+ctx.clearRect(0,0,w,h);
+drawBase(ctx,w,h,thumbnail);
+
+const look=cameraLooks[key]||{};
+const image=ctx.getImageData(0,0,w,h);
+const pixels=image.data;
+
+const random=seededRandom(
+key.split("").reduce((a,c)=>a+c.charCodeAt(0),0)+123
+);
+
+const brightness=(look.brightness||1)*(includeAdjustments?vals.brightness/100:1);
+const contrast=(look.contrast||1)*(includeAdjustments?vals.contrast/100:1);
+const saturation=(look.saturation||1)*(includeAdjustments?vals.saturation/100:1);
+const grain=look.grain||0;
+const warmth=look.warmth||0;
+const cool=look.cool||0;
+const fade=look.fade||0;
+const softness=look.softness||0;
+const vignette=look.vignette||0;
+const blur=includeAdjustments?vals.blur:0;
+const sepia=includeAdjustments?vals.sepia/100:0;
+
+for(let y=0;y<h;y++){
+for(let x=0;x<w;x++){
+const i=(y*w+x)*4;
+
+let r=pixels[i];
+let g=pixels[i+1];
+let b=pixels[i+2];
+
+const gray=.299*r+.587*g+.114*b;
+
+r=gray+(r-gray)*saturation;
+g=gray+(g-gray)*saturation;
+b=gray+(b-gray)*saturation;
+
+r=(r-128)*contrast+128;
+g=(g-128)*contrast+128;
+b=(b-128)*contrast+128;
+
+r*=brightness;
+g*=brightness;
+b*=brightness;
+
+r+=warmth;
+b-=warmth;
+b+=cool;
+
+if(fade){
+r=r*(1-fade)+225*fade;
+g=g*(1-fade)+218*fade;
+b=b*(1-fade)+205*fade;
+}
+
+if(softness){
+r=r*(1-softness)+235*softness;
+g=g*(1-softness)+235*softness;
+b=b*(1-softness)+235*softness;
+}
+
+const nx=(x-w/2)/(w/2);
+const ny=(y-h/2)/(h/2);
+const distance=nx*nx+ny*ny;
+
+if(vignette){
+const shade=Math.max(.55,1-distance*vignette);
+r*=shade;
+g*=shade;
+b*=shade;
+}
+
+if(grain){
+const noise=(random()-.5)*grain;
+r+=noise;
+g+=noise;
+b+=noise;
+}
+
+if(sepia){
+const sr=.393*r+.769*g+.189*b;
+const sg=.349*r+.686*g+.168*b;
+const sb=.272*r+.534*g+.131*b;
+r=r*(1-sepia)+sr*sepia;
+g=g*(1-sepia)+sg*sepia;
+b=b*(1-sepia)+sb*sepia;
+}
+
+pixels[i]=clamp(r);
+pixels[i+1]=clamp(g);
+pixels[i+2]=clamp(b);
+}
+}
+
+ctx.putImageData(image,0,0);
+
+/* Flash lighting */
+if(look.flash){
+const glow=ctx.createRadialGradient(w*.5,h*.4,0,w*.5,h*.4,w*.8);
+glow.addColorStop(0,"rgba(255,245,220,.23)");
+glow.addColorStop(.5,"rgba(255,235,205,.08)");
+glow.addColorStop(1,"rgba(255,245,220,0)");
+ctx.fillStyle=glow;
+ctx.fillRect(0,0,w,h);
+}
+
+/* Bloom and dream glow */
+if(look.glow||look.softness){
+const copy=document.createElement("canvas");
+copy.width=w;
+copy.height=h;
+copy.getContext("2d").drawImage(canvas,0,0);
+ctx.save();
+ctx.globalAlpha=look.glow?.22:.13;
+ctx.filter="blur(9px)";
+ctx.drawImage(copy,0,0);
+ctx.restore();
+}
+
+/* Film color wash */
+if(key==="memory"||key==="cat"){
+ctx.fillStyle="rgba(180,120,65,.055)";
+ctx.fillRect(0,0,w,h);
+}
+
+/* CCD digital scan texture */
+if(key==="ccd"){
+ctx.fillStyle="rgba(15,25,35,.025)";
+for(let y=0;y<h;y+=3){
+ctx.fillRect(0,y,w,1);
+}
+}
+
+/* Blur adjustment */
+if(blur>0){
+const copy=document.createElement("canvas");
+copy.width=w;
+copy.height=h;
+copy.getContext("2d").drawImage(canvas,0,0);
+ctx.clearRect(0,0,w,h);
+ctx.filter="blur("+blur+"px)";
+ctx.drawImage(copy,0,0);
+ctx.filter="none";
+}
+}
+
+function renderMain(){
+if(!originalPhoto)return;
+
+const temp=document.createElement("canvas");
+applyCameraEffect(temp,chosen,false,true);
+
+const w=temp.width;
+const h=temp.height;
+const side=rotation%180!==0;
+
+editorCanvas.width=side?h:w;
+editorCanvas.height=side?w:h;
+
+const ctx=editorCanvas.getContext("2d");
+ctx.clearRect(0,0,editorCanvas.width,editorCanvas.height);
+ctx.translate(editorCanvas.width/2,editorCanvas.height/2);
+ctx.rotate(rotation*Math.PI/180);
+ctx.scale(flipped?-1:1,1);
+ctx.drawImage(temp,-w/2,-h/2);
+
+editorCanvas.style.display="block";
+placeholder.style.display="none";
+}
+
+function updateFilterCards(){
+document.querySelectorAll("#filters [data-filter]").forEach(button=>{
+const key=button.dataset.filter;
+const thumb=button.querySelector("canvas");
+
+if(originalPhoto){
+applyCameraEffect(thumb,key,true,false);
+}
+
+button.classList.toggle("active",key===chosen);
+});
+}
+
+function updateEditor(){
+renderMain();
+updateFilterCards();
 }
 
 function reset(){
@@ -624,27 +717,20 @@ $(k).value=vals[k];
 $(k+"Val").textContent=vals[k]+(k==="blur"?"px":"%");
 });
 
-document.querySelectorAll("#filters [data-filter]").forEach(b=>{
-b.classList.toggle("active",b.dataset.filter==="none");
-});
-
 $("ratio").value="original";
-img.style.aspectRatio="auto";
-update();
+editorCanvas.style.aspectRatio="auto";
+updateEditor();
 }
 
 function loadEditor(file){
 readImage(file,data=>{
-img.onload=()=>{
-img.style.display="block";
-placeholder.style.display="none";
+const photo=new Image();
+photo.onload=()=>{
+originalPhoto=photo;
 reset();
-img.onload=null;
 };
-img.onerror=()=>{
-alert("Could not open this image.");
-};
-img.src=data;
+photo.onerror=()=>alert("Could not open this image.");
+photo.src=data;
 },alert);
 }
 
@@ -655,65 +741,44 @@ Object.keys(vals).forEach(k=>{
 $(k).oninput=e=>{
 vals[k]=Number(e.target.value);
 $(k+"Val").textContent=e.target.value+(k==="blur"?"px":"%");
-update();
+updateEditor();
 };
 });
 
-document.querySelectorAll("#filters [data-filter]").forEach(b=>{
-b.onclick=()=>{
-chosen=b.dataset.filter;
-
-document.querySelectorAll("#filters [data-filter]").forEach(x=>{
-x.classList.toggle("active",x===b);
-});
-
-update();
+document.querySelectorAll("#filters [data-filter]").forEach(button=>{
+button.onclick=()=>{
+chosen=button.dataset.filter;
+updateEditor();
 };
 });
 
 $("rotate").onclick=()=>{
 rotation=(rotation+90)%360;
-update();
+renderMain();
 };
 
 $("flip").onclick=()=>{
 flipped=!flipped;
-update();
+renderMain();
 };
 
 $("reset").onclick=reset;
 
 $("ratio").onchange=e=>{
-img.style.aspectRatio=e.target.value==="original"?"auto":e.target.value;
+editorCanvas.style.aspectRatio=e.target.value==="original"?"auto":e.target.value;
 };
 
-/* PHOTO EDITOR DOWNLOAD */
-
 $("download").onclick=()=>{
-if(!img.naturalWidth){
+if(!originalPhoto){
 alert("Upload a photo first.");
 return;
 }
 
-const w=img.naturalWidth;
-const h=img.naturalHeight;
-const side=rotation%180!==0;
-const c=document.createElement("canvas");
-
-c.width=side?h:w;
-c.height=side?w:h;
-
-const x=c.getContext("2d");
-
-x.translate(c.width/2,c.height/2);
-x.rotate(rotation*Math.PI/180);
-x.scale(flipped?-1:1,1);
-x.filter=filter();
-x.drawImage(img,-w/2,-h/2,w,h);
+renderMain();
 
 const a=document.createElement("a");
-a.download="aivex-edited-photo.png";
-a.href=c.toDataURL("image/png");
+a.download="AIVEX-"+chosen+"-edited.png";
+a.href=editorCanvas.toDataURL("image/png");
 a.click();
 };
 
@@ -750,15 +815,12 @@ if(!effectData){
 alert("Upload a photo first.");
 return;
 }
-
 const c=document.createElement("canvas");
 c.width=ep.naturalWidth;
 c.height=ep.naturalHeight;
-
 const x=c.getContext("2d");
 x.filter=ep.style.filter||"none";
 x.drawImage(ep,0,0);
-
 const a=document.createElement("a");
 a.download="aivex-photo-effects.png";
 a.href=c.toDataURL("image/png");
@@ -792,19 +854,12 @@ method:"POST",
 headers:{"Content-Type":"application/json"},
 body:JSON.stringify(payload)
 });
-
 let j;
-
-try{
-j=await r.json();
-}catch{
-throw Error("The server returned an invalid response.");
-}
-
+try{j=await r.json();}
+catch{throw Error("The server returned an invalid response.");}
 if(!r.ok||!j.success||!j.image){
 throw Error(j.message||"Image processing failed.");
 }
-
 return j.image;
 }
 
@@ -813,26 +868,19 @@ if(!originalImage){
 status("aivexPhotoStatus","Upload a photo first.");
 return;
 }
-
 const b=$("enhanceImage");
 b.disabled=true;
 b.textContent="PROCESSING...";
 status("aivexPhotoStatus","Enhancing your photo...");
-
 try{
 processedImage=await postImage("/api/resize-photo",{
-image:originalImage,
-width:1200,
-height:1200
+image:originalImage,width:1200,height:1200
 });
-
 enhancerPreview.src=processedImage;
 status("aivexPhotoStatus","Enhancement complete. Download your photo.");
-
 }catch(e){
 console.error(e);
 status("aivexPhotoStatus","Enhancement failed: "+e.message);
-
 }finally{
 b.disabled=false;
 b.textContent="HD ENHANCE";
@@ -842,34 +890,24 @@ b.textContent="HD ENHANCE";
 $("applyPrompt").onclick=async()=>{
 const p=$("aivexPhotoPrompt").value.trim();
 const b=$("applyPrompt");
-
 if(!originalImage){
 status("aivexPhotoStatus","Upload a photo first.");
 return;
 }
-
 if(!p){
 status("aivexPhotoStatus","Describe the edit you want.");
 return;
 }
-
 b.disabled=true;
 b.textContent="AI EDITING...";
 status("aivexPhotoStatus","AI is processing your edit...");
-
 try{
-processedImage=await postImage("/api/edit-photo",{
-image:originalImage,
-prompt:p
-});
-
+processedImage=await postImage("/api/edit-photo",{image:originalImage,prompt:p});
 enhancerPreview.src=processedImage;
 status("aivexPhotoStatus","AI editing complete.");
-
 }catch(e){
 console.error(e);
 status("aivexPhotoStatus","AI editing failed: "+e.message);
-
 }finally{
 b.disabled=false;
 b.textContent="APPLY AI PROMPT";
@@ -881,7 +919,6 @@ if(!originalImage){
 status("aivexPhotoStatus","Upload a photo first.");
 return;
 }
-
 enhancerPreview.src=originalImage;
 status("aivexPhotoStatus","Showing original photo.");
 };
@@ -891,19 +928,16 @@ if(!originalImage){
 status("aivexPhotoStatus","Upload a photo first.");
 return;
 }
-
 enhancerPreview.src=processedImage||originalImage;
 status("aivexPhotoStatus",processedImage?"Showing processed photo.":"No processed version yet.");
 };
 
 $("downloadEnhanced").onclick=()=>{
 const d=processedImage||originalImage;
-
 if(!d){
 status("aivexPhotoStatus","Upload a photo first.");
 return;
 }
-
 const a=document.createElement("a");
 a.href=d;
 a.download=processedImage?"aivex-enhanced-photo.jpg":"aivex-original-photo.jpg";
@@ -919,23 +953,18 @@ status("aivexPhotoStatus",b.dataset.infoTool+" needs its own AI processing servi
 /* TEXT TO IMAGE */
 
 $("textPromptButton").onclick=()=>{
-status(
-"textStatus",
-$("textPrompt").value.trim()
+status("textStatus",$("textPrompt").value.trim()
 ?"Prompt saved in this workspace. Connect an image-generation API to create the image."
-:"Enter an image description first."
-);
+:"Enter an image description first.");
 };
 
 /* IMAGE TO VIDEO */
 
 $("videoImageFile").onchange=e=>{
 const f=e.target.files[0];
-
-status(
-"imageVideoStatus",
-f?"Image selected: "+f.name+". Connect an image-to-video API to generate a video.":"Choose an image."
-);
+status("imageVideoStatus",f
+?"Image selected: "+f.name+". Connect an image-to-video API to generate a video."
+:"Choose an image.");
 };
 
 /* VIDEO EDITOR */
@@ -943,11 +972,9 @@ f?"Image selected: "+f.name+". Connect an image-to-video API to generate a video
 $("videoFile").onchange=e=>{
 const f=e.target.files[0];
 if(!f)return;
-
 const v=$("videoPreview");
 v.src=URL.createObjectURL(f);
 v.classList.remove("hide");
-
 status("videoStatus","Video loaded for browser preview. AI editing/export service is not connected yet.");
 };
 
@@ -956,14 +983,11 @@ status("videoStatus","Video loaded for browser preview. AI editing/export servic
 $("bgFile").onchange=e=>{
 readImage(e.target.files[0],d=>{
 const im=$("bgPreview");
-
 im.onload=()=>{
 im.style.display="block";
 $("bgPlaceholder").style.display="none";
 };
-
 im.src=d;
-
 status("bgStatus","Photo selected. Connect a background-removal AI service to process it.");
 },m=>status("bgStatus",m));
 };
@@ -973,39 +997,26 @@ status("bgStatus","Photo selected. Connect a background-removal AI service to pr
 async function checkBackend(){
 try{
 const r=await fetch(API);
-
 if(!r.ok)throw Error("Backend unavailable");
-
 console.log("AIVEX backend:",await r.json());
-
 }catch(e){
 console.warn("AIVEX backend check:",e.message);
 }
 }
-
 checkBackend();
 
 /* COMMUNITY */
 
 const KEY="aivex_community_v2";
-
-let data={
-reviews:[],
-comments:[],
-rating:0
-};
+let data={reviews:[],comments:[],rating:0};
 
 try{
-data={
-...data,
-...JSON.parse(localStorage.getItem(KEY)||"{}")
-};
+data={...data,...JSON.parse(localStorage.getItem(KEY)||"{}")};
 }catch(e){
 console.warn("Community data could not be loaded.",e);
 }
 
 let chosenStars=0;
-
 const starButtons=[...document.querySelectorAll("[data-star]")];
 
 function paintStars(){
@@ -1022,46 +1033,34 @@ paintStars();
 });
 
 function save(){
-try{
-localStorage.setItem(KEY,JSON.stringify(data));
-}catch(e){
-console.warn(e);
-}
+try{localStorage.setItem(KEY,JSON.stringify(data));}
+catch(e){console.warn(e);}
 }
 
 function render(){
 const rev=$("reviews");
 const com=$("comments");
-
 rev.replaceChildren();
 com.replaceChildren();
 
-if(!data.reviews.length){
-rev.textContent="No reviews yet.";
-}
+if(!data.reviews.length)rev.textContent="No reviews yet.";
 
 data.reviews.slice().reverse().forEach(x=>{
 const d=document.createElement("div");
 d.className="review";
-
 const s=document.createElement("strong");
 s.textContent="★".repeat(x.stars||0)+" ";
-
 d.append(s,document.createTextNode(x.text));
 rev.append(d);
 });
 
-if(!data.comments.length){
-com.textContent="No comments yet.";
-}
+if(!data.comments.length)com.textContent="No comments yet.";
 
 data.comments.slice().reverse().forEach(x=>{
 const d=document.createElement("div");
 d.className="comment";
-
 const s=document.createElement("strong");
 s.textContent=(x.name||"Visitor")+": ";
-
 d.append(s,document.createTextNode(x.text));
 com.append(d);
 });
@@ -1072,23 +1071,15 @@ if(!chosenStars){
 status("starStatus","Choose a star rating first.");
 return;
 }
-
 data.rating=chosenStars;
 save();
-
 status("starStatus","Thanks! Your "+chosenStars+"-star rating was saved in this browser.");
 };
 
 $("sendReview").onclick=()=>{
 const t=$("reviewInput").value.trim();
-
 if(!t)return;
-
-data.reviews.push({
-text:t,
-stars:chosenStars||5
-});
-
+data.reviews.push({text:t,stars:chosenStars||5});
 $("reviewInput").value="";
 save();
 render();
@@ -1096,14 +1087,8 @@ render();
 
 $("sendComment").onclick=()=>{
 const t=$("commentInput").value.trim();
-
 if(!t)return;
-
-data.comments.push({
-text:t,
-name:"Visitor"
-});
-
+data.comments.push({text:t,name:"Visitor"});
 $("commentInput").value="";
 save();
 render();
@@ -1116,7 +1101,6 @@ render();
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
 import {
 getAuth,
 createUserWithEmailAndPassword,
@@ -1141,9 +1125,7 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const provider=new GoogleAuthProvider();
 const $=id=>document.getElementById(id);
-
 let signup=false;
-
 const modal=$("authModal");
 const form=$("authForm");
 const panel=$("connectedPanel");
@@ -1151,16 +1133,13 @@ const msg=$("authMessage");
 
 function open(mode){
 signup=mode;
-
 modal.style.display="flex";
 form.classList.remove("hide");
 panel.classList.add("hide");
-
 $("authTitle").textContent=mode?"Create your AIVEX account":"Welcome to AIVEX";
 $("authSubtitle").textContent=mode?"Join the creative studio.":"Login to your creative space.";
 $("authSubmit").textContent=mode?"SIGN UP":"LOGIN";
 $("authPassword").autocomplete=mode?"new-password":"current-password";
-
 msg.textContent="";
 }
 
@@ -1168,38 +1147,20 @@ $("loginBtn").onclick=()=>open(false);
 $("signupBtn").onclick=()=>open(true);
 $("loginTab").onclick=()=>open(false);
 $("signupTab").onclick=()=>open(true);
-
-$("closeAuth").onclick=()=>{
-modal.style.display="none";
-};
+$("closeAuth").onclick=()=>{modal.style.display="none";};
 
 $("authSubmit").onclick=async()=>{
 const email=$("authEmail").value.trim();
 const password=$("authPassword").value;
-
-if(!email||!password){
-msg.textContent="Enter your email and password.";
-return;
-}
-
-if(password.length<6){
-msg.textContent="Password must be at least 6 characters.";
-return;
-}
-
+if(!email||!password){msg.textContent="Enter your email and password.";return;}
+if(password.length<6){msg.textContent="Password must be at least 6 characters.";return;}
 const b=$("authSubmit");
 b.disabled=true;
 msg.textContent="Please wait...";
-
 try{
-if(signup){
-await createUserWithEmailAndPassword(auth,email,password);
-}else{
-await signInWithEmailAndPassword(auth,email,password);
-}
-
+if(signup)await createUserWithEmailAndPassword(auth,email,password);
+else await signInWithEmailAndPassword(auth,email,password);
 }catch(e){
-
 const errors={
 "auth/email-already-in-use":"This email already has an account. Please log in.",
 "auth/invalid-email":"Enter a valid email address.",
@@ -1207,50 +1168,35 @@ const errors={
 "auth/weak-password":"Choose a stronger password.",
 "auth/too-many-requests":"Too many attempts. Try again later."
 };
-
 msg.textContent=errors[e.code]||e.message;
-
 }finally{
 b.disabled=false;
 }
 };
 
 $("googleLogin").onclick=async()=>{
-try{
-await signInWithPopup(auth,provider);
-}catch(e){
-msg.textContent=e.message;
-}
+try{await signInWithPopup(auth,provider);}
+catch(e){msg.textContent=e.message;}
 };
 
 $("logoutBtn").onclick=async()=>{
-try{
-await signOut(auth);
-}catch(e){
-msg.textContent=e.message;
-}
+try{await signOut(auth);}
+catch(e){msg.textContent=e.message;}
 };
 
 onAuthStateChanged(auth,user=>{
 if(user){
-
 modal.style.display="none";
 $("connectedEmail").textContent=user.email||"Google account";
-
 form.classList.add("hide");
 panel.classList.remove("hide");
-
 console.log("AIVEX user signed in:",user.uid);
-
 }else{
-
 form.classList.remove("hide");
 panel.classList.add("hide");
 modal.style.display="none";
-
 }
 });
-
 </script>
 
 </body>
