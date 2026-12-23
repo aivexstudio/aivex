@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -406,7 +407,7 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </footer>
 
 <script>
- (()=>{
+(()=>{
 "use strict";
 
 const API="https://aivex-api-57uc.onrender.com";
@@ -418,16 +419,16 @@ const el=$(id);
 if(el)el.textContent=msg;
 }
 
-/* WELCOME VOICE */
+/* WELCOME VOICE — ONCE PER TAB / APP SESSION */
 
 const welcomeAudio=new Audio("./welcome-to-aivex.mp3");
 welcomeAudio.preload="auto";
 welcomeAudio.volume=1;
 
 const welcomeMic=$("welcomeMic");
-let welcomePlayed=false;
+const VOICE_KEY="aivex_welcome_voice_played";
+let welcomePlayed=sessionStorage.getItem(VOICE_KEY)==="yes";
 let welcomePlaying=false;
-let welcomeAttempted=false;
 
 function clearMediaSession(){
 if(!("mediaSession" in navigator))return;
@@ -456,16 +457,17 @@ if(welcomePlaying)return;
 if(welcomePlayed&&!force)return;
 if(document.visibilityState==="hidden")return;
 
-welcomeAttempted=true;
 try{
 welcomeMic.disabled=true;
 welcomeMic.textContent="…";
 welcomeAudio.pause();
 welcomeAudio.currentTime=0;
+
 await welcomeAudio.play();
+
 welcomePlaying=true;
 welcomePlayed=true;
-document.removeEventListener("pointerdown",welcomeFallback);
+sessionStorage.setItem(VOICE_KEY,"yes");
 }catch(error){
 console.warn("AIVEX welcome voice:",error);
 }finally{
@@ -476,28 +478,29 @@ if(welcomeAudio.paused)welcomeMic.textContent="🎙";
 
 function welcomeFallback(event){
 if(event.target instanceof Element&&event.target.closest("#welcomeMic"))return;
-if(!welcomePlayed&&document.visibilityState==="visible")playWelcomeVoice();
+if(!welcomePlayed&&document.visibilityState==="visible"){
+playWelcomeVoice();
+}
 }
 
-function startWelcomeOnOpen(){
-welcomePlayed=false;
-welcomeAttempted=false;
-if(document.visibilityState==="visible"){
+window.addEventListener("load",()=>{
+if(!welcomePlayed){
 setTimeout(()=>{
-if(!welcomeAttempted)playWelcomeVoice();
+if(!welcomePlayed&&document.visibilityState==="visible"){
+playWelcomeVoice();
+}
 },700);
 }
-}
+});
 
-window.addEventListener("load",startWelcomeOnOpen);
 document.addEventListener("pointerdown",welcomeFallback);
-welcomeMic.addEventListener("click",()=>playWelcomeVoice(true));
+
+welcomeMic.addEventListener("click",()=>{
+playWelcomeVoice(true);
+});
 
 welcomeAudio.addEventListener("play",()=>{
 welcomePlaying=true;
-if("mediaSession" in navigator){
-try{navigator.mediaSession.playbackState="none";}catch(e){}
-}
 });
 
 welcomeAudio.addEventListener("ended",()=>{
@@ -521,18 +524,15 @@ welcomeMic.textContent="🎙";
 document.addEventListener("visibilitychange",()=>{
 if(document.visibilityState==="hidden"){
 stopWelcomeVoice();
-}else{
-welcomePlayed=false;
-welcomeAttempted=false;
-setTimeout(()=>{
-if(document.visibilityState==="visible"&&!welcomeAttempted)playWelcomeVoice();
-},500);
 }
 });
 
 window.addEventListener("pagehide",stopWelcomeVoice);
 window.addEventListener("beforeunload",stopWelcomeVoice);
-if("onfreeze" in document)document.addEventListener("freeze",stopWelcomeVoice);
+
+if("onfreeze" in document){
+document.addEventListener("freeze",stopWelcomeVoice);
+}
 
 /* IMAGE READER */
 
@@ -1178,7 +1178,9 @@ signInWithPopup,
 signInWithRedirect,
 getRedirectResult,
 signOut,
-onAuthStateChanged
+onAuthStateChanged,
+setPersistence,
+browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
@@ -1243,25 +1245,26 @@ googleButton.disabled=true;
 welcomeMessage.textContent="Connecting to Google...";
 
 try{
+await setPersistence(auth,browserLocalPersistence);
 await signInWithPopup(auth,provider);
 }catch(error){
 console.error("Google sign-in:",error);
 
-if(
-error.code==="auth/popup-blocked"||
-error.code==="auth/popup-closed-by-user"||
-error.code==="auth/cancelled-popup-request"
-){
+if(error.code==="auth/popup-blocked"){
 try{
 welcomeMessage.textContent="Opening Google sign-in...";
 await signInWithRedirect(auth,provider);
 return;
 }catch(redirectError){
-console.error(redirectError);
-welcomeMessage.textContent=redirectError.message;
+console.error("Google redirect:",redirectError);
+welcomeMessage.textContent=redirectError.message||"Google sign-in failed.";
 }
+}else if(error.code==="auth/popup-closed-by-user"){
+welcomeMessage.textContent="Google sign-in was closed. Tap Continue with Google to try again.";
+}else if(error.code==="auth/cancelled-popup-request"){
+welcomeMessage.textContent="A Google sign-in request is already open.";
 }else{
-welcomeMessage.textContent=error.message;
+welcomeMessage.textContent=error.message||"Google sign-in failed. Please try again.";
 }
 }finally{
 googleButton.disabled=false;
@@ -1313,17 +1316,27 @@ await signOut(auth);
 location.reload();
 }catch(error){
 console.error("AIVEX logout:",error);
-accountMessage.textContent=error.message;
+accountMessage.textContent=error.message||"Could not sign out.";
 button.disabled=false;
 }
 });
 
-/* RESTORE GOOGLE SESSION */
+/* RESTORE GOOGLE SESSION AND WAIT FOR PERSISTENCE */
 
-getRedirectResult(auth).catch(error=>{
+async function startAuthentication(){
+try{
+await setPersistence(auth,browserLocalPersistence);
+}catch(error){
+console.error("Firebase persistence setup:",error);
+welcomeMessage.textContent="Session setup issue: "+(error.message||"Please sign in again.");
+}
+
+try{
+await getRedirectResult(auth);
+}catch(error){
 console.error("Google redirect result:",error);
-welcomeMessage.textContent=error.message;
-});
+welcomeMessage.textContent=error.message||"Google sign-in could not be completed.";
+}
 
 onAuthStateChanged(auth,async user=>{
 if(!user){
@@ -1350,9 +1363,12 @@ await saveUserProfile(user);
 console.log("AIVEX profile saved:",user.uid);
 }catch(error){
 console.error("Firestore profile save failed:",error);
-accountMessage.textContent="Profile sync failed: "+error.message;
+accountMessage.textContent="Profile sync failed: "+(error.message||"Unknown error");
 }
 });
+}
+
+startAuthentication();
 
 </script>
 
@@ -1373,4 +1389,4 @@ console.error("AIVEX Service Worker registration failed:",error);
 </script>
 
 </body>
-</html> 
+</html>
