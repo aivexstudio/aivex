@@ -106,8 +106,6 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .modal-box{width:min(420px,100%);background:#101b1a;border:1px solid #35504a;border-radius:18px;padding:27px;position:relative}
 .modal-box h2{color:var(--teal);margin:8px 0}
 .close{position:absolute;right:13px;top:8px;background:none;border:0;color:white;font-size:27px}
-.tabs{display:flex;gap:8px;margin:18px 0}
-.tabs button{flex:1}
 .auth-message{font-size:12px;color:var(--teal);min-height:20px}
 .hide{display:none!important}
 .filter-grid.camera-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
@@ -116,6 +114,21 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .filter-card canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:6px;background:#0a1212;pointer-events:none}
 .filter-card span{display:block;padding:5px 1px 2px;font-size:9px;line-height:1.3;font-weight:800;text-align:center;pointer-events:none}
 .filter-hint{font-size:11px;color:var(--muted);margin:8px 0 0}
+
+/* AIVEX GOOGLE ACCOUNT SYSTEM */
+#welcomeGate{position:fixed;inset:0;z-index:9999;background:#080d0d;display:flex;align-items:center;justify-content:center;padding:20px}
+.welcome-card{width:min(420px,100%);padding:35px 25px;text-align:center;background:linear-gradient(145deg,#14201f,#0d1515);border:1px solid #35504a;border-radius:20px;box-shadow:0 20px 80px #0008}
+.welcome-card .logo{font-size:34px;margin-bottom:22px}
+.welcome-card h1{font-size:27px;margin:8px 0;color:var(--white)}
+.welcome-card p{font-size:13px;color:var(--muted)}
+#welcomeMessage{min-height:22px;color:var(--teal);overflow-wrap:anywhere}
+#googleLogin{width:100%;margin-top:18px;padding:14px}
+#settingsBtn{width:39px;height:39px;padding:0;font-size:20px;border-radius:10px}
+#accountModal{z-index:10000}
+.account-avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--teal);margin:15px auto;display:block}
+.account-detail{padding:10px;margin:9px 0;background:#0b1514;border:1px solid var(--line);border-radius:9px;font-size:13px;overflow-wrap:anywhere}
+#logoutBtn{width:100%;margin-top:18px}
+
 @media(max-width:850px){
 .grid{grid-template-columns:repeat(2,1fr)}
 .editor-layout,.about{grid-template-columns:1fr}
@@ -149,6 +162,18 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </head>
 
 <body>
+
+<!-- FIRST TIME GOOGLE WELCOME SCREEN -->
+<div id="welcomeGate">
+  <div class="welcome-card">
+    <div class="logo">AI<span>VEX</span></div>
+    <h1>Welcome to AIVEX</h1>
+    <p>Your creative space starts here.</p>
+    <button class="btn" id="googleLogin" type="button">Continue with Google</button>
+    <p id="welcomeMessage" aria-live="polite"></p>
+  </div>
+</div>
+
 <header class="topbar">
 <div class="nav">
 <a class="logo" href="#">AI<span>VEX</span></a>
@@ -160,34 +185,22 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </nav>
 <div class="auth-actions">
 <button class="voice-btn" id="welcomeMic" type="button" aria-label="Explore AIVEX by voice" title="Explore AIVEX">🎙</button>
-<button class="btn outline" id="loginBtn">LOGIN</button>
-<button class="btn" id="signupBtn">SIGN UP</button>
+<button class="btn outline hide" id="settingsBtn" type="button" aria-label="Settings" title="My Account">⚙</button>
 </div>
 </div>
 </header>
 
-<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-label="AIVEX account">
+<!-- MY ACCOUNT -->
+<div class="modal" id="accountModal" role="dialog" aria-modal="true" aria-label="My Account">
 <div class="modal-box">
-<button class="close" id="closeAuth" aria-label="Close">×</button>
+<button class="close" id="closeAccount" type="button" aria-label="Close">×</button>
 <div class="logo">AI<span>VEX</span></div>
-<h2 id="authTitle">Welcome to AIVEX</h2>
-<p class="muted" id="authSubtitle">Login to your creative space.</p>
-<div id="authForm">
-<div class="tabs">
-<button class="btn" id="loginTab">LOGIN</button>
-<button class="btn outline" id="signupTab">SIGN UP</button>
-</div>
-<input class="field" type="email" id="authEmail" placeholder="Email address" autocomplete="email">
-<input class="field" type="password" id="authPassword" placeholder="Password" autocomplete="current-password">
-<button class="btn" id="authSubmit" style="width:100%;margin-top:10px">LOGIN</button>
-<button class="btn dark" id="googleLogin" style="width:100%;margin-top:9px">Continue with Google</button>
-</div>
-<div id="connectedPanel" class="hide">
-<p>You are connected to AIVEX.</p>
-<p id="connectedEmail" class="muted"></p>
-<button class="btn" id="logoutBtn">LOG OUT</button>
-</div>
-<p id="authMessage" class="auth-message" aria-live="polite"></p>
+<h2>My Account</h2>
+<img id="accountAvatar" class="account-avatar hide" alt="Account profile">
+<div class="account-detail" id="accountName">AIVEX Creator</div>
+<div class="account-detail" id="accountEmail"></div>
+<button class="btn" id="logoutBtn" type="button">LOG OUT</button>
+<p id="accountMessage" class="auth-message" aria-live="polite"></p>
 </div>
 </div>
 
@@ -393,7 +406,7 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </footer>
 
 <script>
-(()=>{
+ (()=>{
 "use strict";
 
 const API="https://aivex-api-57uc.onrender.com";
@@ -405,9 +418,9 @@ const el=$(id);
 if(el)el.textContent=msg;
 }
 
-/* AIVEX APP WELCOME VOICE */
+/* WELCOME VOICE */
 
-const welcomeAudio = new Audio("./welcome-to-aivex.mp3");
+const welcomeAudio=new Audio("./welcome-to-aivex.mp3");
 welcomeAudio.preload="auto";
 welcomeAudio.volume=1;
 
@@ -428,9 +441,7 @@ try{navigator.mediaSession.setActionHandler(action,null);}catch(e){}
 }
 
 function stopWelcomeVoice(){
-if(!welcomeAudio.paused){
-welcomeAudio.pause();
-}
+if(!welcomeAudio.paused)welcomeAudio.pause();
 try{welcomeAudio.currentTime=0;}catch(e){}
 welcomePlaying=false;
 clearMediaSession();
@@ -446,21 +457,17 @@ if(welcomePlayed&&!force)return;
 if(document.visibilityState==="hidden")return;
 
 welcomeAttempted=true;
-
 try{
 welcomeMic.disabled=true;
 welcomeMic.textContent="…";
-
 welcomeAudio.pause();
 welcomeAudio.currentTime=0;
-
 await welcomeAudio.play();
-
 welcomePlaying=true;
 welcomePlayed=true;
 document.removeEventListener("pointerdown",welcomeFallback);
 }catch(error){
-console.warn("AIVEX welcome voice playback:",error);
+console.warn("AIVEX welcome voice:",error);
 }finally{
 welcomeMic.disabled=false;
 if(welcomeAudio.paused)welcomeMic.textContent="🎙";
@@ -468,10 +475,8 @@ if(welcomeAudio.paused)welcomeMic.textContent="🎙";
 }
 
 function welcomeFallback(event){
-if(event.target instanceof Element && event.target.closest("#welcomeMic"))return;
-if(!welcomePlayed && document.visibilityState==="visible"){
-playWelcomeVoice();
-}
+if(event.target instanceof Element&&event.target.closest("#welcomeMic"))return;
+if(!welcomePlayed&&document.visibilityState==="visible")playWelcomeVoice();
 }
 
 function startWelcomeOnOpen(){
@@ -485,12 +490,8 @@ if(!welcomeAttempted)playWelcomeVoice();
 }
 
 window.addEventListener("load",startWelcomeOnOpen);
-
 document.addEventListener("pointerdown",welcomeFallback);
-
-welcomeMic.addEventListener("click",()=>{
-playWelcomeVoice(true);
-});
+welcomeMic.addEventListener("click",()=>playWelcomeVoice(true));
 
 welcomeAudio.addEventListener("play",()=>{
 welcomePlaying=true;
@@ -524,19 +525,14 @@ stopWelcomeVoice();
 welcomePlayed=false;
 welcomeAttempted=false;
 setTimeout(()=>{
-if(document.visibilityState==="visible"&&!welcomeAttempted){
-playWelcomeVoice();
-}
+if(document.visibilityState==="visible"&&!welcomeAttempted)playWelcomeVoice();
 },500);
 }
 });
 
 window.addEventListener("pagehide",stopWelcomeVoice);
 window.addEventListener("beforeunload",stopWelcomeVoice);
-
-if("onfreeze" in document){
-document.addEventListener("freeze",stopWelcomeVoice);
-}
+if("onfreeze" in document)document.addEventListener("freeze",stopWelcomeVoice);
 
 /* IMAGE READER */
 
@@ -1059,18 +1055,13 @@ console.warn("AIVEX backend check:",e.message);
 }
 checkBackend();
 
-/* COMMUNITY */
+/* COMMUNITY - SEPARATE LOCAL DATA PER GOOGLE USER */
 
-const KEY="aivex_community_v2";
+let communityUid="guest";
+let KEY="aivex_community_v2_guest";
 let data={reviews:[],comments:[],rating:0};
-
-try{
-data={...data,...JSON.parse(localStorage.getItem(KEY)||"{}")};
-}catch(e){
-console.warn("Community data could not be loaded.",e);
-}
-
 let chosenStars=0;
+
 const starButtons=[...document.querySelectorAll("[data-star]")];
 
 function paintStars(){
@@ -1087,8 +1078,11 @@ paintStars();
 });
 
 function save(){
-try{localStorage.setItem(KEY,JSON.stringify(data));}
-catch(e){console.warn(e);}
+try{
+localStorage.setItem(KEY,JSON.stringify(data));
+}catch(e){
+console.warn("Community save error:",e);
+}
 }
 
 function render(){
@@ -1120,8 +1114,30 @@ com.append(d);
 });
 }
 
+function loadCommunity(uid){
+communityUid=uid||"guest";
+KEY="aivex_community_v2_"+communityUid;
+data={reviews:[],comments:[],rating:0};
+chosenStars=0;
+paintStars();
+
+try{
+data={...data,...JSON.parse(localStorage.getItem(KEY)||"{}")};
+}catch(e){
+console.warn("Community data could not be loaded.",e);
+}
+render();
+}
+
+window.addEventListener("aivex:user-changed",e=>{
+loadCommunity(e.detail&&e.detail.uid?e.detail.uid:"guest");
+});
+
 $("submitStars").onclick=()=>{
-if(!chosenStars){status("starStatus","Choose a star rating first.");return;}
+if(!chosenStars){
+status("starStatus","Choose a star rating first.");
+return;
+}
 data.rating=chosenStars;
 save();
 status("starStatus","Thanks! Your "+chosenStars+"-star rating was saved in this browser.");
@@ -1145,21 +1161,32 @@ save();
 render();
 };
 
-render();
+loadCommunity("guest");
+
 })();
 </script>
 
+<!-- FIREBASE GOOGLE AUTHENTICATION + FIRESTORE PROFILE -->
+
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
 import {
 getAuth,
-createUserWithEmailAndPassword,
-signInWithEmailAndPassword,
-signInWithPopup,
 GoogleAuthProvider,
+signInWithPopup,
+signInWithRedirect,
+getRedirectResult,
 signOut,
 onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+getFirestore,
+doc,
+setDoc,
+serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig={
 apiKey:"AIzaSyANiRXtzzoL9wyAlw9sLXe66TQOz8CWyCw",
@@ -1173,83 +1200,164 @@ measurementId:"G-CR9SRHBRX7"
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
+const db=getFirestore(app);
 const provider=new GoogleAuthProvider();
+
 const $=id=>document.getElementById(id);
-let signup=false;
-const modal=$("authModal");
-const form=$("authForm");
-const panel=$("connectedPanel");
-const msg=$("authMessage");
 
-function open(mode){
-signup=mode;
-modal.style.display="flex";
-form.classList.remove("hide");
-panel.classList.add("hide");
-$("authTitle").textContent=mode?"Create your AIVEX account":"Welcome to AIVEX";
-$("authSubtitle").textContent=mode?"Join the creative studio.":"Login to your creative space.";
-$("authSubmit").textContent=mode?"SIGN UP":"LOGIN";
-$("authPassword").autocomplete=mode?"new-password":"current-password";
-msg.textContent="";
+const gate=$("welcomeGate");
+const settings=$("settingsBtn");
+const accountModal=$("accountModal");
+const googleButton=$("googleLogin");
+const welcomeMessage=$("welcomeMessage");
+const accountMessage=$("accountMessage");
+
+function showWelcome(){
+gate.style.display="flex";
+settings.classList.add("hide");
+accountModal.style.display="none";
 }
 
-$("loginBtn").onclick=()=>open(false);
-$("signupBtn").onclick=()=>open(true);
-$("loginTab").onclick=()=>open(false);
-$("signupTab").onclick=()=>open(true);
-$("closeAuth").onclick=()=>{modal.style.display="none";};
+function showApp(user){
+gate.style.display="none";
+settings.classList.remove("hide");
 
-$("authSubmit").onclick=async()=>{
-const email=$("authEmail").value.trim();
-const password=$("authPassword").value;
-if(!email||!password){msg.textContent="Enter your email and password.";return;}
-if(password.length<6){msg.textContent="Password must be at least 6 characters.";return;}
-const b=$("authSubmit");
-b.disabled=true;
-msg.textContent="Please wait...";
-try{
-if(signup)await createUserWithEmailAndPassword(auth,email,password);
-else await signInWithEmailAndPassword(auth,email,password);
-}catch(e){
-const errors={
-"auth/email-already-in-use":"This email already has an account. Please log in.",
-"auth/invalid-email":"Enter a valid email address.",
-"auth/invalid-credential":"Incorrect email or password.",
-"auth/weak-password":"Choose a stronger password.",
-"auth/too-many-requests":"Too many attempts. Try again later."
-};
-msg.textContent=errors[e.code]||e.message;
-}finally{
-b.disabled=false;
-}
-};
+$("accountName").textContent=user.displayName||"AIVEX Creator";
+$("accountEmail").textContent=user.email||"Google account";
 
-$("googleLogin").onclick=async()=>{
-try{await signInWithPopup(auth,provider);}
-catch(e){msg.textContent=e.message;}
-};
+const avatar=$("accountAvatar");
 
-$("logoutBtn").onclick=async()=>{
-try{await signOut(auth);}
-catch(e){msg.textContent=e.message;}
-};
-
-onAuthStateChanged(auth,user=>{
-if(user){
-modal.style.display="none";
-$("connectedEmail").textContent=user.email||"Google account";
-form.classList.add("hide");
-panel.classList.remove("hide");
-console.log("AIVEX user signed in:",user.uid);
+if(user.photoURL){
+avatar.src=user.photoURL;
+avatar.classList.remove("hide");
 }else{
-form.classList.remove("hide");
-panel.classList.add("hide");
-modal.style.display="none";
+avatar.removeAttribute("src");
+avatar.classList.add("hide");
+}
+}
+
+/* GOOGLE SIGN IN */
+
+googleButton.addEventListener("click",async()=>{
+googleButton.disabled=true;
+welcomeMessage.textContent="Connecting to Google...";
+
+try{
+await signInWithPopup(auth,provider);
+}catch(error){
+console.error("Google sign-in:",error);
+
+if(
+error.code==="auth/popup-blocked"||
+error.code==="auth/popup-closed-by-user"||
+error.code==="auth/cancelled-popup-request"
+){
+try{
+welcomeMessage.textContent="Opening Google sign-in...";
+await signInWithRedirect(auth,provider);
+return;
+}catch(redirectError){
+console.error(redirectError);
+welcomeMessage.textContent=redirectError.message;
+}
+}else{
+welcomeMessage.textContent=error.message;
+}
+}finally{
+googleButton.disabled=false;
 }
 });
+
+/* ACCOUNT SETTINGS */
+
+settings.addEventListener("click",()=>{
+accountModal.style.display="flex";
+});
+
+$("closeAccount").addEventListener("click",()=>{
+accountModal.style.display="none";
+});
+
+accountModal.addEventListener("click",e=>{
+if(e.target===accountModal){
+accountModal.style.display="none";
+}
+});
+
+/* SAVE USER PROFILE IN FIRESTORE */
+
+async function saveUserProfile(user){
+await setDoc(
+doc(db,"users",user.uid,"profile","main"),
+{
+uid:user.uid,
+displayName:user.displayName||"",
+email:user.email||"",
+photoURL:user.photoURL||"",
+provider:"google",
+updatedAt:serverTimestamp()
+},
+{merge:true}
+);
+}
+
+/* LOG OUT */
+
+$("logoutBtn").addEventListener("click",async()=>{
+const button=$("logoutBtn");
+button.disabled=true;
+accountMessage.textContent="Signing out...";
+
+try{
+await signOut(auth);
+location.reload();
+}catch(error){
+console.error("AIVEX logout:",error);
+accountMessage.textContent=error.message;
+button.disabled=false;
+}
+});
+
+/* RESTORE GOOGLE SESSION */
+
+getRedirectResult(auth).catch(error=>{
+console.error("Google redirect result:",error);
+welcomeMessage.textContent=error.message;
+});
+
+onAuthStateChanged(auth,async user=>{
+if(!user){
+showWelcome();
+
+window.dispatchEvent(
+new CustomEvent("aivex:user-changed",{
+detail:{uid:null}
+})
+);
+return;
+}
+
+showApp(user);
+
+window.dispatchEvent(
+new CustomEvent("aivex:user-changed",{
+detail:{uid:user.uid}
+})
+);
+
+try{
+await saveUserProfile(user);
+console.log("AIVEX profile saved:",user.uid);
+}catch(error){
+console.error("Firestore profile save failed:",error);
+accountMessage.textContent="Profile sync failed: "+error.message;
+}
+});
+
 </script>
 
 <!-- SINGLE PWA SERVICE WORKER REGISTRATION -->
+
 <script>
 if("serviceWorker" in navigator){
 window.addEventListener("load",()=>{
@@ -1265,4 +1373,4 @@ console.error("AIVEX Service Worker registration failed:",error);
 </script>
 
 </body>
-</html>
+</html> 
