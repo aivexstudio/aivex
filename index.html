@@ -351,14 +351,7 @@ footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </div>
 </section>
 
-<section class="section wrap">
-<div class="section-head"><div><div class="eyebrow">WHY AIVEX</div><h2>Made for Visual Ideas</h2></div></div>
-<div class="feature-list">
-<div class="feature"><div class="ico">✦</div><h3>One Creative Space</h3><p>Photo and video ideas brought together in one studio.</p></div>
-<div class="feature"><div class="ico">◈</div><h3>Explore & Experiment</h3><p>Try different edits, styles and visual directions.</p></div>
-<div class="feature"><div class="ico">◎</div><h3>Creator Community</h3><p>Share feedback and discover what others think.</p></div>
-</div>
-</section>
+<!-- WHY AIVEX SECTION REMOVED -->
 
 <section class="section wrap" id="community">
 <div class="section-head"><div><div class="eyebrow">AIVEX COMMUNITY</div><h2>Give Feedback. Share Ideas.</h2></div><p>Your feedback helps shape the studio.</p></div>
@@ -619,7 +612,7 @@ function makeThumbnails(){
 if(!originalPhoto)return;
 const buttons=[...document.querySelectorAll("#filters [data-filter]")];
 
-buttons.forEach((button,index)=>{
+buttons.forEach(button=>{
 requestAnimationFrame(()=>{
 const key=button.dataset.filter;
 const thumb=button.querySelector("canvas");
