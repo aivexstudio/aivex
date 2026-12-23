@@ -405,7 +405,7 @@ const el=$(id);
 if(el)el.textContent=msg;
 }
 
-/* AIVEX AUTO WELCOME VOICE */
+/* AIVEX APP WELCOME VOICE */
 
 const welcomeAudio=new Audio("./welcome-to-aivex-explore-aivex.mp3");
 welcomeAudio.preload="auto";
@@ -414,18 +414,40 @@ welcomeAudio.volume=1;
 const welcomeMic=$("welcomeMic");
 let welcomePlayed=false;
 let welcomePlaying=false;
+let welcomeAttempted=false;
 
-function welcomeFallback(event){
-if(event.target instanceof Element && event.target.closest("#welcomeMic"))return;
-if(!welcomePlayed)playWelcomeVoice();
+function clearMediaSession(){
+if(!("mediaSession" in navigator))return;
+try{
+navigator.mediaSession.metadata=null;
+navigator.mediaSession.playbackState="none";
+["play","pause","stop","seekbackward","seekforward","previoustrack","nexttrack"].forEach(action=>{
+try{navigator.mediaSession.setActionHandler(action,null);}catch(e){}
+});
+}catch(e){}
+}
+
+function stopWelcomeVoice(){
+if(!welcomeAudio.paused){
+welcomeAudio.pause();
+}
+try{welcomeAudio.currentTime=0;}catch(e){}
+welcomePlaying=false;
+clearMediaSession();
+if(welcomeMic){
+welcomeMic.disabled=false;
+welcomeMic.textContent="🎙";
+}
 }
 
 async function playWelcomeVoice(force=false){
 if(welcomePlaying)return;
 if(welcomePlayed&&!force)return;
+if(document.visibilityState==="hidden")return;
+
+welcomeAttempted=true;
 
 try{
-welcomePlaying=true;
 welcomeMic.disabled=true;
 welcomeMic.textContent="…";
 
@@ -433,23 +455,36 @@ welcomeAudio.pause();
 welcomeAudio.currentTime=0;
 
 await welcomeAudio.play();
+
+welcomePlaying=true;
 welcomePlayed=true;
 document.removeEventListener("pointerdown",welcomeFallback);
-
 }catch(error){
 console.warn("AIVEX welcome voice playback:",error);
 }finally{
-welcomePlaying=false;
 welcomeMic.disabled=false;
-welcomeMic.textContent="🎙";
+if(welcomeAudio.paused)welcomeMic.textContent="🎙";
 }
 }
 
-window.addEventListener("load",()=>{
-setTimeout(()=>{
+function welcomeFallback(event){
+if(event.target instanceof Element && event.target.closest("#welcomeMic"))return;
+if(!welcomePlayed && document.visibilityState==="visible"){
 playWelcomeVoice();
-},800);
-});
+}
+}
+
+function startWelcomeOnOpen(){
+welcomePlayed=false;
+welcomeAttempted=false;
+if(document.visibilityState==="visible"){
+setTimeout(()=>{
+if(!welcomeAttempted)playWelcomeVoice();
+},700);
+}
+}
+
+window.addEventListener("load",startWelcomeOnOpen);
 
 document.addEventListener("pointerdown",welcomeFallback);
 
@@ -457,9 +492,23 @@ welcomeMic.addEventListener("click",()=>{
 playWelcomeVoice(true);
 });
 
+welcomeAudio.addEventListener("play",()=>{
+welcomePlaying=true;
+if("mediaSession" in navigator){
+try{navigator.mediaSession.playbackState="none";}catch(e){}
+}
+});
+
 welcomeAudio.addEventListener("ended",()=>{
+welcomePlaying=false;
 welcomeMic.disabled=false;
 welcomeMic.textContent="🎙";
+clearMediaSession();
+});
+
+welcomeAudio.addEventListener("pause",()=>{
+welcomePlaying=false;
+clearMediaSession();
 });
 
 welcomeAudio.addEventListener("error",()=>{
@@ -467,6 +516,27 @@ console.error("AIVEX welcome MP3 could not be loaded.");
 welcomeMic.disabled=false;
 welcomeMic.textContent="🎙";
 });
+
+document.addEventListener("visibilitychange",()=>{
+if(document.visibilityState==="hidden"){
+stopWelcomeVoice();
+}else{
+welcomePlayed=false;
+welcomeAttempted=false;
+setTimeout(()=>{
+if(document.visibilityState==="visible"&&!welcomeAttempted){
+playWelcomeVoice();
+}
+},500);
+}
+});
+
+window.addEventListener("pagehide",stopWelcomeVoice);
+window.addEventListener("beforeunload",stopWelcomeVoice);
+
+if("onfreeze" in document){
+document.addEventListener("freeze",stopWelcomeVoice);
+}
 
 /* IMAGE READER */
 
@@ -1179,7 +1249,7 @@ modal.style.display="none";
 });
 </script>
 
-<!-- PWA SERVICE WORKER REGISTRATION -->
+<!-- SINGLE PWA SERVICE WORKER REGISTRATION -->
 <script>
 if("serviceWorker" in navigator){
 window.addEventListener("load",()=>{
@@ -1193,13 +1263,6 @@ console.error("AIVEX Service Worker registration failed:",error);
 });
 }
 </script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.error("AIVEX App Error:", error));
-  });
-}
-</script>
+
 </body>
 </html>
