@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,6 +9,24 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.json">
 <title>AIVEX — Creative Studio</title>
+
+<!-- AIVEX FRESH LAUNCH DETECTION -->
+<script>
+(function(){
+ try{
+  const navigation=performance.getEntriesByType("navigation");
+  const isFreshLaunch=navigation.length>0
+   ? navigation[0].type==="navigate"
+   : performance.navigation && performance.navigation.type===0;
+
+  if(isFreshLaunch){
+   document.documentElement.classList.add("aivex-fresh-launch");
+  }
+ }catch(error){
+  console.warn("AIVEX launch detection:",error);
+ }
+})();
+</script>
 
 <style>
 :root{
@@ -474,6 +491,11 @@ footer .foot{
  justify-content:center;
  opacity:1;
  visibility:visible;
+}
+
+/* HIDE SPLASH ON REFRESH AND NON-FRESH NAVIGATION */
+html:not(.aivex-fresh-launch) #aivexSplash{
+ display:none!important;
 }
 
 #aivexSplash img{
@@ -1452,19 +1474,28 @@ if("serviceWorker" in navigator){
 })();
 </script>
 
-<!-- AIVEX SPLASH TIMER -->
+<!-- AIVEX SMART SPLASH TIMER -->
 <script>
 (function(){
  const splash=document.getElementById("aivexSplash");
 
- setTimeout(function(){
-  if(splash){
-   splash.classList.add("hideSplash");
+ if(!splash)return;
 
-   setTimeout(function(){
-    splash.remove();
-   },250);
-  }
+ const freshLaunch=document.documentElement.classList.contains(
+  "aivex-fresh-launch"
+ );
+
+ if(!freshLaunch){
+  splash.remove();
+  return;
+ }
+
+ setTimeout(function(){
+  splash.classList.add("hideSplash");
+
+  setTimeout(function(){
+   splash.remove();
+  },250);
  },1500);
 })();
 </script>
