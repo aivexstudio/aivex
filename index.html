@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,6 +20,7 @@ button,input,textarea,select{font:inherit}
 button,a{cursor:pointer}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1160px,90%);margin:auto}
+[hidden]{display:none!important}
 
 .topbar{height:76px;position:sticky;top:0;z-index:50;background:#080d0dee;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);display:flex;align-items:center}
 .nav{width:min(1280px,92%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
@@ -33,7 +35,6 @@ a{color:inherit;text-decoration:none}
 .btn.outline{background:transparent;color:var(--teal)}
 .btn.dark{background:#172323;color:var(--white);border-color:#314343}
 .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
-.voice-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid #35504a;border-radius:50%;background:#101b1a;color:var(--teal);font-size:17px;padding:0}
 
 .hero{padding:100px 0 85px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 82% 25%,#1d756344,transparent 35%),linear-gradient(120deg,#080d0d,#0b1514 70%,#0b1b19)}
 .hero:after{content:"";position:absolute;width:390px;height:390px;border:1px solid #55e0c122;border-radius:50%;right:5%;top:10%;box-shadow:0 0 0 45px #55e0c10a,0 0 0 90px #55e0c108;pointer-events:none}
@@ -118,7 +119,6 @@ body.light-mode .preview,body.light-mode .studio-preview{background:#edf4f1}
 .logo{font-size:21px}
 .navlinks{order:3;width:100%;justify-content:center;font-size:9px;gap:18px}
 .nav-actions button{padding:8px 10px;font-size:10px}
-.nav-actions .voice-btn{width:34px;height:34px;padding:0;font-size:16px}
 .hero{padding:72px 0 60px}
 .hero h1{letter-spacing:-2px}
 .hero:after{right:-220px}
@@ -146,7 +146,7 @@ body.light-mode .preview,body.light-mode .studio-preview{background:#edf4f1}
   <a href="#community">COMMUNITY</a>
  </nav>
  <div class="nav-actions">
-  <button class="voice-btn" id="welcomeMic" type="button" aria-label="Play AIVEX welcome audio">🎙</button>
+  <button class="btn" id="installApp" type="button" hidden>INSTALL APP</button>
  </div>
 </div>
 </header>
@@ -402,24 +402,45 @@ const API="https://aivex-api-57uc.onrender.com";
 
 $("year").textContent=new Date().getFullYear();
 
+/* Welcome audio */
+const audio=new Audio("./welcome-to-aivex.mp3");
+audio.preload="auto";
+
+let welcomePlayed=false;
+let appWasHidden=false;
+const navigation=performance.getEntriesByType("navigation")[0];
+const isRefresh=navigation?.type==="reload";
+
+async function playWelcome(){
+ if(welcomePlayed)return;
+
+ try{
+  audio.currentTime=0;
+  await audio.play();
+  welcomePlayed=true;
+ }catch(e){
+  console.warn("Welcome audio was blocked by browser:",e);
+ }
+}
+
+if(!isRefresh){
+ playWelcome();
+}
+
+document.addEventListener("visibilitychange",()=>{
+ if(document.visibilityState==="hidden"){
+  appWasHidden=true;
+ }else if(document.visibilityState==="visible" && appWasHidden){
+  appWasHidden=false;
+  welcomePlayed=false;
+  playWelcome();
+ }
+});
+
 const setStatus=(id,msg)=>{
  const el=$(id);
  if(el)el.textContent=msg;
 };
-
-/* Welcome audio */
-const audio=new Audio("./welcome-to-aivex.mp3");
-audio.preload="none";
-
-$("welcomeMic").addEventListener("click",async()=>{
- try{
-  audio.pause();
-  audio.currentTime=0;
-  await audio.play();
- }catch(e){
-  console.warn("Welcome audio unavailable:",e);
- }
-});
 
 /* Photo editor */
 let sourceImage=null,filterName="none",rotation=0,flip=false;
@@ -949,6 +970,49 @@ loadCommunity();
 </script>
 
 <script>
+/* AIVEX PWA INSTALL */
+let aivexInstallPrompt=null;
+
+const installButton=document.getElementById("installApp");
+
+const isStandalone =
+ window.matchMedia("(display-mode: standalone)").matches ||
+ window.navigator.standalone === true;
+
+if(isStandalone){
+ installButton.hidden=true;
+}else{
+ installButton.hidden=false;
+}
+
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();
+ aivexInstallPrompt=event;
+ installButton.hidden=false;
+});
+
+installButton.addEventListener("click",async()=>{
+ if(aivexInstallPrompt){
+  aivexInstallPrompt.prompt();
+
+  const result=await aivexInstallPrompt.userChoice;
+
+  if(result.outcome==="accepted"){
+   installButton.hidden=true;
+  }
+
+  aivexInstallPrompt=null;
+ }else{
+  alert("To install AIVEX, open Chrome menu (⋮) and choose 'Install app' or 'Add to Home screen'.");
+ }
+});
+
+window.addEventListener("appinstalled",()=>{
+ installButton.hidden=true;
+ aivexInstallPrompt=null;
+});
+
+/* Service Worker registration */
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
   navigator.serviceWorker.register("./service-worker.js")
