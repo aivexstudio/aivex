@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,88 +20,71 @@
 .card{background:linear-gradient(145deg,#111b1b,#0d1515);border:1px solid var(--line);border-radius:18px;padding:24px}.editor-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}.preview,.studio-preview{min-height:290px;background:#091010;border:1px dashed #39504c;border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:15px}.preview canvas{display:none;max-width:100%;max-height:480px;width:auto;height:auto;object-fit:contain;border-radius:8px}.placeholder{text-align:center;color:var(--muted);font-size:13px}.upload{display:inline-flex;align-items:center;justify-content:center;margin-top:12px}.upload input{display:none}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.row .upload{margin-top:0}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.control{background:#0b1313;border:1px solid var(--line);border-radius:11px;padding:13px}.control label{display:flex;justify-content:space-between;font-size:11px;color:#c1d0cc;margin-bottom:8px}.control input[type=range]{width:100%;accent-color:var(--teal)}.filter-grid,.button-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mini{background:#152121;color:#d9e8e3;border:1px solid #31413e;border-radius:8px;padding:10px 6px;font-size:11px}.mini.active,.mini:hover{background:var(--teal);color:#07110f;border-color:var(--teal)}.field,.control select{width:100%;background:#0a1212;border:1px solid #344543;border-radius:9px;padding:11px;color:var(--white)}.field{margin:8px 0;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.muted{color:var(--muted)}.about{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.about-art{min-height:260px;border-radius:18px;border:1px solid #28524a;background:radial-gradient(circle at 50% 40%,#267d6c66,transparent 45%),linear-gradient(145deg,#132321,#0b1212);display:flex;align-items:center;justify-content:center;overflow:hidden}.about-art img{width:100%;height:260px;object-fit:cover;border-radius:inherit}.community-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.community-card{background:#111b1b;border:1px solid var(--line);border-radius:14px;padding:20px}.community-card h3{font-size:15px;margin:0 0 6px}.community-card p{font-size:12px;color:var(--muted)}.stars{display:flex;gap:6px;margin:12px 0}.star{font-size:25px;border:0;background:transparent;color:#60736e;padding:0}.star.selected{color:#ffd76a}.review,.comment{padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;overflow-wrap:anywhere}.review strong,.comment strong{color:var(--teal)}.status{margin-top:15px;padding:12px 14px;background:#0b1514;border:1px solid var(--line);border-radius:9px;color:#b4c4bf;font-size:12px;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:11px}footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.modal{position:fixed;inset:0;z-index:10000;background:#000c;display:none;align-items:center;justify-content:center;padding:18px}.modal-box{width:min(440px,100%);max-height:90vh;overflow:auto;background:#101b1a;border:1px solid #35504a;border-radius:18px;padding:27px;position:relative}.modal-box h2{color:var(--teal);margin:8px 0}.close{position:absolute;right:13px;top:8px;background:none;border:0;color:white;font-size:27px}.hide{display:none!important}
 #welcomeGate{position:fixed;inset:0;z-index:9999;background:#080d0d;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}.welcome-card{width:min(420px,100%);padding:32px 25px;text-align:center;background:linear-gradient(145deg,#14201f,#0d1515);border:1px solid #35504a;border-radius:20px;box-shadow:0 20px 80px #0008}.welcome-card .logo{font-size:34px;margin-bottom:22px}.welcome-card h1{font-size:27px;margin:8px 0;color:var(--white)}.welcome-card p{font-size:13px;color:var(--muted)}.auth-input{display:block;width:100%;margin:12px 0;padding:14px;border:1px solid #344543;border-radius:9px;background:#0a1212;color:var(--white);outline:none}.auth-input:focus{border-color:var(--teal)}.auth-submit{width:100%;margin-top:12px;padding:14px}.auth-link{border:0;background:transparent;color:var(--teal);font-size:12px;padding:5px}.auth-message{font-size:12px;color:var(--teal);min-height:22px;overflow-wrap:anywhere}.account-avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--teal);margin:15px auto;display:block}.account-detail{padding:10px;margin:9px 0;background:#0b1514;border:1px solid var(--line);border-radius:9px;font-size:13px;overflow-wrap:anywhere}#logoutBtn{width:100%;margin-top:18px}
-
-/* Password visibility controls */
-.auth-password-wrap{position:relative;width:100%;margin:12px 0}
-.auth-password-wrap .auth-input{margin:0;padding-right:52px}
-.password-toggle{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:#9aadaa;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:17px}
-.password-toggle:hover{color:var(--teal);background:#172323}
-.auth-input:focus{border-color:var(--teal);box-shadow:0 0 0 2px #55e0c122}
-.auth-submit{min-height:48px}
-.auth-message.error{color:var(--danger)}
-.auth-message.success{color:var(--teal)}
-.auth-message.loading{color:#c1d0cc}
-
+body.light-mode{--bg:#f4f8f7;--panel:#fff;--panel2:#eaf2ef;--line:#d2dfda;--white:#14201d;--muted:#5d716a;background:var(--bg);color:var(--white)}body.light-mode .topbar{background:#f4f8f7ee}body.light-mode .card,body.light-mode .tool,body.light-mode .community-card,body.light-mode .welcome-card,body.light-mode .modal-box{background:#fff;color:#14201d}body.light-mode .field,body.light-mode .auth-input,body.light-mode .account-detail,body.light-mode .control{background:#f3f7f5;color:#14201d}body.light-mode .hero{background:linear-gradient(120deg,#f4f8f7,#e5f3ee)}body.light-mode .hero p{color:#536760}body.light-mode .preview,body.light-mode .studio-preview{background:#edf4f1}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.editor-layout,.about{grid-template-columns:1fr}.navlinks{gap:13px}}
 @media(max-width:600px){.topbar{height:auto;min-height:68px}.nav{flex-wrap:wrap;padding:12px 0}.logo{font-size:21px}.navlinks{order:3;width:100%;justify-content:center;font-size:9px;gap:18px}.auth-actions button{padding:8px 10px;font-size:10px}.auth-actions .voice-btn{width:34px;height:34px;padding:0;font-size:16px}.hero{padding:72px 0 60px}.hero h1{letter-spacing:-2px}.hero:after{right:-220px}.section{padding:54px 0}.section-head{align-items:start;flex-direction:column}.grid{gap:10px}.tool{padding:17px;min-height:145px}.controls,.two,.community-grid{grid-template-columns:1fr}.card{padding:15px}.preview{min-height:220px}.filter-grid,.button-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-
-<!-- EMAIL / PASSWORD ENTRY -->
 <div id="welcomeGate">
  <div class="welcome-card">
   <div class="logo">AI<span>VEX</span></div>
   <div id="loginPanel">
    <h1>Welcome back.</h1><p>Sign in to continue to your creative workspace.</p>
    <form id="loginForm">
-    <input class="auth-input" id="loginEmail" type="email" placeholder="Email address" autocomplete="email" required>
-    <div class="auth-password-wrap">
-     <input class="auth-input" id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" required>
-     <button class="password-toggle" type="button" data-password-toggle="loginPassword" aria-label="Show password">◉</button>
-    </div>
+    <input class="auth-input" id="loginEmail" type="text" placeholder="Email or username" autocomplete="username" required>
+    <input class="auth-input" id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" required>
     <button class="btn auth-submit" id="loginButton" type="submit">LOG IN</button>
    </form>
    <button class="auth-link" id="forgotPassword" type="button">Forgot password?</button>
    <p>New to AIVEX? <button class="auth-link" id="showCreate" type="button">Create an account</button></p>
   </div>
   <div id="createPanel" class="hide">
-   <h1>Create your account.</h1><p>Set up your personal AIVEX workspace.</p>
+   <h1>Create your account.</h1><p>Choose a username and verify your email.</p>
    <form id="createForm">
-    <input class="auth-input" id="createName" type="text" placeholder="Full name" autocomplete="name" maxlength="60" required>
+    <input class="auth-input" id="createName" type="text" placeholder="Username (3–20 characters)" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" required>
     <input class="auth-input" id="createEmail" type="email" placeholder="Email address" autocomplete="email" required>
-    <div class="auth-password-wrap">
-     <input class="auth-input" id="createPassword" type="password" placeholder="Create password (at least 6 characters)" autocomplete="new-password" minlength="6" required>
-     <button class="password-toggle" type="button" data-password-toggle="createPassword" aria-label="Show password">◉</button>
-    </div>
-    <div class="auth-password-wrap">
-     <input class="auth-input" id="confirmPassword" type="password" placeholder="Confirm password" autocomplete="new-password" minlength="6" required>
-     <button class="password-toggle" type="button" data-password-toggle="confirmPassword" aria-label="Show password">◉</button>
-    </div>
-    <button class="btn auth-submit" id="createButton" type="submit">CREATE ACCOUNT</button>
+    <input class="auth-input" id="createPassword" type="password" placeholder="Create password (at least 8 characters)" autocomplete="new-password" minlength="8" required>
+    <input class="auth-input" id="confirmPassword" type="password" placeholder="Confirm password" autocomplete="new-password" minlength="8" required>
+    <button class="btn auth-submit" id="createButton" type="submit">SEND EMAIL OTP</button>
    </form>
+   <div id="otpPanel" class="hide">
+    <p>Enter the 6-digit code sent to your email.</p>
+    <input class="auth-input" id="signupOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit OTP">
+    <button class="btn auth-submit" id="verifySignupButton" type="button">VERIFY & CREATE ACCOUNT</button>
+   </div>
    <p>Already have an account? <button class="auth-link" id="showLogin" type="button">Log in</button></p>
   </div>
   <p id="welcomeMessage" class="auth-message" aria-live="polite"></p>
  </div>
 </div>
-
 <header class="topbar"><div class="nav">
  <a class="logo" href="#">AI<span>VEX</span></a>
  <nav class="navlinks"><a href="#tools">TOOLS</a><a href="#about">ABOUT</a><a href="#editor">PHOTO EDITOR</a><a href="#community">COMMUNITY</a></nav>
- <div class="auth-actions"><button class="voice-btn" id="welcomeMic" type="button" aria-label="Play AIVEX welcome audio" title="Welcome audio">🎙</button><button class="btn outline hide" id="settingsBtn" type="button" title="My Account">⚙</button></div>
+ <div class="auth-actions"><button class="voice-btn" id="welcomeMic" type="button" aria-label="Play AIVEX welcome audio">🎙</button><button class="btn outline hide" id="settingsBtn" type="button">⚙</button></div>
 </div></header>
-
 <div class="modal" id="accountModal" role="dialog" aria-modal="true" aria-label="My Account">
  <div class="modal-box">
-  <button class="close" id="closeAccount" type="button" aria-label="Close">×</button>
+  <button class="close" id="closeAccount" type="button">×</button>
   <div class="logo">AI<span>VEX</span></div><h2>My Account</h2>
   <img id="accountAvatar" class="account-avatar hide" alt="Account profile">
   <div class="account-detail" id="accountName">AIVEX Creator</div>
   <div class="account-detail" id="accountEmail"></div>
+  <label class="btn outline upload" style="width:100%">CHANGE PROFILE PHOTO<input id="profilePhotoInput" type="file" accept="image/*"></label>
+  <div class="account-detail"><label><input type="checkbox" id="themeToggle"> Light mode</label></div>
+  <h3>My History</h3><div id="historyList" class="account-detail">Your saved edits will appear here.</div>
   <button class="btn" id="logoutBtn" type="button">LOG OUT</button>
-  <p id="accountMessage" class="auth-message" aria-live="polite"></p>
+  <p id="accountMessage" class="auth-message"></p>
  </div>
 </div>
-
 <main>
 <section class="hero"><div class="wrap hero-inner">
- <div class="eyebrow">THE CREATIVE SPACE · PHOTO & VIDEO</div><h1>Create.<br>Imagine.<br><span>Elevate.</span></h1>
+ <div class="eyebrow">THE CREATIVE SPACE · PHOTO & VIDEO</div>
+ <h1>Create.<br>Imagine.<br><span>Elevate.</span></h1>
  <p>AIVEX is a creative studio built for visual ideas. Edit photos, enhance images and discover new ways to create with photo and video tools — all in one place.</p>
  <div class="hero-buttons"><a class="btn" href="#tools">EXPLORE TOOLS ↗</a><a class="btn outline" href="#about">DISCOVER AIVEX</a></div>
  <div class="founder"><img src="./file_0000000034c482119206840f03667ec4.png" alt="Yafizwani" class="founder-photo"><small>FOUNDER & WEBSITE OWNER</small><h2>Yafizwani</h2><p>Building a creative space for the next generation of visual creators.</p><a href="https://instagram.com/ayooooafterhrs" target="_blank" rel="noopener noreferrer">@ayooooafterhrs ↗</a></div>
 </div></section>
-
 <section class="section wrap" id="tools"><div class="section-head"><div><div class="eyebrow">EXPLORE AIVEX</div><h2>Creative Tools</h2></div><p>Everything starts with an idea.</p></div>
  <div class="grid">
   <a class="tool" href="#editor"><span class="ico">✦</span><b>Free Photo Editor</b><small>Apply camera looks, transform and export photos.</small></a>
@@ -112,7 +96,6 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
   <a class="tool" href="#community"><span class="ico">◎</span><b>Creator Community</b><small>Share feedback, ratings and reviews.</small></a>
  </div>
 </section>
-
 <section class="section wrap" id="editor"><div class="section-head"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>Free Photo Editor</h2></div><p>Upload · Customize · Download</p></div>
  <div class="card"><div class="editor-layout"><div>
   <div class="preview"><div id="placeholder" class="placeholder">✧<br><br>Your photo preview appears here.<br><label class="btn upload">UPLOAD PHOTO<input type="file" id="file" accept="image/*"></label></div><canvas id="editorCanvas"></canvas></div>
@@ -122,7 +105,6 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
   </div>
  </div><div><h3 style="margin-top:0">02 — TRANSFORM</h3><p class="muted">Fine-tune your photo position.</p><div class="row"><button class="btn dark" id="rotate" type="button">↻ ROTATE</button><button class="btn dark" id="flip" type="button">⇋ FLIP</button><button class="btn outline" id="reset" type="button">RESET</button></div><div class="status">Edits are processed in your browser. Your original image is not uploaded by this editor.</div></div></div></div>
 </section>
-
 <section class="section wrap" id="image-enhancer"><div class="section-head"><div><div class="eyebrow">AIVEX AI STUDIO</div><h2>AI Image Enhancer</h2></div><p>Enhance and process your image.</p></div>
  <div class="card"><label class="btn upload">UPLOAD YOUR PHOTO<input type="file" id="enhancerFile" accept="image/*"></label>
   <div class="two" style="margin-top:20px"><div><h3>Photo Preview</h3><div class="studio-preview"><p id="enhancerPlaceholder" class="placeholder">Your photo will appear here.</p><img id="enhancerPreview" alt="Image preview" style="display:none;max-width:100%;max-height:420px;object-fit:contain"></div></div>
@@ -132,17 +114,11 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
   <p class="status" id="aivexPhotoStatus" aria-live="polite">Upload a photo to begin editing.</p>
  </div>
 </section>
-
 <section class="section wrap" id="text-to-image"><div class="eyebrow">AI CREATION</div><h2 class="main-title">Text to Image</h2><div class="card"><p class="muted">Describe a visual idea and prepare your prompt for image generation.</p><textarea class="field" id="textPrompt" rows="4" placeholder="A cinematic mountain landscape at sunset..."></textarea><button class="btn" id="textPromptButton" type="button">CREATE IMAGE</button><p class="status" id="textStatus">An image-generation API connection is required to generate images.</p></div></section>
-
 <section class="section wrap" id="image-to-video"><div class="eyebrow">MOTION CREATION</div><h2 class="main-title">Image to Video</h2><div class="card"><p class="muted">Choose an image to prepare it for an image-to-video AI service.</p><label class="btn upload">SELECT IMAGE<input type="file" id="videoImageFile" accept="image/*"></label><p class="status" id="imageVideoStatus">Choose an image. A video-generation service is required to render a video.</p></div></section>
-
 <section class="section wrap" id="video-editor"><div class="eyebrow">VIDEO WORKSPACE</div><h2 class="main-title">Video Editor</h2><div class="card"><p class="muted">Select and preview a video locally in your browser.</p><label class="btn upload">SELECT VIDEO<input type="file" id="videoFile" accept="video/*"></label><video id="videoPreview" controls class="hide" style="width:100%;max-height:380px;margin-top:18px;border-radius:12px"></video><p class="status" id="videoStatus">Select a video to preview it. AI editing and export services are not connected yet.</p></div></section>
-
 <section class="section wrap" id="background-remover"><div class="eyebrow">AI IMAGE TOOLS</div><h2 class="main-title">Background Remover</h2><div class="card"><p class="muted">Choose a photo to prepare it for background removal.</p><label class="btn upload">SELECT PHOTO<input type="file" id="bgFile" accept="image/*"></label><div class="studio-preview" style="margin-top:16px"><img id="bgPreview" alt="Selected photo" style="display:none;max-width:100%;max-height:420px;object-fit:contain"><span id="bgPlaceholder" class="placeholder">Your selected photo will appear here.</span></div><p class="status" id="bgStatus">A background-removal AI service is required to process the photo.</p></div></section>
-
 <section class="section wrap" id="about"><div class="section-head"><div><div class="eyebrow">THE IDEA BEHIND AIVEX</div><h2>More Than Editing.</h2></div><p>A space to turn imagination into visuals.</p></div><div class="about"><div class="about-art"><img src="./file_0000000034c482119206840f03667ec4.png" alt="Yafizwani"></div><div><div class="eyebrow">A NOTE FROM THE FOUNDER</div><h2 class="main-title">Hi, I'm Yafizwani.</h2><p class="muted">I built AIVEX around one simple idea: creative tools should feel easier to explore and bring together in one place. From editing photos to discovering new possibilities in video creation, AIVEX is being shaped as a home for visual creativity.</p><p class="muted">This is an evolving creative project — built step by step, with more tools and possibilities ahead.</p><a class="btn outline" href="https://instagram.com/ayooooafterhrs" target="_blank" rel="noopener noreferrer">FOLLOW THE FOUNDER ↗</a></div></div></section>
-
 <section class="section wrap" id="community"><div class="section-head"><div><div class="eyebrow">AIVEX COMMUNITY</div><h2>Give Feedback. Share Ideas.</h2></div><p>Your feedback helps shape the studio.</p></div>
  <div class="community-grid"><div class="community-card"><h3>Give Stars</h3><p>Rate your AIVEX experience.</p><div class="stars" id="starPicker"><button class="star" data-star="1" type="button">★</button><button class="star" data-star="2" type="button">★</button><button class="star" data-star="3" type="button">★</button><button class="star" data-star="4" type="button">★</button><button class="star" data-star="5" type="button">★</button></div><button class="btn" id="submitStars" type="button">SUBMIT RATING</button><p id="starStatus" class="status">Select a rating.</p></div>
  <div class="community-card"><h3>Write a Review</h3><p>Tell us what you think about AIVEX.</p><textarea class="field" id="reviewInput" rows="3" maxlength="500" placeholder="Write your review..."></textarea><button class="btn" id="sendReview" type="button">POST REVIEW</button></div>
@@ -152,26 +128,12 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
 </section>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> AIVEX — CREATIVE STUDIO</span><span>Designed & built by Yafizwani · <a href="https://instagram.com/ayooooafterhrs" target="_blank" rel="noopener noreferrer">@ayooooafterhrs</a></span></div></footer>
-
 <script>
 "use strict";
 (()=>{
 const $=id=>document.getElementById(id);
 const API="https://aivex-api-57uc.onrender.com";
 $("year").textContent=new Date().getFullYear();
-
-/* Password visibility controls */
-document.querySelectorAll("[data-password-toggle]").forEach(button=>{
- button.addEventListener("click",()=>{
-  const input=$(button.dataset.passwordToggle);
-  if(!input)return;
-  const showing=input.type==="password";
-  input.type=showing?"text":"password";
-  button.textContent=showing?"◎":"◉";
-  button.setAttribute("aria-label",showing?"Hide password":"Show password");
- });
-});
-
 const setStatus=(id,msg)=>{const el=$(id);if(el)el.textContent=msg};
 
 /* Welcome audio */
@@ -179,16 +141,14 @@ const audio=new Audio("./welcome-to-aivex.mp3");
 audio.preload="none";
 $("welcomeMic").addEventListener("click",async()=>{
  try{audio.pause();audio.currentTime=0;await audio.play()}
- catch(e){console.warn("Welcome audio unavailable:",e)}
+ catch(e){setStatus("welcomeMessage","Welcome audio file is unavailable.")}
 });
 
 /* Photo editor */
 let sourceImage=null,filterName="none",rotation=0,flip=false;
 const canvas=$("editorCanvas"),ctx=canvas.getContext("2d");
-
 const filterCSS={
- none:"none",
- cat:"sepia(.18) contrast(1.08) saturate(1.08)",
+ none:"none",cat:"sepia(.18) contrast(1.08) saturate(1.08)",
  flower:"brightness(1.06) saturate(1.2) sepia(.12)",
  ccd:"saturate(1.3) contrast(1.15)",
  kodak:"sepia(.22) saturate(1.2) contrast(1.05)",
@@ -201,11 +161,9 @@ const filterCSS={
  indie:"sepia(.1) contrast(1.12) saturate(.9)",
  dream:"brightness(1.08) saturate(1.15) blur(.15px)"
 };
-
 function renderEditor(){
  if(!sourceImage)return;
- const sw=sourceImage.naturalWidth;
- const sh=sourceImage.naturalHeight;
+ const sw=sourceImage.naturalWidth,sh=sourceImage.naturalHeight;
  const sideways=rotation%180!==0;
  canvas.width=sideways?sh:sw;
  canvas.height=sideways?sw:sh;
@@ -221,25 +179,16 @@ function renderEditor(){
  canvas.style.display="block";
  $("placeholder").style.display="none";
 }
-
 function loadEditorFile(file){
  if(!file)return;
- if(!file.type.startsWith("image/")){
-  alert("Please choose a valid image.");
-  return;
- }
+ if(!file.type.startsWith("image/"))return alert("Choose a valid image.");
  const reader=new FileReader();
  reader.onerror=()=>alert("Could not read this image.");
  reader.onload=()=>{
   const img=new Image();
   img.onload=()=>{
-   sourceImage=img;
-   filterName="none";
-   rotation=0;
-   flip=false;
-   document.querySelectorAll("[data-filter]").forEach(b=>
-    b.classList.toggle("active",b.dataset.filter==="none")
-   );
+   sourceImage=img;filterName="none";rotation=0;flip=false;
+   document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter==="none"));
    renderEditor();
   };
   img.onerror=()=>alert("This image could not be opened.");
@@ -247,65 +196,39 @@ function loadEditorFile(file){
  };
  reader.readAsDataURL(file);
 }
-
-$("file").addEventListener("change",e=>{
- loadEditorFile(e.target.files[0]);
- e.target.value="";
-});
-$("file2").addEventListener("change",e=>{
- loadEditorFile(e.target.files[0]);
- e.target.value="";
-});
-
+$("file").addEventListener("change",e=>{loadEditorFile(e.target.files[0]);e.target.value=""});
+$("file2").addEventListener("change",e=>{loadEditorFile(e.target.files[0]);e.target.value=""});
 document.querySelectorAll("[data-filter]").forEach(b=>{
- if(b.dataset.filter){
-  b.addEventListener("click",()=>{
-   if(!sourceImage){
-    alert("Upload a photo first.");
-    return;
-   }
-   filterName=b.dataset.filter;
-   document.querySelectorAll("[data-filter]").forEach(x=>
-    x.classList.toggle("active",x===b)
-   );
-   renderEditor();
-  });
- }
+ if(!b.dataset.filter)return;
+ b.addEventListener("click",()=>{
+  if(!sourceImage)return alert("Upload a photo first.");
+  filterName=b.dataset.filter;
+  document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));
+  renderEditor();
+ });
 });
-
 $("rotate").onclick=()=>{
  if(!sourceImage)return alert("Upload a photo first.");
- rotation=(rotation+90)%360;
- renderEditor();
+ rotation=(rotation+90)%360;renderEditor();
 };
-
 $("flip").onclick=()=>{
  if(!sourceImage)return alert("Upload a photo first.");
- flip=!flip;
- renderEditor();
+ flip=!flip;renderEditor();
 };
-
 $("reset").onclick=()=>{
  if(!sourceImage)return alert("Upload a photo first.");
- filterName="none";
- rotation=0;
- flip=false;
- document.querySelectorAll("[data-filter]").forEach(b=>
-  b.classList.toggle("active",b.dataset.filter==="none")
- );
+ filterName="none";rotation=0;flip=false;
+ document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter==="none"));
  renderEditor();
 };
-
 $("download").onclick=()=>{
  if(!sourceImage)return alert("Upload a photo first.");
  renderEditor();
  canvas.toBlob(blob=>{
   if(!blob)return alert("Could not export this image.");
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download="AIVEX-edited-photo.png";
-  a.click();
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="AIVEX-edited-photo.png";a.click();
+  if(window.AIVEX)window.AIVEX.saveHistory("Photo Editor export");
   setTimeout(()=>URL.revokeObjectURL(url),5000);
  },"image/png");
 };
@@ -313,151 +236,98 @@ $("download").onclick=()=>{
 /* AI image processing */
 let originalImage="",processedImage="";
 const enhancerPreview=$("enhancerPreview");
-
 $("enhancerFile").addEventListener("change",e=>{
- const file=e.target.files[0];
- if(!file)return;
- if(!file.type.startsWith("image/")){
-  setStatus("aivexPhotoStatus","Please choose a valid image.");
-  return;
- }
+ const file=e.target.files[0];if(!file)return;
+ if(!file.type.startsWith("image/")){setStatus("aivexPhotoStatus","Choose a valid image.");return}
  const reader=new FileReader();
  reader.onload=()=>{
-  originalImage=reader.result;
-  processedImage="";
+  originalImage=reader.result;processedImage="";
   enhancerPreview.src=originalImage;
   enhancerPreview.style.display="block";
   $("enhancerPlaceholder").style.display="none";
   setStatus("aivexPhotoStatus","Photo uploaded. Ready to process.");
  };
  reader.onerror=()=>setStatus("aivexPhotoStatus","Could not read this photo.");
- reader.readAsDataURL(file);
- e.target.value="";
+ reader.readAsDataURL(file);e.target.value="";
 });
-
 async function postImage(path,payload){
  const response=await fetch(API+path,{
   method:"POST",
   headers:{"Content-Type":"application/json"},
   body:JSON.stringify(payload)
  });
- let result;
- try{result=await response.json()}
- catch{throw new Error("The server returned an invalid response.")}
- if(!response.ok||!result.success||!result.image){
-  throw new Error(result.message||"Image processing failed.");
- }
+ let result={};
+ try{result=await response.json()}catch{}
+ if(!response.ok)throw new Error(result.message||result.error||"Server request failed.");
+ if(!result.image)throw new Error(result.message||"No processed image was returned by the server.");
  return result.image;
 }
-
 $("enhanceImage").onclick=async()=>{
- if(!originalImage){
-  return setStatus("aivexPhotoStatus","Upload a photo first.");
- }
- const b=$("enhanceImage");
- b.disabled=true;
- b.textContent="PROCESSING...";
+ if(!originalImage)return setStatus("aivexPhotoStatus","Upload a photo first.");
+ const b=$("enhanceImage");b.disabled=true;b.textContent="PROCESSING...";
  setStatus("aivexPhotoStatus","Enhancing your photo...");
  try{
-  processedImage=await postImage("/api/resize-photo",{
-   image:originalImage,width:1200,height:1200
-  });
+  processedImage=await postImage("/api/resize-photo",{image:originalImage,width:1200,height:1200});
   enhancerPreview.src=processedImage;
   setStatus("aivexPhotoStatus","Enhancement complete. Download your photo.");
  }catch(e){
-  console.error(e);
-  setStatus("aivexPhotoStatus","Enhancement failed: "+e.message);
- }finally{
-  b.disabled=false;
-  b.textContent="HD ENHANCE";
- }
+  console.error(e);setStatus("aivexPhotoStatus","Enhancement failed: "+e.message);
+ }finally{b.disabled=false;b.textContent="HD ENHANCE"}
 };
-
 $("applyPrompt").onclick=async()=>{
  const prompt=$("aivexPhotoPrompt").value.trim();
  if(!originalImage)return setStatus("aivexPhotoStatus","Upload a photo first.");
  if(!prompt)return setStatus("aivexPhotoStatus","Describe the edit you want.");
-
- const b=$("applyPrompt");
- b.disabled=true;
- b.textContent="AI EDITING...";
+ const b=$("applyPrompt");b.disabled=true;b.textContent="AI EDITING...";
  setStatus("aivexPhotoStatus","Processing your edit...");
  try{
-  processedImage=await postImage("/api/edit-photo",{
-   image:originalImage,prompt
-  });
+  processedImage=await postImage("/api/edit-photo",{image:originalImage,prompt});
   enhancerPreview.src=processedImage;
   setStatus("aivexPhotoStatus","AI editing complete.");
  }catch(e){
-  console.error(e);
-  setStatus("aivexPhotoStatus","AI editing failed: "+e.message);
- }finally{
-  b.disabled=false;
-  b.textContent="APPLY AI PROMPT";
- }
+  console.error(e);setStatus("aivexPhotoStatus","AI editing failed: "+e.message);
+ }finally{b.disabled=false;b.textContent="APPLY AI PROMPT"}
 };
-
 $("showBefore").onclick=()=>{
  if(!originalImage)return setStatus("aivexPhotoStatus","Upload a photo first.");
- enhancerPreview.src=originalImage;
- setStatus("aivexPhotoStatus","Showing original photo.");
+ enhancerPreview.src=originalImage;setStatus("aivexPhotoStatus","Showing original photo.");
 };
-
 $("showAfter").onclick=()=>{
  if(!originalImage)return setStatus("aivexPhotoStatus","Upload a photo first.");
  enhancerPreview.src=processedImage||originalImage;
- setStatus("aivexPhotoStatus",processedImage?
-  "Showing processed photo.":"No processed version yet.");
+ setStatus("aivexPhotoStatus",processedImage?"Showing processed photo.":"No processed version yet.");
 };
-
 $("downloadEnhanced").onclick=()=>{
  const data=processedImage||originalImage;
  if(!data)return setStatus("aivexPhotoStatus","Upload a photo first.");
- const a=document.createElement("a");
- a.href=data;
- a.download=processedImage?
-  "aivex-enhanced-photo.png":"aivex-original-photo.png";
+ const a=document.createElement("a");a.href=data;
+ a.download=processedImage?"aivex-enhanced-photo.png":"aivex-original-photo.png";
  a.click();
+ if(window.AIVEX)window.AIVEX.saveHistory(processedImage?"AI Image Edit":"Original Photo Download");
 };
-
 document.querySelectorAll("[data-info-tool]").forEach(b=>{
- b.onclick=()=>setStatus(
-  "aivexPhotoStatus",
-  b.dataset.infoTool+" is not connected yet. A compatible AI processing endpoint is required."
- );
+ b.onclick=()=>setStatus("aivexPhotoStatus",b.dataset.infoTool+" is not connected yet.");
 });
-
 $("textPromptButton").onclick=()=>{
  const p=$("textPrompt").value.trim();
- setStatus("textStatus",p?
-  "Prompt entered. Connect an image-generation API to generate an image.":
-  "Enter an image description first.");
+ setStatus("textStatus",p?"Prompt saved. Image generation API is not connected yet.":"Enter an image description first.");
 };
-
 $("videoImageFile").onchange=e=>{
  const f=e.target.files[0];
- setStatus("imageVideoStatus",f?
-  "Image selected: "+f.name+". An image-to-video API is required to render a video.":
-  "Choose an image.");
+ setStatus("imageVideoStatus",f?"Image selected: "+f.name+". Video generation API is not connected yet.":"Choose an image.");
 };
-
 let videoURL="";
 $("videoFile").onchange=e=>{
- const f=e.target.files[0];
- if(!f)return;
+ const f=e.target.files[0];if(!f)return;
  if(videoURL)URL.revokeObjectURL(videoURL);
  videoURL=URL.createObjectURL(f);
  $("videoPreview").src=videoURL;
  $("videoPreview").classList.remove("hide");
- setStatus("videoStatus","Video loaded for local preview. AI editing/export is not connected.");
+ setStatus("videoStatus","Video loaded for local preview. AI editing is not connected.");
 };
-
 $("bgFile").onchange=e=>{
- const f=e.target.files[0];
- if(!f)return;
- if(!f.type.startsWith("image/")){
-  return setStatus("bgStatus","Please choose a valid image.");
- }
+ const f=e.target.files[0];if(!f)return;
+ if(!f.type.startsWith("image/"))return setStatus("bgStatus","Choose a valid image.");
  const reader=new FileReader();
  reader.onload=()=>{
   $("bgPreview").src=reader.result;
@@ -468,128 +338,75 @@ $("bgFile").onchange=e=>{
  reader.readAsDataURL(f);
 };
 
-/* Community storage */
-let communityUid="guest";
+/* Community: local browser storage */
 let communityKey="aivex_community_v3_guest";
-let community={reviews:[],comments:[],rating:0};
-let stars=0;
-
+let community={reviews:[],comments:[],rating:0},stars=0;
 function saveCommunity(){
- try{
-  localStorage.setItem(communityKey,JSON.stringify(community));
- }catch(e){console.warn("Community storage:",e)}
+ try{localStorage.setItem(communityKey,JSON.stringify(community))}
+ catch(e){console.warn("Community storage:",e)}
 }
-
 function renderCommunity(){
- const reviews=$("reviews");
- const comments=$("comments");
- reviews.replaceChildren();
- comments.replaceChildren();
-
- if(!community.reviews.length){
-  reviews.textContent="No reviews yet.";
- }
-
+ const reviews=$("reviews"),comments=$("comments");
+ reviews.replaceChildren();comments.replaceChildren();
+ if(!community.reviews.length)reviews.textContent="No reviews yet.";
  community.reviews.slice().reverse().forEach(item=>{
-  const d=document.createElement("div");
-  d.className="review";
+  const d=document.createElement("div");d.className="review";
   const strong=document.createElement("strong");
   strong.textContent="★".repeat(item.stars||0)+" ";
-  d.append(strong,document.createTextNode(item.text));
-  reviews.append(d);
+  d.append(strong,document.createTextNode(item.text));reviews.append(d);
  });
-
- if(!community.comments.length){
-  comments.textContent="No comments yet.";
- }
-
+ if(!community.comments.length)comments.textContent="No comments yet.";
  community.comments.slice().reverse().forEach(item=>{
-  const d=document.createElement("div");
-  d.className="comment";
+  const d=document.createElement("div");d.className="comment";
   const strong=document.createElement("strong");
   strong.textContent=(item.name||"Member")+": ";
-  d.append(strong,document.createTextNode(item.text));
-  comments.append(d);
+  d.append(strong,document.createTextNode(item.text));comments.append(d);
  });
 }
-
 function loadCommunity(uid){
- communityUid=uid||"guest";
- communityKey="aivex_community_v3_"+communityUid;
- community={reviews:[],comments:[],rating:0};
- stars=0;
- document.querySelectorAll("[data-star]").forEach(b=>
-  b.classList.remove("selected")
- );
- try{
-  const saved=JSON.parse(localStorage.getItem(communityKey)||"{}");
-  community={...community,...saved};
- }catch(e){console.warn(e)}
+ communityKey="aivex_community_v3_"+(uid||"guest");
+ community={reviews:[],comments:[],rating:0};stars=0;
+ document.querySelectorAll("[data-star]").forEach(b=>b.classList.remove("selected"));
+ try{community={...community,...JSON.parse(localStorage.getItem(communityKey)||"{}")}}
+ catch(e){console.warn(e)}
  renderCommunity();
 }
-
 document.querySelectorAll("[data-star]").forEach(b=>{
  b.onclick=()=>{
   stars=Number(b.dataset.star);
-  document.querySelectorAll("[data-star]").forEach(x=>
-   x.classList.toggle("selected",Number(x.dataset.star)<=stars)
-  );
+  document.querySelectorAll("[data-star]").forEach(x=>x.classList.toggle("selected",Number(x.dataset.star)<=stars));
  };
 });
-
 $("submitStars").onclick=()=>{
  if(!stars)return setStatus("starStatus","Choose a rating first.");
- community.rating=stars;
- saveCommunity();
+ community.rating=stars;saveCommunity();
  setStatus("starStatus","Your "+stars+"-star rating was saved in this browser.");
 };
-
 $("sendReview").onclick=()=>{
  const t=$("reviewInput").value.trim();
  if(!t)return;
  community.reviews.push({text:t,stars:stars||5});
- $("reviewInput").value="";
- saveCommunity();
- renderCommunity();
+ $("reviewInput").value="";saveCommunity();renderCommunity();
 };
-
 $("sendComment").onclick=()=>{
  const t=$("commentInput").value.trim();
  if(!t)return;
  community.comments.push({text:t,name:"Member"});
- $("commentInput").value="";
- saveCommunity();
- renderCommunity();
+ $("commentInput").value="";saveCommunity();renderCommunity();
 };
-
-window.addEventListener("aivex:user-changed",e=>
- loadCommunity(e.detail?.uid||"guest")
-);
+window.addEventListener("aivex:user-changed",e=>loadCommunity(e.detail?.uid||"guest"));
 loadCommunity("guest");
 })();
 </script>
-<!-- FIREBASE EMAIL/PASSWORD AUTHENTICATION -->
+
+<!-- FIREBASE ACCOUNT SYSTEM -->
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
 import {
- getAuth,
- createUserWithEmailAndPassword,
- signInWithEmailAndPassword,
- sendPasswordResetEmail,
- updateProfile,
- signOut,
- onAuthStateChanged,
- setPersistence,
- browserLocalPersistence
+ getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,
+ setPersistence,browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-import {
- getFirestore,
- doc,
- setDoc,
- serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import {getFirestore,doc,setDoc,getDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyANiRXtzzoL9wyAlw9sLXe66TQOz8CWyCw",
@@ -600,295 +417,251 @@ const firebaseConfig={
  appId:"1:405116713276:web:a40fc4815d9ec2c6684639",
  measurementId:"G-CR9SRHBRX7"
 };
-
 const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-
+const auth=getAuth(app),db=getFirestore(app);
+const API="https://aivex-api-57uc.onrender.com";
 const $=id=>document.getElementById(id);
-const gate=$("welcomeGate");
-const settings=$("settingsBtn");
+const gate=$("welcomeGate"),settings=$("settingsBtn");
 const accountModal=$("accountModal");
-const loginPanel=$("loginPanel");
-const createPanel=$("createPanel");
-const welcomeMessage=$("welcomeMessage");
-const accountMessage=$("accountMessage");
+const loginPanel=$("loginPanel"),createPanel=$("createPanel");
+const welcomeMessage=$("welcomeMessage"),accountMessage=$("accountMessage");
+let pendingSignup=null,currentUser=null;
 
-function message(text,type=""){
- welcomeMessage.textContent=text;
- welcomeMessage.className="auth-message"+(type?" "+type:"");
+function message(t){welcomeMessage.textContent=t}
+async function api(path,data){
+ const r=await fetch(API+path,{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify(data)
+ });
+ let j={};try{j=await r.json()}catch{}
+ if(!r.ok||j.success===false)throw new Error(j.message||j.error||"Request failed. Please try again.");
+ return j;
 }
-
-function friendly(error){
- const map={
-  "auth/invalid-email":"Please enter a valid email address.",
-  "auth/user-not-found":"Unable to sign in with these details. Check your email and password.",
-  "auth/wrong-password":"Unable to sign in with these details. Check your email and password.",
-  "auth/invalid-credential":"Incorrect email or password.",
-  "auth/email-already-in-use":"This email is already registered. Please log in.",
-  "auth/weak-password":"Please choose a stronger password.",
-  "auth/too-many-requests":"Too many attempts. Please try again later.",
-  "auth/network-request-failed":"Network error. Check your internet connection.",
-  "auth/operation-not-allowed":"Email/Password sign-in is not enabled in Firebase.",
-  "auth/requires-recent-login":"Please log in again before repeating this action."
- };
- return map[error.code]||"Something went wrong. Please try again.";
-}
-
 function showLogin(){
  createPanel.classList.add("hide");
  loginPanel.classList.remove("hide");
  message("");
 }
-
 function showCreate(){
  loginPanel.classList.add("hide");
  createPanel.classList.remove("hide");
+ $("otpPanel").classList.add("hide");
  message("");
 }
-
 $("showCreate").addEventListener("click",showCreate);
 $("showLogin").addEventListener("click",showLogin);
 
-async function saveProfile(user){
+async function saveProfile(user,extra={}){
  await setDoc(doc(db,"users",user.uid,"profile","main"),{
   uid:user.uid,
+  username:user.displayName||"",
   displayName:user.displayName||"",
   email:user.email||"",
-  photoURL:user.photoURL||"",
-  provider:user.providerData?.[0]?.providerId||"password",
-  updatedAt:serverTimestamp()
+  updatedAt:serverTimestamp(),
+  ...extra
  },{merge:true});
 }
 
-/* CREATE ACCOUNT */
+/* Signup OTP */
 $("createForm").addEventListener("submit",async e=>{
  e.preventDefault();
-
- const name=$("createName").value.trim();
- const email=$("createEmail").value.trim();
+ const username=$("createName").value.trim();
+ const email=$("createEmail").value.trim().toLowerCase();
  const password=$("createPassword").value;
  const confirm=$("confirmPassword").value;
- const button=$("createButton");
-
- if(!name)return message("Please enter your name.","error");
- if(password.length<6)return message("Password must contain at least 6 characters.","error");
- if(password!==confirm)return message("Passwords do not match.","error");
-
- button.disabled=true;
- button.textContent="CREATING ACCOUNT...";
- message("Creating your AIVEX account...","loading");
-
- let createdUser=null;
-
+ const b=$("createButton");
+ if(!/^[A-Za-z0-9_]{3,20}$/.test(username))return message("Username must be 3–20 letters, numbers or underscores.");
+ if(password.length<8)return message("Password must contain at least 8 characters.");
+ if(password!==confirm)return message("Passwords do not match.");
+ pendingSignup={username,email,password};
+ b.disabled=true;b.textContent="SENDING OTP...";
+ message("Sending verification code...");
  try{
+  await api("/api/signup/request",{username,email,password});
+  $("otpPanel").classList.remove("hide");
+  $("signupOtp").focus();
+  message("OTP sent. Check your inbox and spam folder.");
+  b.textContent="RESEND OTP";
+ }catch(err){
+  message(err.message);b.textContent="SEND EMAIL OTP";
+ }finally{b.disabled=false}
+});
+$("verifySignupButton").addEventListener("click",async()=>{
+ if(!pendingSignup)return message("Enter your details and request an OTP first.");
+ const otp=$("signupOtp").value.trim(),b=$("verifySignupButton");
+ if(!/^\d{6}$/.test(otp))return message("Enter the 6-digit OTP.");
+ b.disabled=true;b.textContent="VERIFYING...";
+ try{
+  await api("/api/signup/verify",{email:pendingSignup.email,otp});
   await setPersistence(auth,browserLocalPersistence);
-
-  const result=await createUserWithEmailAndPassword(
-   auth,email,password
-  );
-
-  createdUser=result.user;
-
-  await updateProfile(createdUser,{
-   displayName:name
-  });
-
-  try{
-   await saveProfile(createdUser);
-  }catch(profileError){
-   console.error("AIVEX profile save:",profileError);
-   message(
-    "Your account was created, but profile sync failed. Check your connection.",
-    "error"
-   );
-   return;
-  }
-
-  $("createForm").reset();
-  message("Account created successfully.","success");
-
- }catch(error){
-  console.error("AIVEX registration:",error);
-
-  if(createdUser){
-   message(
-    "Your account exists, but some profile details could not be saved. Please log in.",
-    "error"
-   );
-  }else{
-   message(friendly(error),"error");
-  }
-
- }finally{
-  button.disabled=false;
-  button.textContent="CREATE ACCOUNT";
- }
+  await signInWithEmailAndPassword(auth,pendingSignup.email,pendingSignup.password);
+  $("createForm").reset();$("signupOtp").value="";
+  pendingSignup=null;
+  message("Account created successfully.");
+ }catch(err){message(err.message)}
+ finally{b.disabled=false;b.textContent="VERIFY & CREATE ACCOUNT"}
 });
 
-/* LOG IN */
+/* Login with email or username */
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
-
- const email=$("loginEmail").value.trim();
+ const identifier=$("loginEmail").value.trim();
  const password=$("loginPassword").value;
- const button=$("loginButton");
-
- button.disabled=true;
- button.textContent="SIGNING IN...";
- message("Signing in to AIVEX...","loading");
-
+ const b=$("loginButton");
+ b.disabled=true;b.textContent="SIGNING IN...";
+ message("Checking your account...");
  try{
+  let email=identifier;
+  if(!identifier.includes("@")){
+   const found=await api("/api/auth/username-lookup",{username:identifier});
+   if(!found.email)throw new Error("Username was not found.");
+   email=found.email;
+  }
   await setPersistence(auth,browserLocalPersistence);
-
-  await signInWithEmailAndPassword(
-   auth,email,password
-  );
-
-  message("Login successful.","success");
-
- }catch(error){
-  console.error("AIVEX login:",error);
-  message(friendly(error),"error");
-
- }finally{
-  button.disabled=false;
-  button.textContent="LOG IN";
- }
+  await signInWithEmailAndPassword(auth,email,password);
+  message("Login successful.");
+ }catch(err){message(err.message||"Username/email or password is incorrect.")}
+ finally{b.disabled=false;b.textContent="LOG IN"}
 });
 
-/* FORGOT PASSWORD */
+/* Password reset */
 $("forgotPassword").addEventListener("click",async()=>{
- const email=$("loginEmail").value.trim();
- const button=$("forgotPassword");
-
- if(!email){
-  message("Enter your email address first.","error");
-  $("loginEmail").focus();
-  return;
- }
-
- button.disabled=true;
- button.textContent="SENDING...";
-
- message("Sending password reset email...","loading");
-
+ let email=$("loginEmail").value.trim();
+ if(!email)return message("Enter your account email or username first.");
  try{
-  await sendPasswordResetEmail(auth,email);
-
-  message(
-   "If an account is registered with this address, a password reset email will be sent. Check your inbox and spam folder.",
-   "success"
-  );
-
- }catch(error){
-  console.error("Password reset:",error);
-  message(friendly(error),"error");
-
- }finally{
-  button.disabled=false;
-  button.textContent="Forgot password?";
- }
+  if(!email.includes("@")){
+   const found=await api("/api/auth/username-lookup",{username:email});
+   email=found.email;
+  }
+  await api("/api/password-reset/request",{email});
+  const otp=prompt("Enter the 6-digit OTP sent to your email:");
+  if(!otp)return;
+  const newPassword=prompt("Enter your new password (at least 8 characters):");
+  if(!newPassword)return;
+  if(newPassword.length<8)return message("Password must contain at least 8 characters.");
+  await api("/api/password-reset/confirm",{email,otp,newPassword});
+  message("Password changed. You can now log in.");
+ }catch(err){message(err.message)}
 });
 
-/* SHOW SIGNED-IN APP */
+/* Local edit history */
+function historyKey(uid){return "aivex_history_"+uid}
+function getHistory(uid){
+ try{return JSON.parse(localStorage.getItem(historyKey(uid))||"[]")}
+ catch{return []}
+}
+function renderHistory(){
+ const box=$("historyList");
+ if(!currentUser){box.textContent="Sign in to view your history.";return}
+ const items=getHistory(currentUser.uid);
+ box.replaceChildren();
+ if(!items.length){box.textContent="No saved edits yet.";return}
+ items.slice().reverse().forEach(item=>{
+  const d=document.createElement("div");
+  d.style.padding="8px 0";
+  d.style.borderBottom="1px solid var(--line)";
+  d.textContent=item.name+" · "+new Date(item.date).toLocaleString();
+  box.append(d);
+ });
+}
+window.AIVEX={
+ saveHistory(name){
+  if(!currentUser)return;
+  const items=getHistory(currentUser.uid);
+  items.push({name,date:Date.now()});
+  try{localStorage.setItem(historyKey(currentUser.uid),JSON.stringify(items.slice(-50)))}
+  catch(e){console.warn("History storage full",e)}
+  renderHistory();
+ }
+};
+
+/* Profile photo: saved locally, not as an invalid Firebase data URL */
 function showApp(user){
+ currentUser=user;
  gate.style.display="none";
  settings.classList.remove("hide");
-
- $("accountName").textContent=user.displayName||"AIVEX Creator";
+ $("accountName").textContent="@"+(user.displayName||"creator");
  $("accountEmail").textContent=user.email||"";
-
  const avatar=$("accountAvatar");
-
- if(user.photoURL){
-  avatar.src=user.photoURL;
-  avatar.classList.remove("hide");
+ const savedPhoto=localStorage.getItem("aivex_avatar_"+user.uid);
+ if(savedPhoto){
+  avatar.src=savedPhoto;avatar.classList.remove("hide");
  }else{
-  avatar.removeAttribute("src");
-  avatar.classList.add("hide");
+  avatar.removeAttribute("src");avatar.classList.add("hide");
  }
+ renderHistory();
+ window.dispatchEvent(new CustomEvent("aivex:user-changed",{detail:{uid:user.uid}}));
 }
-
-/* SHOW LOGIN SCREEN */
 function showWelcome(){
+ currentUser=null;
  gate.style.display="flex";
  settings.classList.add("hide");
  accountModal.style.display="none";
  showLogin();
+ window.dispatchEvent(new CustomEvent("aivex:user-changed",{detail:{uid:null}}));
 }
-
-/* ACCOUNT SETTINGS */
 settings.addEventListener("click",()=>{
- accountModal.style.display="flex";
+ accountModal.style.display="flex";renderHistory();
 });
-
-$("closeAccount").addEventListener("click",()=>{
- accountModal.style.display="none";
-});
-
+$("closeAccount").addEventListener("click",()=>accountModal.style.display="none");
 accountModal.addEventListener("click",e=>{
- if(e.target===accountModal){
-  accountModal.style.display="none";
- }
+ if(e.target===accountModal)accountModal.style.display="none";
 });
-
-/* LOG OUT */
 $("logoutBtn").addEventListener("click",async()=>{
- const button=$("logoutBtn");
-
- button.disabled=true;
- button.textContent="SIGNING OUT...";
+ const b=$("logoutBtn");b.disabled=true;
  accountMessage.textContent="Signing out...";
-
- try{
-  await signOut(auth);
-  accountMessage.textContent="Signed out successfully.";
-
- }catch(error){
-  console.error("AIVEX logout:",error);
-  accountMessage.textContent=friendly(error);
-
- }finally{
-  button.disabled=false;
-  button.textContent="LOG OUT";
- }
+ try{await signOut(auth);accountMessage.textContent="Signed out."}
+ catch(e){accountMessage.textContent=e.message}
+ finally{b.disabled=false}
 });
 
-/* AUTH SESSION CHECK */
+/* Theme */
+$("themeToggle").checked=localStorage.getItem("aivex_theme")==="light";
+document.body.classList.toggle("light-mode",$("themeToggle").checked);
+$("themeToggle").addEventListener("change",e=>{
+ document.body.classList.toggle("light-mode",e.target.checked);
+ localStorage.setItem("aivex_theme",e.target.checked?"light":"dark");
+});
+
+/* Profile photo local storage */
+$("profilePhotoInput").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file||!currentUser)return;
+ if(!file.type.startsWith("image/"))return accountMessage.textContent="Choose an image file.";
+ if(file.size>2*1024*1024)return accountMessage.textContent="Choose an image under 2 MB.";
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   localStorage.setItem("aivex_avatar_"+currentUser.uid,reader.result);
+   $("accountAvatar").src=reader.result;
+   $("accountAvatar").classList.remove("hide");
+   accountMessage.textContent="Profile photo saved on this device.";
+  }catch(err){accountMessage.textContent="Could not save photo. Try a smaller image."}
+ };
+ reader.onerror=()=>accountMessage.textContent="Could not read this photo.";
+ reader.readAsDataURL(file);
+ e.target.value="";
+});
+
+/* Firebase session */
 onAuthStateChanged(auth,async user=>{
- if(!user){
-  showWelcome();
-
-  window.dispatchEvent(
-   new CustomEvent("aivex:user-changed",{
-    detail:{uid:null}
-   })
-  );
-
-  return;
- }
-
+ if(!user){showWelcome();return}
  showApp(user);
-
- window.dispatchEvent(
-  new CustomEvent("aivex:user-changed",{
-   detail:{uid:user.uid}
-  })
- );
-
  try{
+  const ref=doc(db,"users",user.uid,"profile","main");
+  const snap=await getDoc(ref);
+  if(snap.exists()){
+   const data=snap.data();
+   if(data.username)$("accountName").textContent="@"+data.username;
+  }
   await saveProfile(user);
-  console.log("AIVEX profile synced:",user.uid);
-
- }catch(error){
-  console.error("Firestore profile sync:",error);
-  accountMessage.textContent=
-   "Profile sync failed. Check Firestore rules and connection.";
+ }catch(err){
+  console.error("Profile sync",err);
+  accountMessage.textContent="Profile sync issue: check Firestore rules.";
  }
 });
 </script>
-
 <script>
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
@@ -898,6 +671,5 @@ if("serviceWorker" in navigator){
  });
 }
 </script>
-
 </body>
 </html>
