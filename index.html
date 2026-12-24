@@ -33,6 +33,7 @@ html{
  scroll-padding-top:90px;
  background:#ffffff;
  touch-action:pan-x pan-y;
+ -ms-touch-action:pan-x pan-y;
 }
 
 body{
@@ -42,6 +43,8 @@ body{
  font-family:Inter,Arial,sans-serif;
  line-height:1.6;
  overscroll-behavior:contain;
+ touch-action:pan-x pan-y;
+ -ms-touch-action:pan-x pan-y;
 }
 
 button,input,textarea,select{font:inherit}
@@ -1381,6 +1384,42 @@ if("serviceWorker" in navigator){
 }
 </script>
 
+<script>
+/* AIVEX ZOOM CONTROL */
+(function(){
+
+ /* Block pinch zoom on browsers that honor touch-action */
+ document.documentElement.style.touchAction="pan-x pan-y";
+ document.body.style.touchAction="pan-x pan-y";
+
+ /* Block multi-touch pinch gestures */
+ document.addEventListener("touchmove",function(event){
+  if(event.touches && event.touches.length>1){
+   event.preventDefault();
+  }
+ },{passive:false});
+
+ /* Block Safari gesture zoom */
+ ["gesturestart","gesturechange","gestureend"].forEach(function(type){
+  document.addEventListener(type,function(event){
+   event.preventDefault();
+  },{passive:false});
+ });
+
+ /* Block double-tap zoom */
+ document.addEventListener("dblclick",function(event){
+  event.preventDefault();
+ },{passive:false});
+
+ /* Block Ctrl + mouse-wheel zoom */
+ document.addEventListener("wheel",function(event){
+  if(event.ctrlKey){
+   event.preventDefault();
+  }
+ },{passive:false});
+
+})();
+</script>
+
 </body>
 </html>
-
