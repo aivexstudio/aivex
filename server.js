@@ -1,3 +1,4 @@
+
 const express = require("express");
 const cors = require("cors");
 const sharp = require("sharp");
@@ -11,209 +12,400 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: "30mb" }));
 
+const PORT = process.env.PORT || 3000;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const GEMINI_MODEL = "gemini-3.1-flash-image";
-
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const OTP_SECRET = process.env.OTP_SECRET;
 
-const resend = RESEND_API_KEY
-  ? new Resend(RESEND_API_KEY)
-  : null;
-
-// Firebase Admin
-const serviceAccountPath =
-  process.env.FIREBASE_SERVICE_ACCOUNT_PATH ||
-  "/etc/secrets/firebase-service-account.json";
-
-if (!fs.existsSync(serviceAccountPath)) {
-  throw new Error("Firebase service account file is missing.");
+if (!OTP_SECRET) {
+  throw new Error("OTP_SECRET environment variable is missing");
 }
 
-const serviceAccount = JSON.parse(
-  fs.readFileSync(serviceAccountPath, "utf8")
-);
+if (!admin.apps.length) {
+  const servicePath =
+    process.env.FIREBASE_SERVICE_ACCOUNT_PATH ||
+    "/etc/secrets/firebase-service-account.json";
 
-admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount)
-});
+  if (!fs.existsSync(servicePath)) {
+    throw new Error("Firebase service account file not found");
+  }
+
+  const serviceAccount = JSON.parse(
+    fs.readFileSync(servicePath, "utf8")
+  );
+
+  admin.initializeApp({
+    credential: admin.credential.cert(serviceAccount)
+  });
+}
 
 const auth = admin.auth();
+const db = admin.firestore();
+const resend = RESEND_API_KEY ? new Resend(RESEND_API_KEY) : null;
 
-// Temporary OTP storage
 const otpStore = new Map();
+const signupStore = new Map();
 const requestLimits = new Map();
 
 const OTP_EXPIRY = 5 * 60 * 1000;
-const RESEND_COOLDOWN = 60 * 1000;
+const RESEND_WAIT = 60 * 1000;
 const MAX_ATTEMPTS = 5;
 
-app.get("/", (req, res) => {
-  res.json({
-    name: "AIVEX API",
-    status: "online",
-    message: "AIVEX AI Photo Studio is ready!"
-  });
-});
-
-// Secure OTP helpers
-function createOTP() {
-  return crypto.randomInt(100000, 1000000).toString();
+function normalizeEmail(email) {
+  return String(email || "").trim().toLowerCase();
 }
 
-function hashOTP(email, otp) {
+function normalizeUsername(username) {
+  return String(username || "").trim().toLowerCase();
+}
+
+function validEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function validUsername(username) {
+  return /^[a-zA-Z0-9_]{3,20}$/.test(username);
+}
+
+function hashOTP(email, otp, purpose = "reset") {
   return crypto
     .createHmac("sha256", OTP_SECRET)
-    .update(email + ":" + otp)
+    .update(`${purpose}:${email}:${otp}`)
     .digest("hex");
 }
 
-function getImageBuffer(image) {
-  const base64 = image.replace(/^data:image\/\w+;base64,/, "");
+function safeCompare(a, b) {
+  const first = Buffer.from(String(a));
+  const second = Buffer.from(String(b));
+
+  return first.length === second.length &&
+    crypto.timingSafeEqual(first, second);
+}
+
+function checkLimit(key, cooldown = RESEND_WAIT) {
+  const now = Date.now();
+  const last = requestLimits.get(key) || 0;
+
+  if (now - last < cooldown) return false;
+
+  requestLimits.set(key, now);
+  return true;
+}
+
+function generateOTP() {
+  return crypto.randomInt(100000, 1000000).toString();
+}
+
+async function sendOTP(email, otp, subject) {
+  if (!resend) {
+    throw new Error("Email service is not configured");
+  }
+
+  await resend.emails.send({
+    from: "AIVEX <onboarding@resend.dev>",
+    to: email,
+    subject,
+    html: `
+      <div style="font-family:Arial,sans-serif;padding:25px">
+        <h2 style="color:#12b8a5">AIVEX</h2>
+        <p>Your verification code is:</p>
+        <h1 style="letter-spacing:8px">${otp}</h1>
+        <p>This code expires in 5 minutes.</p>
+        <p>If you did not request this code, ignore this email.</p>
+      </div>
+    `
+  });
+}
+
+function getImageBuffer(value) {
+  if (!value) throw new Error("Image is required");
+
+  const base64 = String(value).replace(
+    /^data:image\/[a-zA-Z0-9.+-]+;base64,/,
+    ""
+  );
+
   return Buffer.from(base64, "base64");
 }
 
-// Request password reset OTP
-app.post("/api/password-reset/request", async (req, res) => {
-  const genericResponse = {
-    success: true,
-    message: "If this email is registered, a verification code will be sent."
-  };
+function imageData(buffer, mime = "image/png") {
+  return `data:${mime};base64,${buffer.toString("base64")}`;
+}
 
+app.get("/", (req, res) => {
+  res.json({
+    status: "online",
+    name: "AIVEX API",
+    version: "2.0.0"
+  });
+});
+
+/* ---------------- SIGNUP OTP ---------------- */
+
+app.post("/api/signup/request", async (req, res) => {
   try {
-    if (!OTP_SECRET || !RESEND_API_KEY || !resend) {
-      throw new Error("OTP service configuration is missing.");
-    }
+    const username = String(req.body.username || "").trim();
+    const email = normalizeEmail(req.body.email);
+    const password = String(req.body.password || "");
 
-    const email = String(req.body.email || "")
-      .trim()
-      .toLowerCase();
-
-    if (
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-      email.length > 254
-    ) {
+    if (!validUsername(username)) {
       return res.status(400).json({
-        success: false,
-        message: "Please enter a valid email address."
+        error: "Username must be 3-20 characters and use letters, numbers or underscore."
       });
     }
 
-    const now = Date.now();
-    const existing = requestLimits.get(email);
-
-    if (existing && now - existing.lastSent < RESEND_COOLDOWN) {
-      return res.json(genericResponse);
+    if (!validEmail(email)) {
+      return res.status(400).json({ error: "Enter a valid email." });
     }
 
-    if (existing && now - existing.windowStart > 60 * 60 * 1000) {
-      requestLimits.delete(email);
+    if (password.length < 8 || password.length > 128) {
+      return res.status(400).json({
+        error: "Password must be at least 8 characters."
+      });
     }
 
-    const current = requestLimits.get(email) || {
-      count: 0,
-      windowStart: now,
-      lastSent: 0
-    };
+    const usernameKey = normalizeUsername(username);
+    const limitKey = `signup:${email}`;
 
-    if (current.count >= 5) {
-      return res.json(genericResponse);
+    if (!checkLimit(limitKey)) {
+      return res.status(429).json({
+        error: "Please wait 60 seconds before requesting another OTP."
+      });
     }
 
-    // Check whether the account exists
-    let user;
+    const usernameDoc = await db
+      .collection("usernames")
+      .doc(usernameKey)
+      .get();
+
+    if (usernameDoc.exists) {
+      return res.status(409).json({ error: "Username is already taken." });
+    }
 
     try {
-      user = await auth.getUserByEmail(email);
+      await auth.getUserByEmail(email);
+      return res.status(409).json({
+        error: "An account with this email already exists."
+      });
     } catch (error) {
-      if (error.code === "auth/user-not-found") {
-        return res.json(genericResponse);
-      }
-      throw error;
+      if (error.code !== "auth/user-not-found") throw error;
     }
 
-    const otp = createOTP();
+    const otp = generateOTP();
 
-    otpStore.set(email, {
-      hash: hashOTP(email, otp),
-      expiresAt: now + OTP_EXPIRY,
+    signupStore.set(email, {
+      username,
+      usernameKey,
+      password,
+      otpHash: hashOTP(email, otp, "signup"),
+      expiresAt: Date.now() + OTP_EXPIRY,
       attempts: 0
     });
 
-    const sender =
-      process.env.RESEND_FROM_EMAIL ||
-      "AIVEX <onboarding@resend.dev>";
+    await sendOTP(email, otp, "Your AIVEX signup verification code");
 
-    const result = await resend.emails.send({
-      from: sender,
-      to: [user.email],
-      subject: "Your AIVEX verification code",
-      text:
-        `Your AIVEX password reset code is ${otp}. ` +
-        "It expires in 5 minutes. Do not share this code.",
-      html: `
-        <div style="font-family:Arial,sans-serif;padding:24px">
-          <h2>AIVEX Password Reset</h2>
-          <p>Your verification code is:</p>
-          <h1 style="letter-spacing:8px">${otp}</h1>
-          <p>This code expires in 5 minutes.</p>
-          <p>Never share this code with anyone.</p>
-        </div>
-      `
+    res.json({
+      success: true,
+      message: "Verification code sent to your email."
     });
-
-    if (result.error) {
-      throw new Error("Email delivery failed.");
-    }
-
-    current.count += 1;
-    current.lastSent = now;
-    requestLimits.set(email, current);
-
-    return res.json(genericResponse);
-
   } catch (error) {
-    console.error("Password reset request failed:", error.message);
-
-    return res.status(500).json({
-      success: false,
-      message: "Unable to process your request right now."
+    console.error("Signup request:", error.message);
+    res.status(500).json({
+      error: "Could not send verification code. Please try again."
     });
   }
 });
 
-// Verify OTP and update password
+app.post("/api/signup/verify", async (req, res) => {
+  try {
+    const email = normalizeEmail(req.body.email);
+    const otp = String(req.body.otp || "");
+
+    const pending = signupStore.get(email);
+
+    if (!pending) {
+      return res.status(400).json({
+        error: "Request a new verification code."
+      });
+    }
+
+    if (Date.now() > pending.expiresAt) {
+      signupStore.delete(email);
+      return res.status(400).json({ error: "OTP has expired." });
+    }
+
+    pending.attempts++;
+
+    if (pending.attempts > MAX_ATTEMPTS) {
+      signupStore.delete(email);
+      return res.status(429).json({
+        error: "Too many incorrect attempts. Request a new OTP."
+      });
+    }
+
+    const submittedHash = hashOTP(email, otp, "signup");
+
+    if (!safeCompare(submittedHash, pending.otpHash)) {
+      return res.status(400).json({ error: "Incorrect OTP." });
+    }
+
+    const userRecord = await auth.createUser({
+      email,
+      password: pending.password,
+      displayName: pending.username
+    });
+
+    try {
+      await db.runTransaction(async (transaction) => {
+        const usernameRef = db
+          .collection("usernames")
+          .doc(pending.usernameKey);
+
+        const existing = await transaction.get(usernameRef);
+
+        if (existing.exists) {
+          throw new Error("USERNAME_TAKEN");
+        }
+
+        transaction.set(usernameRef, {
+          uid: userRecord.uid,
+          username: pending.username,
+          createdAt: admin.firestore.FieldValue.serverTimestamp()
+        });
+
+        transaction.set(
+          db.collection("users")
+            .doc(userRecord.uid)
+            .collection("profile")
+            .doc("main"),
+          {
+            uid: userRecord.uid,
+            username: pending.username,
+            displayName: pending.username,
+            email,
+            photoURL: "",
+            createdAt: admin.firestore.FieldValue.serverTimestamp()
+          }
+        );
+      });
+    } catch (error) {
+      await auth.deleteUser(userRecord.uid);
+      throw error;
+    }
+
+    signupStore.delete(email);
+
+    res.json({
+      success: true,
+      message: "Account created successfully.",
+      uid: userRecord.uid,
+      username: pending.username
+    });
+  } catch (error) {
+    console.error("Signup verify:", error.message);
+
+    if (error.message === "USERNAME_TAKEN") {
+      return res.status(409).json({
+        error: "Username is already taken. Choose another."
+      });
+    }
+
+    res.status(500).json({
+      error: "Account creation failed. Please try again."
+    });
+  }
+});
+
+/* ---------------- USERNAME LOGIN LOOKUP ---------------- */
+
+app.post("/api/auth/username-lookup", async (req, res) => {
+  try {
+    const username = normalizeUsername(req.body.username);
+
+    if (!validUsername(username)) {
+      return res.status(400).json({ error: "Invalid username." });
+    }
+
+    if (!checkLimit(`lookup:${req.ip}`, 3000)) {
+      return res.status(429).json({ error: "Please try again shortly." });
+    }
+
+    const doc = await db.collection("usernames").doc(username).get();
+
+    if (!doc.exists) {
+      return res.status(404).json({
+        error: "Username or password is incorrect."
+      });
+    }
+
+    const data = doc.data();
+
+    const user = await auth.getUser(data.uid);
+
+    res.json({
+      success: true,
+      email: user.email
+    });
+  } catch (error) {
+    console.error("Username lookup:", error.message);
+    res.status(500).json({ error: "Login lookup failed." });
+  }
+});
+
+/* ---------------- PASSWORD RESET OTP ---------------- */
+
+app.post("/api/password-reset/request", async (req, res) => {
+  try {
+    const email = normalizeEmail(req.body.email);
+
+    if (!validEmail(email)) {
+      return res.status(400).json({ error: "Enter a valid email." });
+    }
+
+    if (!checkLimit(`reset:${email}`)) {
+      return res.status(429).json({
+        error: "Please wait before requesting another OTP."
+      });
+    }
+
+    try {
+      await auth.getUserByEmail(email);
+    } catch {
+      return res.json({
+        success: true,
+        message: "If the account exists, a verification code will be sent."
+      });
+    }
+
+    const otp = generateOTP();
+
+    otpStore.set(email, {
+      hash: hashOTP(email, otp, "reset"),
+      expiresAt: Date.now() + OTP_EXPIRY,
+      attempts: 0
+    });
+
+    await sendOTP(email, otp, "Your AIVEX password reset code");
+
+    res.json({
+      success: true,
+      message: "If the account exists, a verification code will be sent."
+    });
+  } catch (error) {
+    console.error("Password reset request:", error.message);
+    res.status(500).json({ error: "Could not send reset code." });
+  }
+});
+
 app.post("/api/password-reset/confirm", async (req, res) => {
   try {
-    if (!OTP_SECRET) {
-      throw new Error("OTP_SECRET is missing.");
-    }
-
-    const email = String(req.body.email || "")
-      .trim()
-      .toLowerCase();
-
-    const otp = String(req.body.otp || "").trim();
+    const email = normalizeEmail(req.body.email);
+    const otp = String(req.body.otp || "");
     const newPassword = String(req.body.newPassword || "");
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid email address."
-      });
-    }
-
-    if (!/^\d{6}$/.test(otp)) {
-      return res.status(400).json({
-        success: false,
-        message: "Enter the six-digit verification code."
-      });
-    }
 
     if (newPassword.length < 8 || newPassword.length > 128) {
       return res.status(400).json({
-        success: false,
-        message: "Password must be between 8 and 128 characters."
+        error: "Password must be at least 8 characters."
       });
     }
 
@@ -221,41 +413,21 @@ app.post("/api/password-reset/confirm", async (req, res) => {
 
     if (!record || Date.now() > record.expiresAt) {
       otpStore.delete(email);
-
       return res.status(400).json({
-        success: false,
-        message: "Code expired or invalid. Request a new code."
+        error: "OTP is invalid or expired."
       });
     }
 
-    if (record.attempts >= MAX_ATTEMPTS) {
+    record.attempts++;
+
+    if (record.attempts > MAX_ATTEMPTS) {
       otpStore.delete(email);
-
-      return res.status(429).json({
-        success: false,
-        message: "Too many attempts. Request a new code."
-      });
+      return res.status(429).json({ error: "Too many attempts." });
     }
 
-    const submittedHash = hashOTP(email, otp);
-
-    const valid =
-      crypto.timingSafeEqual(
-        Buffer.from(record.hash, "hex"),
-        Buffer.from(submittedHash, "hex")
-      );
-
-    if (!valid) {
-      record.attempts += 1;
-
-      return res.status(400).json({
-        success: false,
-        message: "Incorrect verification code."
-      });
+    if (!safeCompare(hashOTP(email, otp, "reset"), record.hash)) {
+      return res.status(400).json({ error: "Incorrect OTP." });
     }
-
-    // Consume the OTP before updating the password
-    otpStore.delete(email);
 
     const user = await auth.getUserByEmail(email);
 
@@ -263,217 +435,184 @@ app.post("/api/password-reset/confirm", async (req, res) => {
       password: newPassword
     });
 
-    return res.json({
+    otpStore.delete(email);
+
+    res.json({
       success: true,
       message: "Password updated successfully."
     });
-
   } catch (error) {
-    console.error("Password reset confirmation failed:", error.message);
-
-    return res.status(500).json({
-      success: false,
-      message: "Unable to update password right now."
-    });
+    console.error("Password reset confirm:", error.message);
+    res.status(500).json({ error: "Password reset failed." });
   }
 });
 
-// Existing AI Photo Editing
-async function aiEditPhoto(image, prompt) {
-  if (!GEMINI_API_KEY) {
-    throw new Error("GEMINI_API_KEY is missing in Render.");
-  }
+/* ---------------- AI PHOTO EDITOR ---------------- */
 
-  if (!image || !image.startsWith("data:image/")) {
-    throw new Error("Please upload a valid image.");
-  }
-
-  const match = image.match(
-    /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/
-  );
-
-  if (!match) {
-    throw new Error("Use a JPG, PNG, or WebP image.");
-  }
-
-  const mimeType = match[1];
-  const base64Data = match[2];
-
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": GEMINI_API_KEY
-      },
-      body: JSON.stringify({
-        contents: [{
-          parts: [
-            {
-              inlineData: {
-                mimeType,
-                data: base64Data
-              }
-            },
-            { text: prompt }
-          ]
-        }],
-        generationConfig: {
-          responseModalities: ["TEXT", "IMAGE"]
-        }
-      })
-    }
-  );
-
-  const result = await response.json();
-
-  if (!response.ok) {
-    console.error("Gemini API error:", result);
-    throw new Error(
-      result.error?.message || "Gemini AI request failed."
-    );
-  }
-
-  const parts = result.candidates?.[0]?.content?.parts || [];
-
-  const imagePart = parts.find(
-    part => part.inlineData?.data || part.inline_data?.data
-  );
-
-  if (!imagePart) {
-    throw new Error("AI did not return an edited image. Try again.");
-  }
-
-  const data = imagePart.inlineData || imagePart.inline_data;
-  const outputMime = data.mimeType || data.mime_type || "image/png";
-
-  return `data:${outputMime};base64,${data.data}`;
-}
-
-// AI Image Enhancer
-app.post("/api/resize-photo", async (req, res) => {
-  try {
-    const { image } = req.body;
-
-    const editedImage = await aiEditPhoto(
-      image,
-      "Enhance this photograph professionally. Improve clarity, details, lighting, sharpness and natural colors. Preserve the person's identity, facial features, expression and original composition. Keep the result realistic and do not add unnecessary objects."
-    );
-
-    res.json({
-      success: true,
-      image: editedImage
-    });
-
-  } catch (error) {
-    console.error("AI enhancement error:", error);
-
-    res.status(500).json({
-      success: false,
-      message: error.message
-    });
-  }
-});
-
-// Custom AI Photo Editor
 app.post("/api/edit-photo", async (req, res) => {
   try {
-    const { image, prompt } = req.body;
+    if (!GEMINI_API_KEY) {
+      return res.status(503).json({ error: "AI service is not configured." });
+    }
 
-    if (!prompt || !prompt.trim()) {
-      return res.status(400).json({
-        success: false,
-        message: "Please enter an editing instruction."
+    const image = req.body.image || req.body.imageData;
+    const prompt = String(req.body.prompt || "Enhance this image naturally.");
+
+    if (!image) {
+      return res.status(400).json({ error: "Image is required." });
+    }
+
+    const base64 = String(image).replace(
+      /^data:image\/[a-zA-Z0-9.+-]+;base64,/,
+      ""
+    );
+
+    const response = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=" +
+        GEMINI_API_KEY,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { text: prompt },
+              {
+                inline_data: {
+                  mime_type: "image/png",
+                  data: base64
+                }
+              }
+            ]
+          }],
+          generationConfig: {
+            responseModalities: ["IMAGE", "TEXT"]
+          }
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      console.error("Gemini:", result);
+      return res.status(502).json({ error: "AI image editing failed." });
+    }
+
+    const parts = result.candidates?.[0]?.content?.parts || [];
+    const imagePart = parts.find(
+      part => part.inlineData?.data || part.inline_data?.data
+    );
+
+    const output = imagePart?.inlineData?.data ||
+      imagePart?.inline_data?.data;
+
+    if (!output) {
+      return res.status(502).json({
+        error: "AI did not return an edited image."
       });
     }
 
-    const editedImage = await aiEditPhoto(image, prompt.trim());
-
     res.json({
       success: true,
-      image: editedImage
+      image: `data:image/png;base64,${output}`,
+      imageData: `data:image/png;base64,${output}`
     });
-
   } catch (error) {
-    console.error("AI editing error:", error);
-
-    res.status(500).json({
-      success: false,
-      message: error.message
-    });
+    console.error("AI edit:", error.message);
+    res.status(500).json({ error: "Image editing failed." });
   }
 });
 
-// Rotate Photo
+app.post("/api/resize-photo", async (req, res) => {
+  try {
+    const input = getImageBuffer(
+      req.body.image || req.body.imageData
+    );
+
+    const width = Math.min(
+      4096,
+      Math.max(64, Number(req.body.width) || 1920)
+    );
+
+    const output = await sharp(input)
+      .resize({ width, withoutEnlargement: true })
+      .png()
+      .toBuffer();
+
+    res.json({
+      success: true,
+      image: imageData(output),
+      imageData: imageData(output)
+    });
+  } catch (error) {
+    console.error("Resize:", error.message);
+    res.status(400).json({ error: "Could not resize image." });
+  }
+});
+
 app.post("/api/rotate-photo", async (req, res) => {
   try {
-    const { image, angle } = req.body;
+    const input = getImageBuffer(
+      req.body.image || req.body.imageData
+    );
 
-    if (!image) {
-      return res.status(400).json({
-        success: false,
-        message: "Image required."
-      });
-    }
+    const angle = Number(req.body.angle) || 90;
 
-    const output = await sharp(getImageBuffer(image))
-      .rotate(Number(angle) || 90)
-      .jpeg({ quality: 90 })
+    const output = await sharp(input)
+      .rotate(angle)
+      .png()
       .toBuffer();
 
     res.json({
       success: true,
-      image: "data:image/jpeg;base64," + output.toString("base64")
+      image: imageData(output),
+      imageData: imageData(output)
     });
-
   } catch (error) {
-    console.error(error);
-
-    res.status(500).json({
-      success: false,
-      message: "Rotate failed."
-    });
+    console.error("Rotate:", error.message);
+    res.status(400).json({ error: "Could not rotate image." });
   }
 });
 
-// Convert Image Format
 app.post("/api/convert-photo", async (req, res) => {
   try {
-    const { image, format } = req.body;
+    const input = getImageBuffer(
+      req.body.image || req.body.imageData
+    );
 
-    if (!image) {
-      return res.status(400).json({
-        success: false,
-        message: "Image required."
-      });
+    const format = String(req.body.format || "png").toLowerCase();
+
+    let pipeline = sharp(input);
+
+    if (format === "jpg" || format === "jpeg") {
+      pipeline = pipeline.jpeg({ quality: 90 });
+    } else if (format === "webp") {
+      pipeline = pipeline.webp({ quality: 90 });
+    } else {
+      pipeline = pipeline.png();
     }
 
-    const allowed = ["jpeg", "png", "webp"];
-    const selectedFormat = allowed.includes(format) ? format : "jpeg";
-
-    const output = await sharp(getImageBuffer(image))
-      .toFormat(selectedFormat)
-      .toBuffer();
+    const output = await pipeline.toBuffer();
+    const mime = format === "webp"
+      ? "image/webp"
+      : format === "jpg" || format === "jpeg"
+        ? "image/jpeg"
+        : "image/png";
 
     res.json({
       success: true,
-      format: selectedFormat,
-      image:
-        `data:image/${selectedFormat};base64,` +
-        output.toString("base64")
+      image: imageData(output, mime),
+      imageData: imageData(output, mime)
     });
-
   } catch (error) {
-    console.error(error);
-
-    res.status(500).json({
-      success: false,
-      message: "Conversion failed."
-    });
+    console.error("Convert:", error.message);
+    res.status(400).json({ error: "Could not convert image." });
   }
 });
 
-app.listen(process.env.PORT || 3000, "0.0.0.0", () => {
-  console.log("AIVEX AI server started");
+/* ---------------- SERVER ---------------- */
+
+app.listen(PORT, () => {
+  console.log(`AIVEX API running on port ${PORT}`);
 });
