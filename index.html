@@ -10,6 +10,20 @@
 <link rel="manifest" href="./manifest.json">
 <title>AIVEX</title>
 
+<!-- Detect a fresh application launch, not a page refresh -->
+<script>
+(function(){
+ try{
+  const navigation=performance.getEntriesByType("navigation")[0];
+  if(navigation && navigation.type==="navigate"){
+   document.documentElement.classList.add("aivex-fresh-launch");
+  }
+ }catch(error){
+  console.warn("AIVEX launch detection:",error);
+ }
+})();
+</script>
+
 <style>
 :root{
  --bg:#ffffff;
@@ -65,6 +79,11 @@ a{color:inherit;text-decoration:none}
 #aivexSplash.hideSplash{
  opacity:0;
  visibility:hidden;
+}
+
+/* Never show or animate the splash on refresh or page restoration */
+html:not(.aivex-fresh-launch) #aivexSplash{
+ display:none!important;
 }
 
 html,body,main,section,header,footer,.topbar,.hero,.section,.card,.tool,.community-card,.about-art,.preview,.studio-preview,.control,.status,.founder,.editor-layout{
@@ -282,13 +301,19 @@ const $=id=>document.getElementById(id);
 const API="https://aivex-api-57uc.onrender.com";
 $("year").textContent=new Date().getFullYear();
 
-/* AIVEX SPLASH ANIMATION */
+/* AIVEX SPLASH — ONLY ON A FRESH APPLICATION LAUNCH */
 const splash=$("aivexSplash");
+const freshLaunch=document.documentElement.classList.contains("aivex-fresh-launch");
+
 if(splash){
- setTimeout(()=>{
-  splash.classList.add("hideSplash");
-  setTimeout(()=>splash.remove(),300);
- },1500);
+ if(freshLaunch){
+  setTimeout(()=>{
+   splash.classList.add("hideSplash");
+   setTimeout(()=>splash.remove(),300);
+  },1500);
+ }else{
+  splash.remove();
+ }
 }
 
 /* WELCOME AUDIO */
