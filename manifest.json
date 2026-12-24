@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "AIVEX Creative Studio",
+  "name": "AIVEX",
   "short_name": "AIVEX",
-  "description": "Your AI-powered creative studio",
+  "description": "AIVEX — Photo Editing and Video Creation",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
