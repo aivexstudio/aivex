@@ -1,9 +1,13 @@
-const CACHE_NAME = "aivex-app-v1";
+
+const CACHE_NAME = "aivex-app-v2";
 
 const APP_FILES = [
   "./",
   "./index.html",
-  "./manifest.json"
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./welcome-to-aivex.mp3"
 ];
 
 self.addEventListener("install", event => {
@@ -12,6 +16,7 @@ self.addEventListener("install", event => {
       cache.addAll(APP_FILES)
     )
   );
+
   self.skipWaiting();
 });
 
@@ -25,6 +30,7 @@ self.addEventListener("activate", event => {
       )
     )
   );
+
   self.clients.claim();
 });
 
@@ -42,10 +48,12 @@ self.addEventListener("fetch", event => {
       .then(response => {
         if (response.ok) {
           const copy = response.clone();
+
           caches.open(CACHE_NAME).then(cache =>
             cache.put(request, copy)
           );
         }
+
         return response;
       })
       .catch(() =>
